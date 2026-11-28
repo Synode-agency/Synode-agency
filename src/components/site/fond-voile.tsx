@@ -22,11 +22,10 @@ import s from "./fond-voile.module.css";
  * calque ne se voit jamais. Seules la transformation et l'opacité bougent
  * (rien à repeindre). Le grain est par-dessus, immobile.
  *
- * SUR UNE IMAGE (`image`, 28/11/2026, essai sur la page IA) : l'image
- * fait le fond et respire elle aussi, très lentement (elle s'approche à
- * peine et glisse de quelques pixels, en 32 secondes) ; les lueurs passent
- * dessus en mode « écran » (elles l'éclairent sans la couvrir), un peu
- * atténuées.
+ * SUR UNE IMAGE (`image`, les pages de service) : l'image fait le fond,
+ * immobile (son lent zoom la faisait paraître grossir ou s'aplatir au
+ * défilement, sur téléphone) ; les lueurs passent dessus en mode « écran »
+ * (elles l'éclairent sans la couvrir), un peu atténuées.
  *
  * Hors de l'écran, l'animation s'arrête (`PauseHorsEcran`). Sans
  * mouvement, le fond est fixe. Décoratif, sous le contenu du hero (qui doit

@@ -139,7 +139,7 @@ export const logiciel = {
     },
   ],
   appel: {
-    titreAvant: "Quel logiciel aimeriez-vous",
+    titreAvant: "Quel logiciel aimeriez\u2011vous",
     accent: "construire",
     titreApres: " ?",
     texte:

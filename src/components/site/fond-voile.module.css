@@ -40,14 +40,14 @@
     transform: scale(var(--echelle));
   }
 }
-/* SUR UNE IMAGE (`image`) : elle couvre le fond et respire très
-   lentement, autour de son sujet ; les lueurs passent dessus en mode
-   « écran », un peu atténuées. */
+/* SUR UNE IMAGE (`image`) : elle couvre le fond, immobile ; les lueurs
+   passent dessus en mode « écran », un peu atténuées. */
+/* (Elle ne bouge plus depuis le 28/11/2026, demande d'Antonino : sur
+   téléphone, son lent zoom la faisait paraître grossir ou s'aplatir au
+   défilement ; seules les lueurs bougent.) */
 .image {
   position: absolute;
   inset: 0;
-  transform-origin: 72% 45%;
-  animation: image-respire 32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 .image > picture {
   display: block;
@@ -86,18 +86,21 @@
   opacity: 0.35;
   mix-blend-mode: screen;
 }
-@keyframes image-respire {
-  to {
-    transform: scale(1.05) translate(-0.8%, 0.5%);
-  }
+/* LE GRAIN SUR LE BLEU NUIT SEULEMENT (28/11/2026, demande d'Antonino) :
+   sur une image, il s'efface en fondu là où commence la photo (à droite ;
+   en bas en portrait, plus bas), qui reste nette. */
+.avecImage .grain {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 34%, transparent 56%);
+  mask-image: linear-gradient(to right, #000 0%, #000 34%, transparent 56%);
 }
 /* En portrait, la version verticale : son sujet est en bas, au milieu. */
 @media (max-aspect-ratio: 1/1) {
-  .image {
-    transform-origin: 55% 70%;
-  }
   .image img {
     object-position: var(--cadrage-portrait, 50% 60%);
+  }
+  .avecImage .grain {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%);
   }
   /* En portrait : le voile dense en haut (le texte), les deux coins du
      bas assombris, le même léger voile sur le tout. */
@@ -111,13 +114,12 @@
   }
 }
 /* Hors de l'écran, en pause (`PauseHorsEcran`). */
-.fond[data-pause] :is(.calque, .image) {
+.fond[data-pause] .calque {
   animation-play-state: paused;
 }
 /* Sans mouvement : le fond est fixe. */
 @media (prefers-reduced-motion: reduce) {
-  .calque,
-  .image {
+  .calque {
     animation: none;
   }
 }

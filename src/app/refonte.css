@@ -1066,8 +1066,11 @@ main > #etapes .titre-anime-traits {
    - le grain, à DEUX TAILLES mêlées : un grain fin, en points clairs et
      sombres, et un grain plus gros et plus doux. On ne distingue pas les
      deux, on sent la matière ; entre l'ancien grain (trop discret) et
-     celui de la maquette (trop fort). Un SVG dans la feuille de style,
-     rien à télécharger ;
+     celui de la maquette (trop fort). PLUS DISCRET depuis le 28/11/2026
+     (demandes d'Antonino, vu sur un grand écran : « beaucoup trop », puis
+     « encore un tout petit peu ») : les trois couches gardent leur forme,
+     leur intensité est à 40 % de celle d'avant. Un SVG dans la feuille de style, rien à
+     télécharger ;
    - le voile : surtout du bleu nuit (`--fond-nuit`), avec de petites
      touches de lueur très floues, sans forme (acier #4A5977, cobalt
      #26467D, indigo sourd #2A3570, encre pour creuser les coins). UNE
@@ -1081,7 +1084,7 @@ main > #etapes .titre-anime-traits {
    fichier), qui se posent à l'arrivée en 3 secondes (`FondVoile`).
    Sur `:root` : le calque `.fond-nuit` n'est pas dans `.site-page`. */
 :root {
-  --grain-nuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.2 -0.08' result='b'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 0 0 0 0 0 0.02 0 0 0 0 0.06 0 0 0 -0.14 0.055' result='c'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='1' seed='7' stitchTiles='stitch' result='d'/%3E%3CfeColorMatrix in='d' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 -0.058' result='e'/%3E%3CfeMerge%3E%3CfeMergeNode in='c'/%3E%3CfeMergeNode in='e'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 300px 300px repeat;
+  --grain-nuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 -0.032' result='b'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 0 0 0 0 0 0.02 0 0 0 0 0.06 0 0 0 -0.056 0.022' result='c'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='1' seed='7' stitchTiles='stitch' result='d'/%3E%3CfeColorMatrix in='d' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.048 -0.0232' result='e'/%3E%3CfeMerge%3E%3CfeMergeNode in='c'/%3E%3CfeMergeNode in='e'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 300px 300px repeat;
   --voile-nuit: url("/fonds/voile-nuit.svg") 24% 58% / cover no-repeat;
   --voile-nuit-services: url("/fonds/voile-nuit-services.svg") 78% 66% / cover no-repeat;
   --voile-systeme: url("/fonds/voile-systeme.svg") 74% 24% / cover no-repeat;

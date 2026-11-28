@@ -58,7 +58,7 @@ export const integration = {
           pour: ["For example", "Google Workspace, Microsoft 365"],
         },
         {
-          titre: "Software with no built-in connection",
+          titre: "Software with no connector",
           texte: "When a tool offers no standard connection, we build the missing bridge.",
           pour: ["For example", "industry software, an internal database"],
         },

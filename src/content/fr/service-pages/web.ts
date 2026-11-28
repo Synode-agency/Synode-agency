@@ -139,7 +139,7 @@ export const web = {
     },
   ],
   appel: {
-    titreAvant: "Quel site ou quelle app voulez-vous",
+    titreAvant: "Quel site ou quelle app voulez\u2011vous",
     accent: "lancer",
     titreApres: " ?",
     texte:

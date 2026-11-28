@@ -166,7 +166,7 @@ export const ia = {
     },
   ],
   appel: {
-    titreAvant: "Que voulez-vous",
+    titreAvant: "Que voulez\u2011vous",
     accent: "automatiser",
     titreApres: " ?",
     texte:

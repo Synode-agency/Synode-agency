@@ -151,7 +151,7 @@ export const integration = {
     },
   ],
   appel: {
-    titreAvant: "Quels outils voulez-vous",
+    titreAvant: "Quels outils voulez\u2011vous",
     accent: "relier",
     titreApres: " ?",
     texte:
