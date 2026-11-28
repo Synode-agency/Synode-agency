@@ -199,6 +199,14 @@ export type ServicePageContent = {
     photo: string;
     /** Le point de la photo gardé au recadrage. */
     focus: string;
+    /** L'IMAGE QUI FAIT TOUT LE FOND DU HERO (28/11/2026, faites par
+     *  Antonino) : la photo du service prolongée en un grand fond, une
+     *  version horizontale (ordinateur, tablette couchée), son sujet à
+     *  droite, et une verticale (téléphone, tablette debout), son sujet en
+     *  bas. `cadrage` : le point gardé quand l'écran rogne l'image
+     *  (`object-position`), pour chacune ; sur un téléphone, seule une
+     *  bande verticale de la version verticale est visible. */
+    fond: { ordinateur: string; telephone: string; cadrage: { ordinateur: string; telephone: string } };
   };
   /** Les sections sur blanc, dans l'ordre. */
   sections: readonly SectionService[];

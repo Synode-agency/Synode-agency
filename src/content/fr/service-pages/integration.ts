@@ -21,6 +21,11 @@ export const integration = {
       "CRM, comptabilité, boutique, agenda : on relie vos logiciels pour qu’une information saisie une fois soit juste partout, sans ressaisie ni export.",
     photo: "/images/services/service-integration.webp",
     focus: "50% 50%",
+    fond: {
+      ordinateur: "/images/services/hero-integration-ordinateur.webp",
+      telephone: "/images/services/hero-integration-telephone.webp",
+      cadrage: { ordinateur: "70% 55%", telephone: "50% 80%" },
+    },
   },
   sections: [
     {

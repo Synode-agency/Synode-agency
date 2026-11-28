@@ -1,51 +1,71 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { VOILES, type NomVoile } from "@/lib/voiles";
+import { PauseHorsEcran } from "./pause-hors-ecran";
 import s from "./fond-voile.module.css";
 
 /**
- * LE FOND DES HEROS, SES LUEURS QUI SE POSENT À L'ARRIVÉE (28/11/2026,
- * demandes d'Antonino) : sur l'accueil, la page Services et les quatre
- * pages de service, les lueurs du voile bleu nuit bougent et changent un
- * peu de couleur, lentement, pendant 3 secondes, puis s'arrêtent sur le
- * fond de la page, celui d'avant, qui reste fixe.
+ * LE FOND DES HEROS, SES LUEURS QUI RESPIRENT (28/11/2026, demandes
+ * d'Antonino) : sur l'accueil, la page Services et les quatre pages de
+ * service, les lueurs du voile bleu nuit bougent SANS FIN, TRÈS LENTEMENT
+ * et très peu : on ne voit pas qu'elles bougent, mais elles bougent (« pas
+ * un site de la NASA »). Remplace l'animation de 3 secondes à l'arrivée.
  *
  * Chaque lueur de la composition est sur son calque
- * (`public/fonds/calques/`, une forme floue par fichier, à la même place que
- * dans la composition d'origine) ; chaque calque part très légèrement
- * agrandi depuis le coin le plus éloigné de sa lueur (`origine`,
- * `echelle`, `src/lib/voiles.ts`) et revient à sa taille : sa lueur glisse
- * de 90 à 120px (sur 1440 × 900) vers ce coin. Toutes convergent donc un
- * peu, chacune dans son sens. Agrandis, jamais rétrécis : le bord d'un
- * calque ne se voit jamais. EN MÊME TEMPS, SA COULEUR (même demande : « ça
- * ne se voit absolument pas ») : elle part de quelques degrés de teinte à
- * côté, plus vive ou plus pâle (`teinte`, `intensite`, `opacite`), et
- * rejoint sa couleur exacte. Le grain est par-dessus, immobile.
+ * (`public/fonds/calques/`, une forme floue par fichier, à sa place dans
+ * la composition) ; chaque calque va de sa place à un léger écart, puis
+ * revient, et ainsi de suite (`src/lib/voiles.ts`) : il s'agrandit un peu
+ * depuis le coin le plus éloigné de sa lueur (`origine`, `echelle` : elle
+ * glisse de 40 à 60px sur 1440 × 900) et sa lueur pâlit un peu
+ * (`opacite`), en 19 à 28 secondes (`duree`), chacun à son rythme : leurs
+ * couleurs se mêlent autrement d'un instant à l'autre, et l'ensemble ne se
+ * répète jamais de la même façon. Agrandis, jamais rétrécis : le bord d'un
+ * calque ne se voit jamais. Seules la transformation et l'opacité bougent
+ * (rien à repeindre). Le grain est par-dessus, immobile.
  *
- * Décoratif, sous le contenu du hero (qui doit être un contexte
- * d'empilement : `isolation: isolate`). Sans mouvement, le fond est fixe
- * d'emblée.
+ * SUR UNE IMAGE (`image`, 28/11/2026, essai sur la page IA) : l'image
+ * fait le fond et respire elle aussi, très lentement (elle s'approche à
+ * peine et glisse de quelques pixels, en 32 secondes) ; les lueurs passent
+ * dessus en mode « écran » (elles l'éclairent sans la couvrir), un peu
+ * atténuées.
+ *
+ * Hors de l'écran, l'animation s'arrête (`PauseHorsEcran`). Sans
+ * mouvement, le fond est fixe. Décoratif, sous le contenu du hero (qui doit
+ * être un contexte d'empilement : `isolation: isolate`).
  */
-export function FondVoile({ voile }: { voile: NomVoile }) {
+export function FondVoile({
+  voile,
+  image,
+}: {
+  voile: NomVoile;
+  image?: ReactNode;
+}) {
   const { position, calques } = VOILES[voile];
   return (
-    <div className={s.fond} aria-hidden="true" style={{ "--voile-pos": position } as CSSProperties}>
-      {calques.map((c) => (
-        <span
-          key={c.src}
-          className={s.calque}
-          style={
-            {
-              backgroundImage: `url(${c.src})`,
-              "--origine": c.origine,
-              "--echelle": c.echelle,
-              "--teinte": c.teinte,
-              "--intensite": c.intensite,
-              "--opacite": c.opacite,
-            } as CSSProperties
-          }
-        />
-      ))}
+    <div
+      className={image ? `${s.fond} ${s.avecImage}` : s.fond}
+      aria-hidden="true"
+      style={{ "--voile-pos": position } as CSSProperties}
+    >
+      {image ? <div className={s.image}>{image}</div> : null}
+      <div className={s.lueurs}>
+        {calques.map((c) => (
+          <span
+            key={c.src}
+            className={s.calque}
+            style={
+              {
+                backgroundImage: `url(${c.src})`,
+                "--origine": c.origine,
+                "--echelle": c.echelle,
+                "--opacite": c.opacite,
+                "--duree": c.duree,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
       <span className={s.grain} />
+      <PauseHorsEcran />
     </div>
   );
 }

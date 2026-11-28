@@ -169,18 +169,21 @@ main > .appel {
   flex-direction: column;
   width: 100%;
 }
-/* Les textes à gauche (colonnes 1 à 7), au milieu de la hauteur du hero
-   sous la barre ; la photo est dans le fond, à droite (plus bas). */
+/* Les textes à gauche (colonnes 1 à 7), au milieu du hero en hauteur,
+   sous la barre ; l'image du service fait le fond, son sujet à droite. */
 .heroGrille {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--sd-gouttiere);
   align-content: center;
-  align-items: end;
+  align-items: center;
   padding-bottom: clamp(56px, min(7vw, 11vh), 100px);
 }
 .heroTexte {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
   grid-column: 1 / span 7;
   min-width: 0;
   /* Sa largeur donne la taille du titre (`cqi`). */
@@ -265,111 +268,21 @@ main > .appel {
   text-wrap: pretty;
   animation: sd-par-la-gauche 1600ms var(--anim-ease) 450ms both;
 }
-/* LA PHOTO DU SERVICE, FONDUE DANS LE FOND (28/11/2026, essai demandé par
-   Antonino) : sur ordinateur, la moitié droite du hero, du haut de la page
-   (sous la barre, transparente) jusqu'à son bas. Deux couches de la même
-   photo : dessous, une copie floue qui s'étend plus loin vers la gauche ;
-   dessus, la photo nette, qui s'efface plus tôt. De droite à gauche :
-   nette, puis floue, puis le bleu nuit et ses lueurs (le « dégradé de
-   flou »). Les photos sont déjà dans les bleus nuit du fond ; un voile
-   sombre en haut (la barre reste lisible) et en bas les relie au hero.
-   Elle arrive en fondu et se pose doucement (1,08 → 1). */
-.heroImage {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  width: 58%;
-  overflow: hidden;
-  pointer-events: none;
-  animation:
-    sd-fondu 1200ms ease 200ms both,
-    sd-pose 2400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.heroImageFlou,
-.heroImageNette {
-  position: absolute;
-  inset: 0;
-}
-.heroImageFlou img,
-.heroImageNette img {
-  object-fit: cover;
-}
-/* LE FONDU VA LOIN DANS LA PHOTO (28/11/2026, demande d'Antonino : on
-   voyait trop la gauche des photos) : la photo floue n'apparaît qu'au
-   quart de la largeur, la nette qu'au tiers, et toutes deux ne sont
-   pleines qu'aux trois quarts. Plus loin encore sur Intégration (les tubes
-   de verre du bord gauche) et Web (la plaque claire, qui coupait le hero
-   en deux), plus bas. */
-.heroImage {
-  --flou-0: 6%;
-  --flou-1: 42%;
-  --flou-2: 70%;
-  --net-0: 28%;
-  --net-1: 50%;
-  --net-2: 72%;
-}
-.heroIntegration .heroImage,
-.heroWeb .heroImage {
-  --flou-0: 16%;
-  --flou-1: 54%;
-  --flou-2: 82%;
-  --net-0: 42%;
-  --net-1: 62%;
-  --net-2: 84%;
-}
-.heroImageFlou {
-  opacity: 0.78;
-  filter: blur(28px) saturate(0.9);
-  -webkit-mask-image: linear-gradient(to right, transparent var(--flou-0), rgb(0 0 0 / 50%) var(--flou-1), #000 var(--flou-2));
-  mask-image: linear-gradient(to right, transparent var(--flou-0), rgb(0 0 0 / 50%) var(--flou-1), #000 var(--flou-2));
-}
-.heroImageNette {
-  -webkit-mask-image: linear-gradient(to right, transparent var(--net-0), rgb(0 0 0 / 50%) var(--net-1), #000 var(--net-2));
-  mask-image: linear-gradient(to right, transparent var(--net-0), rgb(0 0 0 / 50%) var(--net-1), #000 var(--net-2));
-}
-.heroImage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgb(9 15 31 / 55%) 0%, rgb(9 15 31 / 0%) 22%),
-    linear-gradient(to top, rgb(9 15 31 / 50%) 0%, rgb(9 15 31 / 0%) 28%);
-  /* En fondu depuis la gauche, comme la photo : sans quoi son bord se
-     voyait, en un trait vertical. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 50%);
+/* L'IMAGE FAIT TOUT LE FOND (`FondVoile`, `ImageDeFond`). En portrait
+   (téléphone, tablette debout), sa version verticale, son sujet en bas :
+   le hero prend tout l'écran et le texte se place en haut, sur le bleu
+   nuit. */
+@media (max-aspect-ratio: 1/1) {
+  main > section.hero {
+    min-height: 100svh;
+  }
+  .heroGrille {
+    align-content: start;
+  }
 }
 
-/* Téléphone et tablette en portrait : la photo en haut, sur toute la
-   largeur, sous la barre ; elle se fond vers le bas dans le bleu nuit, et
-   le texte commence dans sa partie effacée. (Une tablette en paysage garde
-   la photo à droite : en haut, le titre passait sur son sujet.) */
-@media (max-width: 767px), (max-width: 1024px) and (max-aspect-ratio: 1/1) {
-  main > section.hero {
-    padding-top: max(calc(var(--header-h) + 48px), calc(min(62svh, 620px) - 190px));
-  }
-  .heroImage {
-    left: 0;
-    bottom: auto;
-    width: auto;
-    height: min(62svh, 620px);
-  }
-  .heroImageFlou {
-    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
-  }
-  .heroImageNette {
-    -webkit-mask-image: linear-gradient(to bottom, #000 22%, rgb(0 0 0 / 55%) 48%, transparent 78%);
-    mask-image: linear-gradient(to bottom, #000 22%, rgb(0 0 0 / 55%) 48%, transparent 78%);
-  }
-  /* Le voile sombre : en haut seulement (la barre), sans bord visible. */
-  .heroImage::after {
-    background: linear-gradient(to bottom, rgb(9 15 31 / 50%) 0%, rgb(9 15 31 / 0%) 24%);
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+/* Tablette et téléphone : les textes sur toute la largeur. */
+@media (max-width: 1024px) {
   .heroGrille {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -377,6 +290,7 @@ main > .appel {
     grid-column: 1 / -1;
   }
 }
+
 @media (max-width: 767px) {
   .heroTitre {
     font-size: min(10cqi, 3.3rem);
@@ -1595,7 +1509,6 @@ main > .appel {
 @media (prefers-reduced-motion: reduce) {
   .heroLigne,
   .heroPhrase,
-  .heroImage,
   .panneauContenu,
   .controleFondu {
     animation: none;

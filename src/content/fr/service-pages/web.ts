@@ -17,6 +17,11 @@ export const web = {
     texte: "Des sites et des applications iPhone et Android soignés, pensés pour vos clients et construits pour durer.",
     photo: "/images/services/service-web.webp",
     focus: "64% 45%",
+    fond: {
+      ordinateur: "/images/services/hero-web-ordinateur.webp",
+      telephone: "/images/services/hero-web-telephone.webp",
+      cadrage: { ordinateur: "70% 45%", telephone: "88% 55%" },
+    },
   },
   sections: [
     {

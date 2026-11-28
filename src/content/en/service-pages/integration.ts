@@ -19,6 +19,11 @@ export const integration = {
       "CRM, accounting, online shop, calendar: we connect your software so that information entered once is correct everywhere, with no re-keying or exports.",
     photo: "/images/services/service-integration.webp",
     focus: "50% 50%",
+    fond: {
+      ordinateur: "/images/services/hero-integration-ordinateur.webp",
+      telephone: "/images/services/hero-integration-telephone.webp",
+      cadrage: { ordinateur: "70% 55%", telephone: "50% 80%" },
+    },
   },
   sections: [
     {

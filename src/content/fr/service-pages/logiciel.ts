@@ -18,6 +18,11 @@ export const logiciel = {
       "Pour votre équipe, vos clients ou tout un marché : outil interne, portail ou plateforme SaaS, on développe le logiciel que vous imaginez, solide, sécurisé et fait pour durer.",
     photo: "/images/services/service-logiciel.webp",
     focus: "60% 50%",
+    fond: {
+      ordinateur: "/images/services/hero-logiciel-ordinateur.webp",
+      telephone: "/images/services/hero-logiciel-telephone.webp",
+      cadrage: { ordinateur: "70% 60%", telephone: "75% 80%" },
+    },
   },
   sections: [
     {
@@ -47,7 +52,7 @@ export const logiciel = {
           titre: "Outils internes et back-office",
           texte:
             "Planning, interventions, stocks, devis, facturation : un seul outil pour votre équipe, avec les bons accès pour chacun.",
-          pour: ["Pour", "les équipes de 2 à 200 personnes"],
+          pour: ["Pour", "les équipes de quelques personnes à plusieurs centaines"],
         },
         {
           titre: "Portails clients",

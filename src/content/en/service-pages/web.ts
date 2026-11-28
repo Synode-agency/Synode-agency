@@ -12,6 +12,11 @@ export const web = {
     texte: "Polished websites and iPhone and Android apps, designed for your customers and built to last.",
     photo: "/images/services/service-web.webp",
     focus: "64% 45%",
+    fond: {
+      ordinateur: "/images/services/hero-web-ordinateur.webp",
+      telephone: "/images/services/hero-web-telephone.webp",
+      cadrage: { ordinateur: "70% 45%", telephone: "88% 55%" },
+    },
   },
   sections: [
     {

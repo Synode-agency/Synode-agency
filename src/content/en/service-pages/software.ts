@@ -13,6 +13,11 @@ export const software = {
       "For your team, your clients or a whole market: an internal tool, a portal or a SaaS platform, we build the software you have in mind, robust, secure and made to last.",
     photo: "/images/services/service-logiciel.webp",
     focus: "60% 50%",
+    fond: {
+      ordinateur: "/images/services/hero-logiciel-ordinateur.webp",
+      telephone: "/images/services/hero-logiciel-telephone.webp",
+      cadrage: { ordinateur: "70% 60%", telephone: "75% 80%" },
+    },
   },
   sections: [
     {
@@ -42,7 +47,7 @@ export const software = {
           titre: "Internal tools and back office",
           texte:
             "Scheduling, field jobs, stock, quotes, invoicing: one tool for your team, with the right access for everyone.",
-          pour: ["For", "teams of 2 to 200 people"],
+          pour: ["For", "teams from a few people to several hundred"],
         },
         {
           titre: "Client portals",

@@ -13,6 +13,11 @@ export const ai = {
       "AI agents connected to your tools and your documents. They prepare, sort and reply, and you decide what they can do on their own.",
     photo: "/images/services/service-ia.webp",
     focus: "42% 45%",
+    fond: {
+      ordinateur: "/images/services/hero-ia-ordinateur.webp",
+      telephone: "/images/services/hero-ia-telephone.webp",
+      cadrage: { ordinateur: "70% 42%", telephone: "50% 60%" },
+    },
   },
   sections: [
     {

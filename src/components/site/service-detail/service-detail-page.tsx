@@ -9,6 +9,7 @@ import { AppelProjet } from "@/components/site/appel-projet";
 import { SectionNuit } from "@/components/site/section-nuit";
 import { TitreAnime } from "@/components/site/titre-anime";
 import { FondVoile } from "@/components/site/fond-voile";
+import { ImageDeFond } from "@/components/site/image-de-fond";
 import { ROUTES, getContent, path, type Locale, type SectionService, type ServicePageContent } from "@/content";
 import { ctaLabel } from "@/content/cta";
 import { bookingHref } from "@/lib/routes";
@@ -275,12 +276,12 @@ function Contenu({ section }: { section: SectionService }): ReactNode {
  *
  * 1. LE HERO, le même gabarit sur les quatre pages, son fond propre : le
  *    fil d'Ariane, le titre sur deux lignes et la phrase à gauche (sans
- *    bouton depuis le 28/11/2026) ; À DROITE, LA PHOTO DU SERVICE FONDUE DANS LE FOND
- *    (28/11/2026, essai demandé par Antonino) : sur toute la hauteur du
- *    hero, du haut de la page (sous la barre) jusqu'à son bas, nette à
- *    droite, de plus en plus floue et transparente vers la gauche, où elle
- *    se perd dans le bleu nuit. (Sans la barre des trois engagements de la
- *    fiche, retirée le 28/11/2026 : « ça fait trop ».)
+ *    bouton depuis le 28/11/2026), sur L'IMAGE DU SERVICE, QUI FAIT TOUT
+ *    LE FOND (28/11/2026 : sa photo prolongée par Antonino, son sujet à
+ *    droite ; sur téléphone, la version verticale, son sujet en bas, le
+ *    texte en haut), assombrie de bleu nuit comme l'accueil. (Sans la barre
+ *    des trois engagements de la fiche, retirée le 28/11/2026 : « ça fait
+ *    trop ».)
  * 2. LES SECTIONS SUR BLANC de la page (`sections`), chacune selon son
  *    type, la liste « Ce qu'on construit » en premier.
  * 3. LE BLEU NUIT DE FIN DE PAGE (`nuit`) : comme sur l'accueil et la page
@@ -308,20 +309,18 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
     <Shell locale={locale}>
       {/* 1. LE HERO. */}
       <section id="top" className={`${s.hero} ${FONDS[page.key]}`}>
-        {/* Son fond : ses lueurs se posent à l'arrivée. */}
-        <FondVoile voile={page.key} />
-        {/* La photo, fondue dans le fond : une copie floue qui s'étend plus
-            loin vers la gauche, et la photo nette par-dessus, qui s'efface
-            avant elle (le « dégradé de flou »). La même image, téléchargée
-            une fois. Décorative. */}
-        <div className={s.heroImage} aria-hidden="true">
-          <div className={s.heroImageFlou}>
-            <Image src={hero.photo} alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" style={{ objectPosition: hero.focus }} />
-          </div>
-          <div className={s.heroImageNette}>
-            <Image src={hero.photo} alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" style={{ objectPosition: hero.focus }} />
-          </div>
-        </div>
+        {/* Son fond : l'image du service (sa photo prolongée), qui respire
+            très lentement, et les lueurs qui passent dessus. */}
+        <FondVoile
+          voile={page.key}
+          image={
+            <ImageDeFond
+              paysage={hero.fond.ordinateur}
+              portrait={hero.fond.telephone}
+              cadrage={{ paysage: hero.fond.cadrage.ordinateur, portrait: hero.fond.cadrage.telephone }}
+            />
+          }
+        />
         <div className={`col ${s.heroCol}`}>
           <div className={s.heroGrille}>
             <div className={s.heroTexte}>

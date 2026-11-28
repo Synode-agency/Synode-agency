@@ -18,6 +18,11 @@ export const ia = {
       "Des agents IA branchés sur vos outils et vos documents. Ils préparent, trient et répondent, et c’est vous qui décidez de ce qu’ils peuvent faire seuls.",
     photo: "/images/services/service-ia.webp",
     focus: "42% 45%",
+    fond: {
+      ordinateur: "/images/services/hero-ia-ordinateur.webp",
+      telephone: "/images/services/hero-ia-telephone.webp",
+      cadrage: { ordinateur: "70% 42%", telephone: "50% 60%" },
+    },
   },
   sections: [
     {

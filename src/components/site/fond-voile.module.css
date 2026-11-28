@@ -1,5 +1,5 @@
 /* =====================================================================
-   LE FOND DES HEROS, SES LUEURS QUI SE POSENT À L'ARRIVÉE (28/11/2026).
+   LE FOND DES HEROS, SES LUEURS QUI RESPIRENT (28/11/2026).
    Voir `fond-voile.tsx`.
    ===================================================================== */
 .fond {
@@ -10,8 +10,12 @@
   pointer-events: none;
   background-color: var(--fond-nuit);
 }
-/* Une lueur par calque, placée comme dans la composition d'origine (la
-   même image de fond, la même place, `--voile-pos`). */
+.lueurs {
+  position: absolute;
+  inset: 0;
+}
+/* Une lueur par calque, placée comme dans la composition (la même image
+   de fond, la même place, `--voile-pos`). */
 .calque {
   position: absolute;
   inset: 0;
@@ -19,28 +23,101 @@
   background-repeat: no-repeat;
   background-size: cover;
   transform-origin: var(--origine);
-  /* 3 secondes, lentement : une courbe douce aux deux bouts (« sinus »),
-     sans à-coup au départ ni à l'arrivée. */
-  animation: voile-se-pose 3s cubic-bezier(0.37, 0, 0.63, 1) both;
+  /* Sans fin, aller et retour, chacun à son rythme ; une courbe douce aux
+     deux bouts (« sinus ») : jamais d'à-coup au demi-tour. */
+  animation: voile-respire var(--duree, 24s) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 .grain {
   position: absolute;
   inset: 0;
   background: var(--grain-nuit);
 }
-/* Le départ de chaque lueur : un peu agrandie (elle glisse), quelques
-   degrés de teinte à côté, plus vive ou plus pâle ; l'arrivée, sa place
-   et sa couleur exactes (les valeurs de base du calque). */
-@keyframes voile-se-pose {
-  from {
+/* L'écart, au plus loin : la lueur un peu agrandie (elle glisse) et un peu
+   plus pâle. Le départ est sa place et sa couleur exactes. */
+@keyframes voile-respire {
+  to {
     opacity: var(--opacite, 1);
-    filter: hue-rotate(var(--teinte, 0deg)) brightness(var(--intensite, 1));
     transform: scale(var(--echelle));
   }
 }
-/* Sans mouvement : le fond est fixe d'emblée. */
+/* SUR UNE IMAGE (`image`) : elle couvre le fond et respire très
+   lentement, autour de son sujet ; les lueurs passent dessus en mode
+   « écran », un peu atténuées. */
+.image {
+  position: absolute;
+  inset: 0;
+  transform-origin: 72% 45%;
+  animation: image-respire 32s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+.image > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadrage-paysage, 70% 42%);
+}
+/* LE BLEU NUIT PAR-DESSUS L'IMAGE (28/11/2026, demande d'Antonino : aussi
+   sombre que l'accueil et Services ; la page IA mesurait 49 de luminosité
+   moyenne sur 255, contre 28 et 25 ; 32 après). Un voile dense à gauche, du côté du
+   texte (le titre reste lisible quel que soit le recadrage : sur une
+   tablette couchée, la traînée lumineuse touchait sa fin) ; les deux coins
+   de droite et le bas assombris ; un léger voile sur le tout. Le même pour
+   toutes les images de fond : elles restent cohérentes entre elles. */
+.image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(9 15 31 / 90%) 0%, rgb(9 15 31 / 74%) 30%, rgb(9 15 31 / 34%) 52%, rgb(9 15 31 / 0%) 68%),
+    radial-gradient(60% 60% at 100% 0%, rgb(9 15 31 / 80%) 0%, rgb(9 15 31 / 0%) 70%),
+    radial-gradient(70% 70% at 100% 100%, rgb(9 15 31 / 90%) 0%, rgb(9 15 31 / 0%) 72%),
+    linear-gradient(to top, rgb(9 15 31 / 65%) 0%, rgb(9 15 31 / 0%) 32%),
+    linear-gradient(rgb(9 15 31 / 32%), rgb(9 15 31 / 32%));
+}
+/* Les lueurs, par-dessus l'image et son voile : en mode « écran », elles
+   éclaircissent ; assez atténuées pour que l'ensemble reste aussi sombre
+   que l'accueil, assez présentes pour qu'on les voie bouger. */
+.avecImage .lueurs {
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+@keyframes image-respire {
+  to {
+    transform: scale(1.05) translate(-0.8%, 0.5%);
+  }
+}
+/* En portrait, la version verticale : son sujet est en bas, au milieu. */
+@media (max-aspect-ratio: 1/1) {
+  .image {
+    transform-origin: 55% 70%;
+  }
+  .image img {
+    object-position: var(--cadrage-portrait, 50% 60%);
+  }
+  /* En portrait : le voile dense en haut (le texte), les deux coins du
+     bas assombris, le même léger voile sur le tout. */
+  .image::after {
+    background:
+      linear-gradient(to bottom, rgb(9 15 31 / 80%) 0%, rgb(9 15 31 / 52%) 30%, rgb(9 15 31 / 12%) 50%, rgb(9 15 31 / 0%) 60%),
+      radial-gradient(80% 50% at 0% 100%, rgb(9 15 31 / 85%) 0%, rgb(9 15 31 / 0%) 72%),
+      radial-gradient(80% 50% at 100% 100%, rgb(9 15 31 / 85%) 0%, rgb(9 15 31 / 0%) 72%),
+      linear-gradient(to top, rgb(9 15 31 / 55%) 0%, rgb(9 15 31 / 0%) 25%),
+      linear-gradient(rgb(9 15 31 / 32%), rgb(9 15 31 / 32%));
+  }
+}
+/* Hors de l'écran, en pause (`PauseHorsEcran`). */
+.fond[data-pause] :is(.calque, .image) {
+  animation-play-state: paused;
+}
+/* Sans mouvement : le fond est fixe. */
 @media (prefers-reduced-motion: reduce) {
-  .calque {
+  .calque,
+  .image {
     animation: none;
   }
 }
