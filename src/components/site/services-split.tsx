@@ -9,6 +9,8 @@ import s from "./services-split.module.css";
 export type ServiceBloc = {
   /** L'ancre du bloc (`logiciel`, `ia`…), celle du menu « Services ». */
   anchor: string;
+  /** La page du service (`/services/logiciel`…), où mène son bouton. */
+  href: string;
   /** Le nom sur deux lignes, posé sur la photo. */
   name: readonly string[];
   image: string;
@@ -112,14 +114,9 @@ export function ServicesSplit({ items, button }: { items: readonly ServiceBloc[]
                 <li key={livrable}>{livrable}</li>
               ))}
             </ul>
-            {/* TODO(pages des services) : mener à la page du service quand
-                elle existera (/services/developpement-logiciel,
-                /services/ia-automatisation,
-                /services/integrations-systemes-connectes,
-                /services/site-web-applications-mobiles). D'ici là, l'ancre
-                du bloc. ⚠ La redirection `/services/:slug` de
-                `next.config.ts` devra alors laisser passer ces adresses. */}
-            <Link className={`btn ${s.bouton}`} href={`#${item.anchor}`}>
+            {/* Vers la page du service (28/11/2026) : `/services/logiciel`,
+                `/services/ia`, `/services/integration`, `/services/web`. */}
+            <Link className={`btn ${s.bouton}`} href={item.href}>
               <span className="btn-lib">
                 {button}
                 <ArrowRight aria-hidden />

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CASES, ROUTES, path } from "@/content";
+import { CASES, ROUTES, SERVICE_KEYS, path, servicePageRoute } from "@/content";
 import { siteUrl } from "@/lib/site-url";
 
 /**
@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { route: string; priority: number }[] = [
     { route: ROUTES.home, priority: 1 },
     { route: ROUTES.services, priority: 0.9 },
+    /* Les pages des quatre services (28/11/2026). */
+    ...SERVICE_KEYS.map((key) => ({ route: servicePageRoute(key), priority: 0.8 })),
     { route: ROUTES.work, priority: 0.8 },
     ...CASES.fr.map((c) => ({ route: `${ROUTES.work}/${c.slug}`, priority: 0.6 })),
     { route: ROUTES.about, priority: 0.7 },

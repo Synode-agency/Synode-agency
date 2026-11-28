@@ -1,0 +1,414 @@
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Band, Shell } from "@/components/site/shell";
+import { Lede } from "@/components/site/lede";
+import { FaqAccordion } from "@/components/site/faq-accordion";
+import { AppelProjet } from "@/components/site/appel-projet";
+import { SectionNuit } from "@/components/site/section-nuit";
+import { TitreAnime } from "@/components/site/titre-anime";
+import { FondVoile } from "@/components/site/fond-voile";
+import { ROUTES, getContent, path, type Locale, type SectionService, type ServicePageContent } from "@/content";
+import { ctaLabel } from "@/content/cta";
+import { bookingHref } from "@/lib/routes";
+import { sansVeuve } from "@/lib/sans-veuve";
+import { accentue } from "./accentue";
+import { ConseilRevele, TexteRevele, Traits } from "./texte-revele";
+import { OngletsCas } from "./onglets-cas";
+import { ControleIa } from "./controle-ia";
+import { FluxBlocs } from "./flux-blocs";
+import s from "./service-detail.module.css";
+
+/* Une classe par page : son voile du bleu nuit de fin de page
+   (`public/fonds/voile-nuit-*.svg`). Le hero a le sien, en calques
+   (`FondVoile`). */
+const FONDS = { software: s.heroLogiciel, ai: s.heroIa, connect: s.heroIntegration, web: s.heroWeb } as const;
+
+/* LES MARGES DES SECTIONS SUR BLANC (haut et bas, mesurées sur 1440px
+   dans la fiche), une classe par type (`service-detail.module.css`) : la
+   liste ouvre la page, les suivantes s'y enchaînent. */
+const MARGES: Partial<Record<SectionService["type"], string>> = {
+  liste: s.mListe,
+  conseil: s.mConseil,
+  revele: s.mRevele,
+  onglets: s.mOnglets,
+  controle: s.mControle,
+  peppol: s.mPeppol,
+  flux: s.mFlux,
+  changement: s.mChangement,
+};
+
+/** Un titre de section, ses mots entre astérisques en couleur. */
+function Titre({ texte, className }: { texte: string; className?: string }) {
+  return <h2 className={className ? `${s.h2} ${className}` : s.h2}>{accentue(texte, s.accent)}</h2>;
+}
+
+/** Le contenu d'une section, selon son type. */
+function Contenu({ section }: { section: SectionService }): ReactNode {
+  switch (section.type) {
+    /* LA LISTE (2e section des quatre pages) : l'en-tête animé de l'accueil,
+       puis une ligne par élément, qui glisse depuis la gauche. */
+    case "liste":
+      return (
+        <>
+          <div className={s.entete} data-rv-bloc="bottom" data-rv-vue="">
+            <TitreAnime {...section.titre} />
+            <p className={s.etiquette}>{section.etiquette}</p>
+          </div>
+          <ul className={s.liste} data-rv-groupe="left" data-rv-pas="70">
+            {section.lignes.map((l) => (
+              <li key={l.titre} className={s.ligne}>
+                <h3 className={s.ligneTitre}>{l.titre}</h3>
+                <p className={s.ligneTexte}>{l.texte}</p>
+                <p className={s.lignePour}>
+                  <span>{l.pour[0]}</span> {l.pour[1]}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {section.note ? <p className={s.listeNote}>{section.note}</p> : null}
+        </>
+      );
+
+    case "conseil":
+      return <ConseilRevele texte={section.texte} etiquette={section.etiquette} conseils={section.conseils} />;
+
+    case "revele":
+      return (
+        <div className={section.centre ? `${s.reveleBloc} ${s.reveleCentre}` : s.reveleBloc} data-rv-fixe="">
+          {section.centre ? null : <Traits />}
+          <TexteRevele texte={section.texte} taille={section.taille} />
+        </div>
+      );
+
+    case "compris":
+      return (
+        <>
+          <div data-rv-bloc="bottom" data-rv-vue="">
+            <Titre texte={section.titre} className={s.comprisTitre} />
+          </div>
+          <ul className={s.compris} data-rv-groupe="bottom" data-rv-pas="80">
+            {section.items.map((it) => (
+              <li key={it.titre} className={s.comprisItem}>
+                <h3 className={s.petitTitre}>{it.titre}</h3>
+                <p className={s.petitTexte}>{it.texte}</p>
+              </li>
+            ))}
+          </ul>
+          {section.apres ? (
+            <div className={s.comprisApres} data-rv-fixe="">
+              <TexteRevele texte={section.apres} taille="l" />
+            </div>
+          ) : null}
+        </>
+      );
+
+    /* LES ÉTAPES : côte à côte, un filet au-dessus de chacune, une petite
+       flèche entre deux ; ni numéro, ni point. */
+    case "etapes":
+      return (
+        <>
+          <div className={s.enteteDeux} data-rv-bloc="bottom" data-rv-vue="">
+            <Titre texte={section.titre} className={s.etapesTitre} />
+            <p className={s.phraseDroite}>{sansVeuve(section.phrase)}</p>
+          </div>
+          <ol
+            className={s.etapes}
+            style={{ "--n": section.etapes.length } as CSSProperties}
+            data-rv-groupe="left"
+            data-rv-pas="90"
+          >
+            {section.etapes.map((e, i) => (
+              <li key={e.titre} className={s.etape}>
+                <h3 className={s.etapeTitre}>{e.titre}</h3>
+                <p className={s.etapeTexte}>{e.texte}</p>
+                {i < section.etapes.length - 1 ? (
+                  <span className={s.etapeFleche} aria-hidden="true">
+                    →
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          {section.note ? <p className={s.etapesNote}>{section.note}</p> : null}
+        </>
+      );
+
+    case "onglets":
+      return (
+        <>
+          <div className={s.enteteSimple} data-rv-bloc="bottom" data-rv-vue="">
+            <TitreAnime {...section.titre} />
+            <p className={s.ongletsTexte}>{sansVeuve(section.texte)}</p>
+          </div>
+          <div className={s.ongletsBloc} data-rv-bloc="bottom" data-rv-vue="">
+            <OngletsCas libelle={section.libelle} etiquettes={section.etiquettes} cas={section.cas} />
+          </div>
+        </>
+      );
+
+    case "controle":
+      return (
+        <>
+          <div className={s.enteteGrille} data-rv-bloc="bottom" data-rv-vue="">
+            <Titre texte={section.titre} className={s.enteteGrilleTitre} />
+            <p className={`${s.phraseDroite} ${s.enteteGrillePhrase}`}>{sansVeuve(section.phrase)}</p>
+          </div>
+          <div className={s.controleBloc} data-rv-bloc="bottom" data-rv-vue="">
+            <ControleIa libelle={section.libelle} options={section.options} depart={section.depart} />
+          </div>
+        </>
+      );
+
+    case "refus":
+      return (
+        <div className={s.refus}>
+          <div className={s.refusGauche} data-rv-bloc="left">
+            <Titre texte={section.titre} />
+            <p className={s.refusTexte}>{sansVeuve(section.texte)}</p>
+          </div>
+          <ul className={s.refusLignes} data-rv-groupe="left">
+            {section.lignes.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
+      );
+
+    case "peppol":
+      return (
+        <div className={s.peppol} data-rv-bloc="bottom" data-rv-vue="">
+          <div className={s.peppolGauche}>
+            <p className={s.surtitre}>{section.surtitre}</p>
+            <Titre texte={section.titre} />
+            <p className={s.peppolTexte}>{sansVeuve(section.texte)}</p>
+          </div>
+          <div className={s.peppolDroite}>
+            <p className={s.petiteEtiquette}>{section.etiquette}</p>
+            <ul className={s.lignesFilets}>
+              {section.lignes.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+
+    case "flux":
+      return null;
+
+    /* LES OUTILS : deux rangées de pastilles qui défilent sans fin, en sens
+       contraires. Chaque rangée est écrite deux fois (la seconde, cachée
+       aux lecteurs d'écran) pour que la boucle ne se voie pas. */
+    case "outils":
+      return (
+        <>
+          <div className={s.entete} data-rv-bloc="bottom" data-rv-vue="">
+            <TitreAnime {...section.titre} />
+          </div>
+          <div className={s.defile} role="group" aria-label={section.libelle} data-rv-bloc="bottom">
+            {section.rangees.map((rangee, i) => (
+              <div key={i} className={s.defileRangee} data-sens={i === 0 ? "gauche" : "droite"}>
+                {[0, 1].map((copie) => (
+                  <ul key={copie} className={s.defilePiste} aria-hidden={copie === 1 ? true : undefined}>
+                    {rangee.map((outil) => (
+                      <li key={outil} className={s.pastille}>
+                        {outil}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      );
+
+    case "changement":
+      return (
+        <>
+          <div className={s.entete} data-rv-bloc="bottom" data-rv-vue="">
+            <TitreAnime {...section.titre} />
+          </div>
+          <ul className={s.cases} data-rv-groupe="bottom" data-rv-pas="100">
+            {section.cases.map((c) => (
+              <li key={c.titre} className={s.case}>
+                <h3 className={s.caseTitre}>{accentue(c.titre, s.accent)}</h3>
+                <p className={s.caseTexte}>{c.texte}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+
+    case "refonte":
+      return (
+        <div className={s.refonte}>
+          <div className={s.refonteGauche} data-rv-bloc="left">
+            <p className={s.etiquetteHaut}>{section.etiquette}</p>
+            <Titre texte={section.titre} />
+            <p className={s.refonteTexte}>{sansVeuve(section.texte)}</p>
+          </div>
+          <div className={s.refonteDroite} data-rv-bloc="right">
+            {[section.garde, section.change].map((colonne, i) => (
+              <div key={colonne.etiquette}>
+                <p className={i === 0 ? s.petiteEtiquette : `${s.petiteEtiquette} ${s.petiteEtiquetteAccent}`}>{colonne.etiquette}</p>
+                <ul className={s.lignesFilets}>
+                  {colonne.lignes.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+  }
+}
+
+/**
+ * LES PAGES DES QUATRE SERVICES (28/11/2026, fiche d'Antonino), sur le
+ * design system de l'accueil et de la page Services, dont elles reprennent
+ * la barre, le pied de page, l'en-tête animé (`TitreAnime`), le bleu nuit
+ * au défilement (`SectionNuit`), l'appel final (`AppelProjet`) et la FAQ.
+ *
+ * 1. LE HERO, le même gabarit sur les quatre pages, son fond propre : le
+ *    fil d'Ariane, le titre sur deux lignes et la phrase à gauche (sans
+ *    bouton depuis le 28/11/2026) ; À DROITE, LA PHOTO DU SERVICE FONDUE DANS LE FOND
+ *    (28/11/2026, essai demandé par Antonino) : sur toute la hauteur du
+ *    hero, du haut de la page (sous la barre) jusqu'à son bas, nette à
+ *    droite, de plus en plus floue et transparente vers la gauche, où elle
+ *    se perd dans le bleu nuit. (Sans la barre des trois engagements de la
+ *    fiche, retirée le 28/11/2026 : « ça fait trop ».)
+ * 2. LES SECTIONS SUR BLANC de la page (`sections`), chacune selon son
+ *    type, la liste « Ce qu'on construit » en premier.
+ * 3. LE BLEU NUIT DE FIN DE PAGE (`nuit`) : comme sur l'accueil et la page
+ *    Services, tout l'écran passe au bleu nuit, d'un seul fond, quand la
+ *    première de ces sections atteint 60 % de l'écran ; la section du
+ *    dessus bascule avec elles. Puis l'appel final, dans le même bleu nuit.
+ * 4. LA FAQ, blanche, qui coupe le bleu nuit d'une ligne nette.
+ *
+ * Tous les textes viennent de `src/content/{fr,en}/service-pages/`.
+ */
+export function ServiceDetailPage({ locale, page }: { locale: Locale; page: ServicePageContent }) {
+  const { home } = getContent(locale);
+  const { hero } = page;
+  const faq = page.faq.items.filter((item) => item.a.trim() !== "");
+
+  /* Ce qui bascule au bleu nuit avec la première section sombre : la
+     dernière section sur blanc (son bas est encore à l'écran), les
+     sections sombres suivantes et l'appel final. */
+  const derniereBlanche = page.sections[page.sections.length - 1];
+  const bascule = [derniereBlanche ? `#${derniereBlanche.id}` : null, ...page.nuit.slice(1).map((n) => `#${n.id}`), "#appel"]
+    .filter(Boolean)
+    .join(", ");
+
+  return (
+    <Shell locale={locale}>
+      {/* 1. LE HERO. */}
+      <section id="top" className={`${s.hero} ${FONDS[page.key]}`}>
+        {/* Son fond : ses lueurs se posent à l'arrivée. */}
+        <FondVoile voile={page.key} />
+        {/* La photo, fondue dans le fond : une copie floue qui s'étend plus
+            loin vers la gauche, et la photo nette par-dessus, qui s'efface
+            avant elle (le « dégradé de flou »). La même image, téléchargée
+            une fois. Décorative. */}
+        <div className={s.heroImage} aria-hidden="true">
+          <div className={s.heroImageFlou}>
+            <Image src={hero.photo} alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" style={{ objectPosition: hero.focus }} />
+          </div>
+          <div className={s.heroImageNette}>
+            <Image src={hero.photo} alt="" fill priority sizes="(max-width: 1024px) 100vw, 58vw" style={{ objectPosition: hero.focus }} />
+          </div>
+        </div>
+        <div className={`col ${s.heroCol}`}>
+          <div className={s.heroGrille}>
+            <div className={s.heroTexte}>
+              <nav className={s.ariane} aria-label={hero.ariane.libelle}>
+                <ol>
+                  <li>
+                    <Link href={path(locale, ROUTES.services)}>{hero.ariane.services}</Link>
+                  </li>
+                  <li aria-current="page">{hero.ariane.nom}</li>
+                </ol>
+              </nav>
+              <h1 className={s.heroTitre}>
+                {hero.lignes.map((ligne, i) => (
+                  <span key={ligne} className={`${s.heroLigne} ${i === 1 ? s.heroLigne2 : ""}`}>
+                    {accentue(ligne, s.heroAccent)}
+                    {i === 0 ? " " : null}
+                  </span>
+                ))}
+              </h1>
+              {/* Sans le bouton « Réserver un appel de 30 min » (retiré le
+                  28/11/2026, demande d'Antonino) : l'appel final et la FAQ
+                  y mènent plus bas. */}
+              <p className={s.heroPhrase}>{sansVeuve(hero.texte)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. LES SECTIONS SUR BLANC. */}
+      {page.sections.map((section) => (
+        <Band key={section.id} id={section.id} className={`svp-clair ${s.zone} ${MARGES[section.type] ?? ""}`}>
+          {section.type === "flux" ? <Flux section={section} photo={hero.photo} focus={hero.focus} /> : <Contenu section={section} />}
+        </Band>
+      ))}
+
+      {/* 3. LE BLEU NUIT DE FIN DE PAGE : la première section sombre pose
+          le bleu nuit (`SectionNuit`) ; les suivantes, plus loin de la
+          précédente (`premiere` ou non). */}
+      {page.nuit.map((section, i) => (
+        <Band key={section.id} id={section.id} className={`svp-clair ${s.zone} ${i === 0 ? s.mNuitPremiere : s.mNuit}`}>
+          {i === 0 ? <SectionNuit aussi={bascule} /> : null}
+          <Contenu section={section} />
+        </Band>
+      ))}
+
+      {/* L'APPEL FINAL DE L'ACCUEIL, dans le même bleu nuit : sa question et
+          sa phrase propres à la page ; le champ et ses exemples, ceux de
+          l'accueil. */}
+      <AppelProjet locale={locale} appel={{ ...home.appel, ...page.appel }} className={s.appel} />
+
+      {/* 4. LA FAQ DE L'ACCUEIL. */}
+      {faq.length > 0 && (
+        <Band id="faq" className="rf-section">
+          <div data-rv-bloc="left">
+            <Lede title={page.faq.title} accents={[page.faq.accent]} />
+          </div>
+          <div className="section-gap-sm">
+            <FaqAccordion items={faq} apparition="left" />
+            <p className="faq-suite">
+              {page.faq.more}
+              <Link className="go" href={bookingHref(locale)}>
+                {ctaLabel[locale]}
+                <ArrowRight aria-hidden />
+              </Link>
+            </p>
+          </div>
+        </Band>
+      )}
+    </Shell>
+  );
+}
+
+/* LES FLUX (page Intégration) : la photo du service reste à l'écran à
+   gauche pendant que les trois exemples défilent à droite. */
+function Flux({ section, photo, focus }: { section: Extract<SectionService, { type: "flux" }>; photo: string; focus: string }) {
+  return (
+    <div className={s.flux}>
+      <div className={s.fluxPhoto} data-rv-fixe="">
+        <Image src={photo} alt="" fill sizes="(max-width: 1024px) 92vw, 36vw" style={{ objectPosition: focus }} />
+      </div>
+      <div className={s.fluxDroite}>
+        <div data-rv-bloc="bottom" data-rv-vue="">
+          <Titre texte={section.titre} />
+          <p className={s.fluxIntro}>{sansVeuve(section.texte)}</p>
+        </div>
+        <FluxBlocs blocs={section.blocs} />
+      </div>
+    </div>
+  );
+}

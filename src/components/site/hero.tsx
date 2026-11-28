@@ -28,6 +28,7 @@ export function Hero({
   layout = "inner",
   aside,
   strip,
+  fond,
   className,
   children,
 }: {
@@ -44,11 +45,13 @@ export function Hero({
   aside?: ReactNode;
   /** Une bande pleine largeur sous les deux colonnes (la bande de preuve). */
   strip?: ReactNode;
+  /** Le fond animé du hero (`FondVoile`). */
+  fond?: ReactNode;
   className?: string;
   children?: ReactNode;
 }) {
   return (
-    <PageHero layout={layout} kicker={eyebrow} title={title} aside={aside} strip={strip} className={className}>
+    <PageHero layout={layout} kicker={eyebrow} title={title} aside={aside} strip={strip} fond={fond} className={className}>
       {subtitle ? <p>{subtitle}</p> : null}
       {primaryCta || secondaryLink ? (
         <div className="btn-row hero-actions">

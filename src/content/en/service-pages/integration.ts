@@ -1,0 +1,171 @@
+import type { ServicePageContent } from "../../service-page-types";
+
+/**
+ * THE “INTEGRATION & CONNECTED SYSTEMS” PAGE (`/en/services/integration`),
+ * the English version of `fr/service-pages/integration.ts`.
+ *
+ * ⚠ The tools in the two rows (`outils`) must be confirmed by Synode: keep
+ * only the ones actually integrated.
+ */
+export const integration = {
+  key: "connect",
+  metaTitle: "Integration and connected systems · Synode",
+  metaDescription:
+    "CRM, accounting, online shop, calendar: Synode connects your software so that information entered once is correct everywhere, and your invoicing to Peppol. Free 30-min call.",
+  hero: {
+    ariane: { libelle: "Breadcrumb", services: "Services", nom: "Integration & connected systems" },
+    lignes: ["Tools that", "*finally talk to each other.*"],
+    texte:
+      "CRM, accounting, online shop, calendar: we connect your software so that information entered once is correct everywhere, with no re-keying or exports.",
+    photo: "/images/services/service-integration.webp",
+    focus: "50% 50%",
+  },
+  sections: [
+    {
+      type: "liste",
+      id: "what-we-connect",
+      titre: {
+        prefix: "We connect your",
+        rotating: ["CRM.", "accounting.", "online shop.", "calendar."],
+        full: "We connect your CRM, your accounting, your online shop and your calendar.",
+        fullEnd: "CRM, your accounting, your online shop and your calendar.",
+      },
+      etiquette: "What we connect",
+      lignes: [
+        {
+          titre: "CRM and sales",
+          texte: "Contacts, requests and opportunities land in your CRM on their own, with no copy-pasting.",
+          pour: ["For example", "HubSpot, Pipedrive, Teamleader"],
+        },
+        {
+          titre: "Invoicing and accounting",
+          texte: "Quotes, invoices and payments synced with your accounting, with no double entry.",
+          pour: ["For example", "Odoo, Exact Online, Yuki"],
+        },
+        {
+          titre: "Shop and payments",
+          texte: "Orders, stock and payments up to date everywhere, from the website to the invoice.",
+          pour: ["For example", "Shopify, WooCommerce, Stripe, Mollie"],
+        },
+        {
+          titre: "Calendar, email and documents",
+          texte: "Appointments, emails and files stored in the right place and shared with the right people.",
+          pour: ["For example", "Google Workspace, Microsoft 365"],
+        },
+        {
+          titre: "Software with no built-in connection",
+          texte: "When a tool offers no standard connection, we build the missing bridge.",
+          pour: ["For example", "industry software, an internal database"],
+        },
+      ],
+    },
+    {
+      type: "revele",
+      id: "one-system",
+      taille: "l",
+      texte:
+        "Every company works with several pieces of software: a CRM, accounting, a shop, a calendar, sometimes an industry tool. Our job is to make them *work together,* so that information flows on its own, to the right place at the right time, and your tools form *a single system* instead of each keeping part of your data.",
+    },
+    {
+      type: "peppol",
+      id: "peppol",
+      surtitre: "Mandatory in Belgium since 1 January 2026",
+      titre: "E-invoicing *with Peppol.*",
+      texte:
+        "Between Belgian companies, a PDF invoice is no longer enough: it must be sent and received in a structured format through the Peppol network. We connect your invoicing and your accounting to Peppol, without changing the way you work.",
+      etiquette: "What we set up",
+      lignes: [
+        "Sending and receiving your invoices through Peppol, from your current tools",
+        "Automatic sync with your accounting",
+        "Checking received invoices before payment",
+        "Foundations ready for the e-reporting planned for 2028",
+      ],
+    },
+    {
+      type: "flux",
+      id: "flows",
+      titre: "Flows that *hold up over time.*",
+      texte:
+        "Connecting two tools takes an hour. Making sure it still works a year from now, with errors handled and duplicates avoided, is our job.",
+      blocs: [
+        {
+          titre: "A request that moves on its own",
+          chaine: "Website form → CRM record → assigned to the right person → reply tracked",
+          texte: "No more requests forgotten in an inbox: each one is recorded, assigned and followed up until it’s answered.",
+        },
+        {
+          titre: "A new client welcomed without a miss",
+          chaine: "Contract signed → file created → documents requested → team notified",
+          texte: "Every new client follows the same path, whoever is looking after them.",
+        },
+        {
+          titre: "Invoices chased at the right time",
+          chaine: "Invoice issued → reminder with a payment link → alert if a call is needed",
+          texte: "Reminders go out on their own, and your team only steps in when it’s really needed.",
+        },
+      ],
+    },
+  ],
+  nuit: [
+    {
+      type: "outils",
+      id: "tools",
+      titre: {
+        prefix: "Your tools,",
+        rotating: ["connected.", "in sync.", "documented."],
+        full: "Your tools, connected, in sync and documented.",
+        fullEnd: "connected, in sync and documented.",
+      },
+      libelle: "Tools we connect",
+      rangees: [
+        ["HubSpot", "Pipedrive", "Teamleader", "Odoo", "Exact Online", "Yuki", "Stripe", "Mollie", "Shopify", "WooCommerce"],
+        ["Google Workspace", "Microsoft 365", "Outlook", "Gmail", "Notion", "Airtable", "Slack", "Calendly", "Excel", "Your website"],
+      ],
+    },
+    {
+      type: "etapes",
+      id: "our-approach",
+      titre: "How we run *an integration.*",
+      phrase: "Before connecting anything, we understand what moves through your business, and why.",
+      etapes: [
+        { titre: "Audit of your tools", texte: "We list your software, what each one holds and what your team copies by hand." },
+        { titre: "Flow plan", texte: "For each piece of data, we define the reference tool and the path it must follow." },
+        {
+          titre: "Connection and testing",
+          texte: "We connect your tools and test each flow on your real data, including the cases that cause problems.",
+        },
+        { titre: "Go-live", texte: "Flows are switched on one by one, then monitored over time." },
+      ],
+    },
+  ],
+  appel: {
+    titreAvant: "Which tools do you want to",
+    accent: "connect",
+    titreApres: "?",
+    texte:
+      "List your software and what you copy by hand today: in 30 minutes we’ll tell you what can flow on its own.",
+  },
+  faq: {
+    title: "Common questions",
+    accent: "Common",
+    more: "Another question?",
+    items: [
+      {
+        q: "Is our invoicing software ready for Peppol?",
+        a: "Not always. We check what your tool allows, then connect it to Peppol or recommend the simplest solution.",
+      },
+      {
+        q: "Is our business interrupted during the setup?",
+        a: "No. Each flow is tested separately, then switched on when it’s ready. Your team keeps working as usual.",
+      },
+      {
+        q: "How long does an integration take?",
+        a: "It depends on the number of tools and the quality of the data. The timeline is set in writing after the audit.",
+      },
+      {
+        q: "Who looks after the connections over time?",
+        a: "Software vendors keep changing their tools. A maintenance subscription, priced in the quote, keeps your connections up to date.",
+      },
+    ],
+  },
+} as const satisfies ServicePageContent;

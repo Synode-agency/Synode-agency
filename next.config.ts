@@ -81,7 +81,9 @@ const nextConfig: NextConfig = {
      indexée ou citée ailleurs, mène à la page qui a repris son contenu, et
      les six anciennes offres à l'ancre de leur service. Les adresses
      anglaises ont été traduites (`/en/work`, `/en/about`…) : les anciennes
-     y mènent aussi.
+     y mènent aussi. Depuis le 28/11/2026, les anciennes offres mènent à la
+     page de leur service (`/services/ia-automatisation`…), et non plus à
+     son bloc de la page Services.
 
      L'ordre compte : une adresse précise avant le motif qui la couvrirait
      (`/en/realisations/synode-prospect` avant `/en/realisations/:slug`).
@@ -91,19 +93,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     const FR: [string, string][] = [
       ["/solutions", "/services"],
-      ["/solutions/integrations-systemes-connectes", "/services#connecter"],
-      ["/solutions/automatisations-intelligentes", "/services#connecter"],
-      ["/solutions/agents-ia", "/services#ia"],
-      ["/solutions/assistants-agents-ia", "/services#ia"],
-      ["/solutions/logiciels-applications-ia", "/services#logiciel"],
-      ["/solutions/data-intelligence", "/services#logiciel"],
+      ["/solutions/integrations-systemes-connectes", "/services/integration-systemes-connectes"],
+      ["/solutions/automatisations-intelligentes", "/services/ia-automatisation"],
+      ["/solutions/agents-ia", "/services/ia-automatisation"],
+      ["/solutions/assistants-agents-ia", "/services/ia-automatisation"],
+      ["/solutions/logiciels-applications-ia", "/services/developpement-logiciel"],
+      ["/solutions/data-intelligence", "/services/developpement-logiciel"],
       ["/solutions/formation-adoption-ia", "/services#inclus"],
       ["/solutions/:slug", "/services"],
       ["/cas-usage", "/services"],
       /* Sauf l'image d'aperçu de la page (`opengraph-image-…`), servie
          sous cette adresse : redirigée, la page Services sortait sans
-         aperçu une fois partagée (constaté le 27/11/2026). */
-      ["/services/:slug((?!opengraph-image).*)", "/services"],
+         aperçu une fois partagée (constaté le 27/11/2026). Et sauf les
+         pages des quatre services (28/11/2026), avec ce qu'elles servent
+         sous leur adresse (leur image d'aperçu). */
+      ["/services/:slug((?!opengraph-image)(?!(?:developpement-logiciel|ia-automatisation|integration-systemes-connectes|site-web-application-mobile)(?:/|$)).*)", "/services"],
       ["/expertise", "/services"],
       ["/expertise/:slug", "/services"],
       ["/faq", "/services"],
@@ -116,16 +120,16 @@ const nextConfig: NextConfig = {
     ];
     const EN: [string, string][] = [
       ["/en/solutions", "/en/services"],
-      ["/en/solutions/integrations-systemes-connectes", "/en/services#connect"],
-      ["/en/solutions/automatisations-intelligentes", "/en/services#connect"],
-      ["/en/solutions/agents-ia", "/en/services#ai"],
-      ["/en/solutions/assistants-agents-ia", "/en/services#ai"],
-      ["/en/solutions/logiciels-applications-ia", "/en/services#software"],
-      ["/en/solutions/data-intelligence", "/en/services#software"],
+      ["/en/solutions/integrations-systemes-connectes", "/en/services/integration-connected-systems"],
+      ["/en/solutions/automatisations-intelligentes", "/en/services/ai-automation"],
+      ["/en/solutions/agents-ia", "/en/services/ai-automation"],
+      ["/en/solutions/assistants-agents-ia", "/en/services/ai-automation"],
+      ["/en/solutions/logiciels-applications-ia", "/en/services/software-development"],
+      ["/en/solutions/data-intelligence", "/en/services/software-development"],
       ["/en/solutions/formation-adoption-ia", "/en/services#included"],
       ["/en/solutions/:slug", "/en/services"],
       ["/en/cas-usage", "/en/services"],
-      ["/en/services/:slug((?!opengraph-image).*)", "/en/services"],
+      ["/en/services/:slug((?!opengraph-image)(?!(?:software-development|ai-automation|integration-connected-systems|website-mobile-app)(?:/|$)).*)", "/en/services"],
       ["/en/expertise", "/en/services"],
       ["/en/expertise/:slug", "/en/services"],
       ["/en/faq", "/en/services"],

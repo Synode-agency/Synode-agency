@@ -14,6 +14,7 @@ import { Temoignages } from "@/components/site/temoignages";
 import { ServicesGrid } from "@/components/site/services-grid";
 import { TitreAnime } from "@/components/site/titre-anime";
 import { ApproachScroll } from "@/components/site/approach-scroll";
+import { FondVoile } from "@/components/site/fond-voile";
 import { ROUTES, getContent, path, type Locale } from "@/content";
 import { ctaLabel } from "@/content/cta";
 import { bookingHref } from "@/lib/routes";
@@ -168,6 +169,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Hero
         locale={locale}
         className={`home-page-hero home-hero ${accentFont.variable}`}
+        /* Ses lueurs se posent à l'arrivée (28/11/2026). */
+        fond={<FondVoile voile="accueil" />}
         eyebrow={surtitreHero(home.hero.eyebrow)}
         title={home.hero.title.split("\n").map((line, i) => (
           /* Une ligne par `\n`, décalées l'une de l'autre dès 768px ; sur

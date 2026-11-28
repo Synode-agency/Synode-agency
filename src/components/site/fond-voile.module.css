@@ -1,0 +1,46 @@
+/* =====================================================================
+   LE FOND DES HEROS, SES LUEURS QUI SE POSENT À L'ARRIVÉE (28/11/2026).
+   Voir `fond-voile.tsx`.
+   ===================================================================== */
+.fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--fond-nuit);
+}
+/* Une lueur par calque, placée comme dans la composition d'origine (la
+   même image de fond, la même place, `--voile-pos`). */
+.calque {
+  position: absolute;
+  inset: 0;
+  background-position: var(--voile-pos);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform-origin: var(--origine);
+  /* 3 secondes, lentement : une courbe douce aux deux bouts (« sinus »),
+     sans à-coup au départ ni à l'arrivée. */
+  animation: voile-se-pose 3s cubic-bezier(0.37, 0, 0.63, 1) both;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: var(--grain-nuit);
+}
+/* Le départ de chaque lueur : un peu agrandie (elle glisse), quelques
+   degrés de teinte à côté, plus vive ou plus pâle ; l'arrivée, sa place
+   et sa couleur exactes (les valeurs de base du calque). */
+@keyframes voile-se-pose {
+  from {
+    opacity: var(--opacite, 1);
+    filter: hue-rotate(var(--teinte, 0deg)) brightness(var(--intensite, 1));
+    transform: scale(var(--echelle));
+  }
+}
+/* Sans mouvement : le fond est fixe d'emblée. */
+@media (prefers-reduced-motion: reduce) {
+  .calque {
+    animation: none;
+  }
+}

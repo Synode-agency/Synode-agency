@@ -84,6 +84,7 @@ export function PageHero({
   title,
   aside,
   strip,
+  fond,
   className,
   children,
 }: {
@@ -96,6 +97,8 @@ export function PageHero({
   title: ReactNode;
   aside?: ReactNode;
   strip?: ReactNode;
+  /** Le fond animé du hero (`FondVoile`), posé sous tout le reste. */
+  fond?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
@@ -112,6 +115,7 @@ export function PageHero({
 
   return (
     <section id={id} className={shell}>
+      {fond}
       <div className="col studio-hero-inner">
         {layout === "feature" ? (
           <>

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Band, Shell } from "@/components/site/shell";
 import { Lede } from "@/components/site/lede";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -14,9 +14,10 @@ import { SectionNuit } from "@/components/site/section-nuit";
 import { ServicesSplit } from "@/components/site/services-split";
 import { InclusCartes } from "@/components/site/inclus-carte";
 import { TitreAnime } from "@/components/site/titre-anime";
+import { FondVoile } from "@/components/site/fond-voile";
 import { getContent, includedAnchor, serviceAnchor, type Locale } from "@/content";
 import { ctaLabel } from "@/content/cta";
-import { bookingHref } from "@/lib/routes";
+import { bookingHref, servicePageHref } from "@/lib/routes";
 import { sansVeuve } from "@/lib/sans-veuve";
 import m from "./services-page.module.css";
 
@@ -75,7 +76,7 @@ function deuxLignes(lignes: readonly string[]): ReactNode {
 export function ServicesPage({ locale }: { locale: Locale }) {
   const { services: s, home } = getContent(locale);
   const faq = s.faq.items.filter((item) => item.a.trim() !== "");
-  const items = s.items.map((item) => ({ ...item, anchor: serviceAnchor(locale, item.key) }));
+  const items = s.items.map((item) => ({ ...item, anchor: serviceAnchor(locale, item.key), href: servicePageHref(locale, item.key) }));
 
   return (
     <Shell locale={locale}>
@@ -84,6 +85,8 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           celles de l'accueil, la phrase et la barre en fondu ensuite
           (`refonte.css`). */}
       <section id="top" className="services-hero">
+        {/* Le fond : ses lueurs se posent à l'arrivée (28/11/2026). */}
+        <FondVoile voile="services" />
         <div className="col services-hero-col">
           {/* Le titre et la phrase, centrés dans la place au-dessus de la
               barre (comme ceux de l'accueil) ; alignés à gauche sur
@@ -112,20 +115,21 @@ export function ServicesPage({ locale }: { locale: Locale }) {
             <p className="services-hero-texte">{sansVeuve(s.hero.subtitle)}</p>
           </div>
           {/* La barre des quatre services, qui termine le hero : une colonne
-              par service, chacune mène à son bloc plus bas. */}
+              par service, chacune mène à la page du service (28/11/2026 ;
+              à son bloc plus bas avant). */}
           <nav className="services-barre" aria-label={s.hero.tilesLabel}>
             <ul>
               {items.map((item) => (
                 <li key={item.key}>
-                  <a href={`#${item.anchor}`}>
+                  <Link href={item.href}>
                     <span className="services-barre-nom">{deuxLignes(item.name)}</span>
                     <span className="services-barre-bas">
                       <span className="services-barre-ligne">{item.line}</span>
                       <span className="services-barre-fleche" aria-hidden="true">
-                        <ArrowDown />
+                        <ArrowRight />
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

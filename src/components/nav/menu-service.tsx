@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { serviceHref, type Locale, type ServiceKey } from "@/lib/routes";
+import { servicePageHref, type Locale, type ServiceKey } from "@/lib/routes";
 import s from "./menu-service.module.css";
 
 /**
@@ -34,8 +34,9 @@ export function ServiceVisual({
   );
 }
 
-/** Où mène un service : son bloc de la page Services (les quatre en ont un
- *  depuis le 25/11/2026). */
+/** Où mène un service : SA PAGE (28/11/2026, demande d'Antonino : partout,
+ *  dans la barre, les menus et sur l'accueil, la carte d'un service mène à
+ *  sa page ; la page Services reste la vue d'ensemble). */
 export function lienService(locale: Locale, key: string) {
-  return serviceHref(locale, key as ServiceKey);
+  return servicePageHref(locale, key as ServiceKey);
 }

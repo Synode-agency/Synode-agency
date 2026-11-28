@@ -1076,11 +1076,12 @@ main > #etapes .titre-anime-traits {
      nuit au défilement de chacune, et les pages 404, erreur et Merci. La
      place de la lueur principale cale l'image sur téléphone, où seul le
      milieu de l'écran large reste visible.
+   LES HEROS DE L'ACCUEIL, DE SERVICES ET DES PAGES DE SERVICE (28/11/2026) :
+   leurs lueurs sont sur des calques (`public/fonds/calques/`, une par
+   fichier), qui se posent à l'arrivée en 3 secondes (`FondVoile`).
    Sur `:root` : le calque `.fond-nuit` n'est pas dans `.site-page`. */
 :root {
   --grain-nuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.2 -0.08' result='b'/%3E%3CfeColorMatrix in='a' values='0 0 0 0 0 0 0 0 0 0.02 0 0 0 0 0.06 0 0 0 -0.14 0.055' result='c'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='1' seed='7' stitchTiles='stitch' result='d'/%3E%3CfeColorMatrix in='d' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 -0.058' result='e'/%3E%3CfeMerge%3E%3CfeMergeNode in='c'/%3E%3CfeMergeNode in='e'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 300px 300px repeat;
-  --voile-accueil: url("/fonds/voile-accueil.svg") 68% 42% / cover no-repeat;
-  --voile-services: url("/fonds/voile-services.svg") 17% 10% / cover no-repeat;
   --voile-nuit: url("/fonds/voile-nuit.svg") 24% 58% / cover no-repeat;
   --voile-nuit-services: url("/fonds/voile-nuit-services.svg") 78% 66% / cover no-repeat;
   --voile-systeme: url("/fonds/voile-systeme.svg") 74% 24% / cover no-repeat;
@@ -1802,10 +1803,11 @@ main > section.case-hero p.case-note {
   flex-direction: column;
   overflow: clip;
   /* LE FOND (27/11/2026, demande d'Antonino : « le même fond que celui de
-     Construisons la suite, texturé », à la place de ses images) : le grain
-     du bleu nuit et son voile, propre à ce hero depuis le 28/11/2026
-     (`--grain-nuit`, `--voile-accueil`, sur `:root`, plus haut). */
-  background: var(--grain-nuit), var(--voile-accueil), var(--hero-bg);
+     Construisons la suite, texturé », à la place de ses images) : le bleu
+     nuit ; son voile et son grain sont dans `FondVoile` (28/11/2026 : ses
+     lueurs se posent à l'arrivée), sous le contenu. */
+  isolation: isolate;
+  background: var(--hero-bg);
 }
 /* LA BARRE DE L'ACCUEIL (24/11/2026) : sans fond ni ombre, posée sur le
    hero. Au défilement, elle se replie dans le bouton ☰, et le haut de
@@ -2468,8 +2470,10 @@ main > section.services-hero {
   padding-top: var(--header-h);
   padding-bottom: 0;
   color: #ffffff;
-  /* La lueur en haut à gauche (`--voile-services`, plus haut). */
-  background: var(--grain-nuit), var(--voile-services), var(--fond-nuit);
+  /* Le bleu nuit ; la lueur en haut à gauche et le grain sont dans
+     `FondVoile` (28/11/2026 : ses lueurs se posent à l'arrivée). */
+  isolation: isolate;
+  background: var(--fond-nuit);
 }
 .services-hero-col {
   display: flex;
@@ -2699,10 +2703,19 @@ main > section.services-hero h1 .hero-title-line--2 {
   .services-barre li + li {
     border-top: 1px solid rgb(201 209 222 / 16%);
   }
+  /* TOUTE LA LARGEUR DU TÉLÉPHONE (28/11/2026, demande d'Antonino : le
+     nom, la ligne et la flèche touchaient les bords de la case au survol,
+     et la case se touchera du doigt) : la barre déborde des marges de la
+     colonne jusqu'aux bords de l'écran, filets compris, et chaque lien
+     reprend ces marges à l'intérieur. Ses textes et sa flèche restent à
+     leur place, alignés sur le titre. */
+  .services-barre {
+    margin-inline: calc(-1 * var(--band-pad-x));
+  }
   .services-barre a {
     gap: 20px;
     min-height: 0;
-    padding: 22px 0;
+    padding: 22px var(--band-pad-x);
   }
 }
 /* Moins de mouvement : la phrase en simple fondu, la barre tout de suite. */

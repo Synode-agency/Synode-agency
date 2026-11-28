@@ -34,12 +34,32 @@ export const ROUTES = {
  * la même adresse, préfixée de `/en` : `/en/services`, `/en/contact`. Une
  * sous-page suit sa page : `/realisations/nexus` devient `/en/work/nexus`.
  */
+/**
+ * LES PAGES DES QUATRE SERVICES (28/11/2026), sous la page Services : le
+ * dernier segment de leur adresse, en français et en anglais. Des mots
+ * clés descriptifs, de deux à quatre mots, comme les agences belges
+ * (relevé du 28/11/2026 sur treize agences : un dossier `/services/`, puis
+ * `creation-sites-web`, `mobile-app-development`, `machine-learning`…,
+ * jamais un seul mot), choisis par Antonino ; l'anglais les traduit.
+ * ⚠ Changer une adresse publiée : ajouter sa redirection dans
+ * `next.config.ts`.
+ */
+const SERVICE_SLUGS = {
+  software: { fr: "developpement-logiciel", en: "software-development" },
+  ai: { fr: "ia-automatisation", en: "ai-automation" },
+  connect: { fr: "integration-systemes-connectes", en: "integration-connected-systems" },
+  web: { fr: "site-web-application-mobile", en: "website-mobile-app" },
+} as const satisfies Record<ServiceKey, Record<Locale, string>>;
+
 const EN_ROUTES: Record<string, string> = {
   [ROUTES.work]: "/work",
   [ROUTES.about]: "/about",
   [ROUTES.thanks]: "/thanks",
   [ROUTES.legalNotice]: "/legal-notice",
   [ROUTES.privacy]: "/privacy",
+  /* Les pages des services : `/services/developpement-logiciel` devient
+     `/services/software-development`. */
+  ...Object.fromEntries(Object.values(SERVICE_SLUGS).map(({ fr, en }) => [`${ROUTES.services}/${fr}`, `${ROUTES.services}/${en}`])),
 };
 
 /* Remplace le début d'une adresse selon une table : `/realisations/nexus`
@@ -114,6 +134,15 @@ export const serviceAnchor = (locale: Locale, key: ServiceKey) => SERVICE_ANCHOR
 
 /** serviceHref("fr", "ai") -> "/services#ia" */
 export const serviceHref = (locale: Locale, key: ServiceKey) => `${path(locale, ROUTES.services)}#${SERVICE_ANCHORS[key][locale]}`;
+
+/** Le dernier segment de l'adresse d'une page de service, dans une langue. */
+export const serviceSlug = (locale: Locale, key: ServiceKey) => SERVICE_SLUGS[key][locale];
+
+/** L'adresse française d'une page de service : servicePageRoute("ai") -> "/services/ia-automatisation". */
+export const servicePageRoute = (key: ServiceKey) => `${ROUTES.services}/${SERVICE_SLUGS[key].fr}`;
+
+/** servicePageHref("en", "software") -> "/en/services/software-development" */
+export const servicePageHref = (locale: Locale, key: ServiceKey) => path(locale, servicePageRoute(key));
 
 /**
  * Les ancres qui changent de nom d'une langue à l'autre, par paires. Le
