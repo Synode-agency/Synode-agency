@@ -1,0 +1,1732 @@
+/* =====================================================================
+   L'ILLUSTRATION ANIMÉE DE COORY (réalisations, 28/11/2026)
+
+   Les styles FIXES de `coory-visuel.dc.html`, recopiés valeur pour
+   valeur : une classe par style inline de l'original, dans l'ordre du
+   dessin. Ce qui change avec le temps (opacités, transformations,
+   couleurs qui s'allument, textes saisis) reste inline dans le composant.
+   Corriger une valeur ici, c'est s'écarter de l'original : le corriger
+   d'abord, puis recopier.
+   ===================================================================== */
+
+/* ---- LE CADRE NEUTRE. L'original est dessiné dans une page vierge, avec
+   les styles du navigateur par défaut. Le site, lui, pose des règles
+   globales (Tailwind) qui changeraient son rendu : boîtes en
+   `border-box`, images et SVG en bloc, interligne de 1,5, réglages
+   typographiques du <body> (« ss01 », `optimizeLegibility`) qui
+   s'héritent. On rend à l'illustration, et à elle seule, l'environnement
+   d'origine. Les règles de remise à zéro sont dans `:where()` : sans
+   poids, n'importe quelle classe du dessin les remplace. ---- */
+.racine {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: visible;
+  background: transparent;
+  /* La scène se met à l'échelle de cette largeur dès le HTML du serveur
+     (voir `.scene`) : la racine est donc un conteneur de requête. */
+  container-type: inline-size;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  font-variant: normal;
+  font-stretch: normal;
+  font-kerning: auto;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  font-synthesis: weight style small-caps;
+  line-height: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-shadow: none;
+  text-rendering: auto;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  text-wrap: wrap;
+  color: #000000;
+  /* La petite feuille du <helmet> de l'original. */
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.racine),
+:where(.racine) *,
+:where(.racine) *::before,
+:where(.racine) *::after {
+  box-sizing: content-box;
+}
+
+:where(.racine) :where(img, svg) {
+  display: inline;
+  vertical-align: baseline;
+  max-width: none;
+}
+
+/* ---- LA SCÈNE : 800 × 500, réduite d'un bloc depuis le coin haut gauche.
+   `tan(atan2(100cqw, 800px))` vaut largeur ÷ 800, sans unité : la mise à
+   l'échelle est juste dès le HTML du serveur, avant tout JavaScript, donc
+   sans saut au chargement. Le composant pose ensuite la même valeur
+   inline, mesurée par ResizeObserver (navigateurs qui ne comprendraient
+   pas cette formule). ---- */
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 500px;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, 800px)));
+  font-family: var(--font-jakarta), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1c1c28;
+}
+
+/* =====================================================================
+   L'ORDINATEUR
+   ===================================================================== */
+
+.bureau {
+  position: absolute;
+  left: 22px;
+  top: 46px;
+  width: 740px;
+  height: 452px;
+  transform-origin: 0 0;
+  transform: scale(0.82);
+}
+
+.ecran {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #f3f3f7;
+  border: 1px solid #e3e3ec;
+  box-shadow: 0 40px 80px rgba(40, 30, 90, 0.16), 0 4px 12px rgba(40, 30, 90, 0.06);
+  overflow: hidden;
+}
+
+/* La barre du navigateur. */
+.barre {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #ececf2;
+}
+
+.feu {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e3e3ea;
+}
+
+.adresse {
+  margin: 0 auto;
+  font-size: 9.5px;
+  color: #8a8d9a;
+  padding: 3px 40px;
+  border-radius: 6px;
+  background: #f4f4f8;
+  white-space: nowrap;
+}
+
+/* Le menu latéral. */
+.menu {
+  position: absolute;
+  left: 8px;
+  top: 36px;
+  bottom: 8px;
+  width: 140px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+}
+
+.menuLogo {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.menuLien {
+  margin: 0 6px;
+  height: 25px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+
+.contenu {
+  position: absolute;
+  left: 156px;
+  right: 8px;
+  top: 36px;
+  bottom: 8px;
+}
+
+/* L'en-tête des trois pages (tableau de bord, agenda, tâches). */
+.entete {
+  height: 40px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 14px;
+  white-space: nowrap;
+}
+
+.enteteAgenda {
+  padding: 0 10px 0 12px;
+}
+
+.enteteTitre {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.boutonIa {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #7c5cfa;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.boutonNoir {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #16161f;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* « + Nouvelle séance » : son fond vient du temps (`nsBg`). */
+.boutonSeance {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.choix {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ececf2;
+}
+
+.fleches {
+  font-size: 11px;
+  color: #6b6e7b;
+}
+
+/* ---- Le tableau de bord. ---- */
+.cartes {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.carte {
+  height: 112px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 10px 12px;
+}
+
+.carteViolette {
+  border-color: #dcd3fe;
+}
+
+.etiquette {
+  font-size: 8.5px;
+  letter-spacing: 1px;
+  color: #6b6e7b;
+}
+
+.heure {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #7c5cfa;
+}
+
+.carteTitre {
+  margin-top: 4px;
+  font-size: 10.5px;
+}
+
+.carteDetail {
+  margin-top: 2px;
+  font-size: 9px;
+  color: #6b6e7b;
+}
+
+.carteTete {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.compteur {
+  font-size: 9px;
+  color: #7c5cfa;
+  background: #f1eeff;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.tache {
+  margin-top: 9px;
+  display: flex;
+  gap: 7px;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.tacheSuivante {
+  margin-top: 8px;
+}
+
+.rond {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #d5d6de;
+}
+
+.montant {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+.carteNote {
+  margin-top: 3px;
+  font-size: 9px;
+  color: #6b6e7b;
+}
+
+.prevus {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #eaf8ef;
+  color: #1f8a4c;
+}
+
+.aVenir {
+  margin-top: 8px;
+  height: 240px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 10px 12px;
+}
+
+.voirTout {
+  font-weight: 400;
+  font-size: 9.5px;
+  color: #7c5cfa;
+}
+
+.seances {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.seance {
+  height: 34px;
+  display: grid;
+  grid-template-columns: 8px 40px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 9.5px;
+}
+
+.point {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.gras {
+  font-weight: 600;
+}
+
+.seanceNom {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #4a4d5a;
+}
+
+.seanceType {
+  font-size: 9px;
+}
+
+/* ---- L'agenda. ---- */
+.agenda {
+  margin-top: 8px;
+  height: 360px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 0 8px 8px;
+  overflow: hidden;
+  transition: opacity 0.35s;
+}
+
+.jours {
+  display: grid;
+  grid-template-columns: 28px repeat(7, minmax(0, 1fr));
+  height: 38px;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid #ececf2;
+}
+
+.jour {
+  font-size: 8.5px;
+  line-height: 1.2;
+}
+
+.jourNumero {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.grille {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px repeat(7, minmax(0, 1fr));
+  height: 308px;
+}
+
+.heures {
+  position: relative;
+}
+
+.heureLigne {
+  position: absolute;
+  left: 4px;
+  font-size: 8px;
+  color: #9a9daa;
+}
+
+.colonne {
+  position: relative;
+  border-left: 1px solid #f0f0f5;
+}
+
+.creneau {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 58px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1.5px dashed #9f8bfb;
+  background: #f1eeff;
+  transition: opacity 0.25s;
+}
+
+.evenement {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  padding: 3px 5px;
+  overflow: hidden;
+  font-size: 8.5px;
+  line-height: 1.25;
+  transition: opacity 0.4s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s;
+}
+
+.evenementNom {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Les tâches. ---- */
+.taches {
+  margin-top: 8px;
+  height: 360px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  overflow: hidden;
+  transition: opacity 0.35s;
+}
+
+.tachesGauche {
+  position: relative;
+  background: #fafafc;
+  border-right: 1px solid #ececf2;
+  padding: 8px;
+}
+
+.tuiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tuile {
+  height: 50px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 6px 7px;
+  transition: background 0.3s;
+}
+
+.tuileTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tuileIcone {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.tuileNombre {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tuileNom {
+  margin-top: 6px;
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+.mesListes {
+  margin: 12px 0 4px 4px;
+  font-size: 7.5px;
+  letter-spacing: 1px;
+  color: #8a8d9a;
+}
+
+.liste {
+  height: 24px;
+  border-radius: 6px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9.5px;
+  transition: background 0.4s;
+}
+
+.listeIcone {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 7px;
+}
+
+.listeNom {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.listeNombre {
+  color: #6b6e7b;
+  font-size: 9px;
+  padding-right: 6px;
+}
+
+.nouvelleListe {
+  height: 24px;
+  margin-top: 2px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9.5px;
+  background: #ffffff;
+  border: 1px solid #c9bcff;
+}
+
+.rondGris {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #dadae2;
+}
+
+.saisie {
+  white-space: nowrap;
+}
+
+.caretListe {
+  width: 1px;
+  height: 11px;
+  background: #7c5cfa;
+}
+
+.ajoutListe {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #7c5cfa;
+  white-space: nowrap;
+}
+
+.minLargeur {
+  min-width: 0;
+}
+
+.tachesTete {
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 84px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ececf2;
+}
+
+.tachesTitre {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tachesCompte {
+  font-size: 9px;
+  color: #6b6e7b;
+  white-space: nowrap;
+}
+
+.tacheLigne {
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ececf2;
+  transition: background 0.5s;
+}
+
+.rondTache {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #d5d6de;
+}
+
+.tacheTitre {
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.tacheMeta {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8.5px;
+  color: #6b6e7b;
+  white-space: nowrap;
+}
+
+.initiales {
+  font-size: 6.5px;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: #f1eeff;
+  color: #7c5cfa;
+}
+
+.tachePoint {
+  margin-left: 4px;
+}
+
+.encre {
+  color: #1c1c28;
+}
+
+.nouvelleTache {
+  height: 38px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nouvelleTacheTexte {
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.caretTache {
+  width: 1px;
+  height: 12px;
+  background: #7c5cfa;
+}
+
+/* ---- Le voile sombre derrière une fenêtre (ordinateur et téléphone). ---- */
+.voile {
+  position: absolute;
+  inset: 0;
+  background: #16161f;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+/* ---- La fenêtre « Nouvelle séance ». ---- */
+.modale {
+  position: absolute;
+  left: 190px;
+  top: 64px;
+  width: 400px;
+  height: 330px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 18px 20px;
+  box-shadow: 0 30px 60px rgba(20, 20, 40, 0.25);
+  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modaleTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modaleTitre {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.modaleSousTitre {
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: #6b6e7b;
+}
+
+.fermer {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f1f1f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.libelle {
+  margin-top: 10px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.libellePremier {
+  margin-top: 12px;
+}
+
+.segments {
+  margin-top: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f1f1f6;
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.segmentActif {
+  padding: 5px 0;
+  border-radius: 6px;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.segment {
+  padding: 5px 0;
+  color: #6b6e7b;
+}
+
+.champ {
+  margin-top: 5px;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  background: #f4f4f8;
+  border: 1px solid #ececf2;
+}
+
+/* Le champ « Titre » : sa bordure et sa couleur viennent du temps. */
+.champSaisi {
+  margin-top: 5px;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  background: #f4f4f8;
+  transition: border-color 0.3s;
+}
+
+.champListe {
+  justify-content: space-between;
+}
+
+.caretModale {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin-left: 1px;
+  background: #7c5cfa;
+}
+
+.champs {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+}
+
+.champNom {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.grisClair {
+  color: #8a8d9a;
+}
+
+.modaleActions {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.annuler {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #e3e3ec;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.creer {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* ---- Le pointeur de la souris. ---- */
+.pointeur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.pointeurDessin {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+/* =====================================================================
+   LE TÉLÉPHONE
+   ===================================================================== */
+
+.telephone {
+  position: absolute;
+  left: 566px;
+  top: 42px;
+  width: 210px;
+  height: 432px;
+  box-sizing: border-box;
+  border-radius: 34px;
+  border: 7px solid #1c1c28;
+  background: #f4f4f8;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(40, 30, 90, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.encoche {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 62px;
+  height: 16px;
+  margin-left: -31px;
+  border-radius: 9px;
+  background: #1c1c28;
+  z-index: 9;
+}
+
+.statut {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.batterie {
+  width: 15px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1.2px solid #1c1c28;
+  box-sizing: border-box;
+}
+
+.telTete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 0;
+}
+
+.burger {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: transform 0.2s;
+}
+
+.telTitre {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.telIa {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #7c5cfa;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Les deux pages qui se relaient sous l'en-tête (accueil, comptabilité). */
+.telPage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62px;
+  bottom: 0;
+  padding: 0 9px;
+  transition: opacity 0.3s;
+}
+
+/* ---- L'accueil du téléphone. ---- */
+.telCartes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.telCarte {
+  height: 92px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 8px;
+}
+
+/* Après `.telCarte`, dont la bordure l'écraserait sinon. */
+.telCarteViolette {
+  border-color: #dcd3fe;
+}
+
+.telEtiquette {
+  font-size: 6.5px;
+  letter-spacing: 0.4px;
+  color: #6b6e7b;
+  white-space: nowrap;
+}
+
+.telHeure {
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #7c5cfa;
+}
+
+.telCarteTitre {
+  margin-top: 4px;
+  font-size: 8.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telCarteDetail {
+  font-size: 7.5px;
+  color: #6b6e7b;
+}
+
+.telCarteNom {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.telTache {
+  margin-top: 6px;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+.telTacheSuivante {
+  margin-top: 5px;
+}
+
+.telBloc {
+  margin-top: 7px;
+  height: 118px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 8px 10px;
+}
+
+.telBlocBas {
+  height: 86px;
+}
+
+.telSeanceActive {
+  margin-top: 7px;
+  border-radius: 7px;
+  background: #f1eeff;
+  padding: 6px 8px;
+  font-size: 8px;
+}
+
+.telSeance {
+  margin-top: 5px;
+  padding: 6px 8px;
+  font-size: 8px;
+}
+
+.telEncaisses {
+  font-size: 7px;
+  letter-spacing: 0.8px;
+  color: #6b6e7b;
+}
+
+.telMontant {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---- La comptabilité du téléphone. ---- */
+.periodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 9px;
+  font-size: 8.5px;
+  text-align: center;
+  color: #6b6e7b;
+}
+
+.periode {
+  padding: 5px 0;
+}
+
+.periodeActive {
+  padding: 5px 0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1c1c28;
+  font-weight: 600;
+}
+
+.resultat {
+  margin-top: 6px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 9px 10px;
+}
+
+.resultatNom {
+  font-size: 8px;
+  color: #6b6e7b;
+}
+
+.resultatValeur {
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  transition: color 0.4s;
+}
+
+.resultatNote {
+  font-size: 7.5px;
+  color: #6b6e7b;
+}
+
+.cases {
+  margin-top: 7px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.case {
+  border-radius: 7px;
+  background: #f6f6fa;
+  padding: 6px 7px;
+}
+
+.caseLarge {
+  grid-column: 1 / -1;
+}
+
+.caseNom {
+  font-size: 7.5px;
+  color: #6b6e7b;
+}
+
+/* « Dépensé » n'a pas `nowrap` dans l'original : gardé tel quel. */
+.caseValeur {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.uneLigne {
+  white-space: nowrap;
+}
+
+.violet {
+  color: #7c5cfa;
+}
+
+.orange {
+  color: #f2b23a;
+}
+
+.gris {
+  color: #6b6e7b;
+}
+
+.graphique {
+  margin-top: 7px;
+  height: 118px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 8px 10px;
+}
+
+.graphiqueTete {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.legende {
+  font-weight: 400;
+  font-size: 7px;
+  color: #6b6e7b;
+}
+
+.barres {
+  margin-top: 8px;
+  height: 72px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 7px;
+  border-bottom: 1px solid #ececf2;
+}
+
+.barresMois {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+}
+
+.barreGagne {
+  width: 6px;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.barreDepense {
+  width: 4px;
+  border-radius: 2px 2px 0 0;
+  background: #fcd9a0;
+}
+
+/* ---- Le bouton « + » flottant. ---- */
+.plus {
+  position: absolute;
+  right: 11px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #16161f;
+  color: #ffffff;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(20, 20, 40, 0.3);
+  transition: transform 0.2s;
+}
+
+/* ---- Le menu du téléphone. ---- */
+.telMenu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62px;
+  bottom: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 2px 10px;
+  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.telMenuNom {
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #8a8d9a;
+  margin: 4px 0 4px 6px;
+}
+
+.telMenuLien {
+  height: 26px;
+  border-radius: 7px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* ---- L'assistant IA du téléphone. ---- */
+.assistant {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62px;
+  bottom: 0;
+  box-sizing: border-box;
+  background: #f4f4f8;
+  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.assistantVide {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 70px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+
+.assistantIcone {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: #7c5cfa;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.assistantQuestion {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.assistantAide {
+  margin-top: 3px;
+  font-size: 8px;
+  color: #6b6e7b;
+}
+
+.bulle {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 160px;
+  height: 44px;
+  box-sizing: border-box;
+  border-radius: 10px 10px 3px 10px;
+  background: #7c5cfa;
+  color: #ffffff;
+  padding: 6px 8px;
+  font-size: 8px;
+  line-height: 1.35;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.reflexion {
+  position: absolute;
+  left: 10px;
+  top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  font-size: 8px;
+  color: #6b6e7b;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.points {
+  color: #7c5cfa;
+  letter-spacing: 1px;
+}
+
+.programme {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 60px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+  padding: 8px;
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.programmeTete {
+  height: 28px;
+}
+
+.programmeTitre {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.programmeSousTitre {
+  margin-top: 2px;
+  font-size: 7.5px;
+  color: #6b6e7b;
+  white-space: nowrap;
+}
+
+.phase {
+  height: 20px;
+  margin-top: 4px;
+  border-radius: 6px;
+  background: #f6f6fa;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px 0 0;
+  overflow: hidden;
+  font-size: 8px;
+  white-space: nowrap;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.phaseTrait {
+  width: 3px;
+  height: 20px;
+}
+
+.phaseAllure {
+  margin-left: auto;
+  font-size: 7.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #ececf2;
+}
+
+.reperes {
+  height: 28px;
+  margin-top: 6px;
+  font-size: 7.5px;
+  line-height: 14px;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+
+.creerProgramme {
+  height: 24px;
+  margin-top: 6px;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, opacity 0.3s, transform 0.2s;
+}
+
+.composeur {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  box-sizing: border-box;
+  min-height: 32px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px 34px 6px 9px;
+  font-size: 8px;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  transition: border-color 0.3s;
+}
+
+.caretComposeur {
+  display: inline-block;
+  width: 1px;
+  height: 9px;
+  margin-left: 1px;
+  vertical-align: -1px;
+  background: #7c5cfa;
+}
+
+.envoyer {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #7c5cfa;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Les deux feuilles qui montent du bas (« Ajouter », « Nouveau
+   paiement »). ---- */
+.feuille {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border-radius: 16px 16px 0 0;
+  background: #ffffff;
+  padding: 7px 12px 0;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.feuilleAjouter {
+  height: 128px;
+}
+
+.feuillePaiement {
+  height: 318px;
+}
+
+.poignee {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: #dadae2;
+  margin: 0 auto 8px;
+}
+
+.feuilleTitre {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.option {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  border-radius: 9px;
+  transition: background 0.25s;
+}
+
+.optionSuivante {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+}
+
+.optionIcone {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #efeaff;
+  color: #7c5cfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.optionIconeDepense {
+  background: #fff3d6;
+  color: #c98a12;
+}
+
+.optionNom {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.optionAide {
+  font-size: 8px;
+  color: #6b6e7b;
+}
+
+.feuilleAide {
+  margin-top: 1px;
+  font-size: 8px;
+  color: #6b6e7b;
+}
+
+.formNom {
+  margin-top: 8px;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.formNomPremier {
+  margin-top: 9px;
+}
+
+.leger {
+  font-weight: 400;
+  color: #8a8d9a;
+}
+
+.formChamp {
+  margin-top: 4px;
+  height: 27px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  font-size: 9.5px;
+  background: #f4f4f8;
+  border: 1px solid #ececf2;
+}
+
+/* Le montant saisi : sa bordure et sa couleur viennent du temps. */
+.formChampSaisi {
+  margin-top: 4px;
+  height: 27px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  font-size: 9.5px;
+  background: #f4f4f8;
+  transition: border-color 0.3s;
+}
+
+.caretMontant {
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  margin-left: 1px;
+  background: #7c5cfa;
+}
+
+.euro {
+  margin-left: auto;
+  color: #8a8d9a;
+}
+
+.formAide {
+  margin-top: 4px;
+  font-size: 7.5px;
+  color: #6b6e7b;
+}
+
+.enregistrer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  height: 32px;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* ---- Le message « Paiement enregistré ». ---- */
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #16161f;
+  color: #ffffff;
+  font-size: 9px;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(20, 20, 40, 0.25);
+  transition: opacity 0.35s, margin-top 0.35s;
+}
+
+.toastCoche {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22a45d;
+  font-size: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Le doigt qui touche l'écran. 24 px plus 2 px de bordure de chaque
+   côté, en `content-box` comme l'original : 28 px au total. ---- */
+.doigt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: rgba(124, 92, 250, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(40, 30, 90, 0.25);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}

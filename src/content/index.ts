@@ -42,12 +42,16 @@ import { ai as aiEn } from "./en/service-pages/ai";
 import { integration as integrationEn } from "./en/service-pages/integration";
 import { web as webEn } from "./en/service-pages/web";
 import { serviceSlug, type ServiceKey } from "@/lib/routes";
+import type { EtudeDeCas, PageRealisations } from "./realisations-types";
+import { pageRealisations as realisationsFr, etudes as etudesFr } from "./fr/realisations";
+import { pageRealisations as realisationsEn, etudes as etudesEn } from "./en/realisations";
 
 export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, localePrefix, locales, path, serviceAnchor, serviceHref, servicePageHref, servicePageRoute, serviceSlug, switchLocalePath, translateHash } from "@/lib/routes";
 export type { Locale, ServiceKey } from "@/lib/routes";
 export type { CaseCard, CaseStatus, CaseStudy, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { ServicePageContent, SectionService } from "./service-page-types";
+export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
 export { SMART_ACTIVITY_NUMBER } from "./legal-shared";
 
 export const content: Record<Locale, SiteContent> = { fr, en };
@@ -71,6 +75,19 @@ export const CASES: Record<Locale, readonly CaseStudy[]> = {
 /** Une réalisation par son adresse, ou rien. */
 export function findCase(locale: Locale, slug: string) {
   return CASES[locale].find((c) => c.slug === slug);
+}
+
+/**
+ * LES PAGES RÉALISATIONS (28/11/2026, fiche d'Antonino) : la page
+ * `/realisations` et les deux études de cas, Nexus puis Coory. (`CASES`
+ * reste la source des cartes de l'accueil et du plan du site.)
+ */
+export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
+export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
+
+/** Une étude de cas par son adresse, ou rien. */
+export function findEtude(locale: Locale, slug: string) {
+  return ETUDES[locale].find((e) => e.slug === slug);
 }
 
 /**

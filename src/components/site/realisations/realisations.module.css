@@ -1,0 +1,1257 @@
+/* =====================================================================
+   LES PAGES RÉALISATIONS (28/11/2026, fiche « Pages Réalisations, Coory
+   et Nexus » d'Antonino) : `/realisations` et les deux études de cas.
+   Les mesures de la fiche sont prises sur un écran de 1440px : chaque
+   valeur y retombe et suit la largeur ailleurs (`clamp`). La barre, le
+   pied de page, l'en-tête animé, le texte qui s'éclaire, le bleu nuit au
+   défilement et l'appel final sont ceux de l'accueil et des pages de
+   service, avec leurs propres styles.
+   ===================================================================== */
+
+/* ---- LES JETONS : la gouttière des grilles à 12 colonnes, les marges
+   entre sections, et les couleurs, sur blanc puis en bleu nuit
+   (`data-nuit`, posé par `SectionNuit` quand l'écran passe au bleu
+   nuit). ---- */
+.hero,
+.zone,
+.visuel {
+  --rz-g: clamp(16px, 1.67vw, 24px);
+}
+.zone {
+  --rz-56: clamp(36px, 3.89vw, 56px);
+  --rz-64: clamp(40px, 4.44vw, 64px);
+  --rz-80: clamp(56px, 5.56vw, 80px);
+  --rz-90: clamp(56px, 6.25vw, 90px);
+  --rz-96: clamp(56px, 6.67vw, 96px);
+  --rz-150: clamp(96px, 10.42vw, 150px);
+  --rz-170: clamp(104px, 11.81vw, 170px);
+  --z-encre: #0b1424;
+  --z-texte: #5a6272;
+  --z-fonce: #3b4352;
+  --z-clair: #3b4352;
+  --z-filet: #e3e7ee;
+  --z-accent: #4a78c8;
+  --z-bleu: #3a64ae;
+  --z-survol: #f8f9fb;
+  --z-encadre: #f8f9fb;
+  --z-encadre-filet: #e3e7ee;
+  --z-trait: #d5d9e0;
+  --z-bouton: #0b1424;
+  --z-bouton-survol: #1e2a44;
+  --z-bouton-texte: #ffffff;
+}
+.zone[data-nuit] {
+  --z-encre: #ffffff;
+  --z-texte: #b9c5d8;
+  --z-fonce: #c9d1de;
+  --z-clair: #e3e8f0;
+  --z-filet: rgb(201 209 222 / 16%);
+  --z-accent: #8faee6;
+  --z-bleu: #8faee6;
+  --z-survol: rgb(255 255 255 / 4%);
+  --z-encadre: rgb(255 255 255 / 4%);
+  --z-encadre-filet: rgb(201 209 222 / 16%);
+  --z-trait: rgb(255 255 255 / 20%);
+  --z-bouton: #ffffff;
+  --z-bouton-survol: #dce6f7;
+  --z-bouton-texte: #0b1424;
+}
+
+/* ---- LES MARGES DES SECTIONS (une classe par section). ---- */
+main > section.zone {
+  padding-top: var(--haut, 0px);
+  padding-bottom: var(--bas, 0px);
+}
+/* Réalisations : les projets phares (90 / 40), les sites (80 / 150), la
+   déclaration en bleu nuit (150 / 90). */
+.mProjets {
+  --haut: var(--rz-90);
+  --bas: clamp(24px, 2.78vw, 40px);
+}
+.mSites {
+  --haut: var(--rz-80);
+  --bas: var(--rz-150);
+}
+.mDeclaration {
+  --haut: var(--rz-150);
+  --bas: var(--rz-90);
+}
+/* L'étude de cas : le contexte (150 / 150), ce qu'on a construit (0 /
+   150), les écrans (0 / 170), la démo (0 / 150), l'IA en bleu nuit (150 /
+   90), les objectifs (170 / 90). */
+.mContexte {
+  --haut: var(--rz-150);
+  --bas: var(--rz-150);
+}
+.mConstruit,
+.mDemo {
+  --bas: var(--rz-150);
+}
+.mEcrans {
+  --bas: var(--rz-170);
+}
+.mIa {
+  --haut: var(--rz-150);
+  --bas: var(--rz-90);
+}
+.mObjectifs {
+  --haut: var(--rz-170);
+  --bas: var(--rz-90);
+}
+/* L'appel final, à 260px de la dernière section sombre (90 + 170). */
+main > .appel {
+  padding-top: clamp(104px, 11.81vw, 170px);
+}
+/* SUR TÉLÉPHONE, LA QUESTION D'UN SEUL TENANT (comme sur les pages de
+   service) : les questions des études de cas sont longues, elles coulent
+   comme un texte sur deux lignes, et arrivent en fondu. */
+@media (max-width: 699px) {
+  main > .appel h2 {
+    font-size: min(var(--titre-section), 7.2vw);
+  }
+  main > .appel h2 > span,
+  main > .appel h2 > span > span {
+    display: inline;
+  }
+  main > .appel[data-entree="avant"] h2 > span > span {
+    opacity: 0;
+  }
+}
+
+/* LES APPARITIONS : la variante « rise » des grandes images et des
+   téléphones (elles montent de 48px en grandissant un peu) ; les autres
+   (`left`, `right`, `bottom`) sont celles du site (`ScrollReveal`). */
+.zone :global([data-rv="pending"][data-rv-from="rise"]) {
+  transform: translateY(48px) scale(0.98) !important;
+}
+
+/* =====================================================================
+   LES HEROS (bleu nuit, halo propre à la page, grain du site)
+   ===================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #ffffff;
+  background-color: var(--fond-nuit);
+}
+/* Le halo, puis le grain par-dessus. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  background: var(--halo);
+}
+.hero::after {
+  background: var(--grain-nuit);
+}
+/* La barre posée sur le hero, sans fond ni filet, comme sur l'accueil et
+   les pages de service ; la barre elle-même ne change pas. Sauf menu
+   « Services » ouvert (`data-mega`) : elle passe alors en clair. */
+:global(.site-page):has(main > section.hero) :global(.site-header:not([data-mega])),
+:global(.site-page):has(main > section.hero) :global(.site-header.is-scrolled:not([data-mega])) {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+/* Réalisations : LE HERO FAIT TOUT L'ÉCRAN (28/11/2026, demande
+   d'Antonino : le blanc des projets se voyait dessous), comme ceux de
+   l'accueil et de Services. Le titre et la phrase au milieu de la place
+   libre, un peu plus haut que le centre exact, comme eux. Sans fil
+   d'Ariane, sans bouton, sans chiffres. */
+.heroListe {
+  --halo:
+    radial-gradient(ellipse 70% 60% at 30% 110%, #4a597770 0%, #26324e48 45%, transparent 75%),
+    radial-gradient(ellipse 35% 45% at 85% 20%, #4a597740 0%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(40px, 6vh, 64px)) 0 clamp(72px, 12vh, 110px);
+}
+/* L'ÉTUDE DE CAS (28/11/2026, demande d'Antonino) : LE BLEU NUIT FAIT
+   EXACTEMENT LA HAUTEUR DE L'ÉCRAN, où que tombe l'illustration ; elle
+   suit la phrase, à la même distance que la phrase du titre, et déborde
+   sur le blanc en dessous. 100px sous la barre. Le hero fait au moins la
+   hauteur de l'écran ; son halo et son grain s'arrêtent au bas de l'écran
+   (`::before`, `::after`), et SOUS L'ÉCRAN, UN VRAI BLOC BLANC
+   (`.heroBlanc`) : la barre lit la couleur du fond sous son logo et son
+   bouton ☰ (`SiteHeader`, `luminanceSous`), elle trouve ainsi le bleu
+   nuit en haut et le blanc plus bas. Pour qu'elle les trouve, la colonne
+   et l'illustration laissent passer la souris (textes et liens, non). */
+.heroCas {
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(48px, 6.94vw, 100px)) 0 0;
+}
+.heroCas::before,
+.heroCas::after {
+  bottom: auto;
+  height: 100svh;
+}
+.heroBlanc {
+  position: absolute;
+  inset: 100svh 0 0;
+  z-index: -1;
+  background-color: #ffffff;
+}
+.heroCas > :global(.col) {
+  pointer-events: none;
+}
+.heroCas > :global(.col) > :not(.visuel) {
+  pointer-events: auto;
+}
+.heroNexus {
+  --halo:
+    radial-gradient(ellipse 60% 60% at 15% 30%, #4a597770 0%, #26324e48 45%, transparent 75%),
+    radial-gradient(ellipse 40% 50% at 90% 90%, #4a597740 0%, transparent 70%);
+}
+.heroCoory {
+  --halo: radial-gradient(ellipse 55% 70% at 85% 35%, #4a597775 0%, #26324e4d 45%, transparent 75%);
+}
+/* LE BLEU NUIT DE FIN DE PAGE, son halo propre à chaque page (le calque
+   fixe `.fond-nuit`, `SectionNuit`). */
+:global(body):has(main > section.heroListe) > :global(.fond-nuit) {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 60% 70% at 50% 30%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    var(--fond-nuit);
+}
+:global(body):has(main > section.heroNexus) > :global(.fond-nuit) {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 60% 70% at 25% 30%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    var(--fond-nuit);
+}
+:global(body):has(main > section.heroCoory) > :global(.fond-nuit) {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 60% 70% at 70% 20%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    var(--fond-nuit);
+}
+
+/* Le fil d'Ariane : « Réalisations / Nexus ». */
+.ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #8c97aa;
+}
+.ariane li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+.ariane a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.ariane a:hover {
+  color: #ffffff;
+}
+.ariane a:focus-visible {
+  outline: 2px solid #8faee6;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.ariane [aria-current] {
+  color: #c9d1de;
+}
+
+/* Le titre, sur deux lignes, 70px sur 1440px : chaque ligne monte dans
+   son masque (1,1 s, la seconde 0,14 s après). */
+.titre {
+  max-width: 1000px;
+  margin: 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: clamp(2.5rem, 4.86vw, 70px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.heroCas .titre {
+  max-width: 1100px;
+  margin-top: 28px;
+}
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.ln > span {
+  display: inline-block;
+  animation: rz-masque 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ln2 > span {
+  animation-delay: 0.14s;
+}
+@keyframes rz-masque {
+  from {
+    transform: translateY(105%);
+  }
+}
+.titreAccent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.0143em;
+  color: #8faee6;
+}
+/* La phrase : 19,36px sur 1440px. */
+.lead {
+  max-width: 640px;
+  margin: 32px 0 0;
+  font-size: clamp(1rem, 0.84rem + 0.41vw, 1.21rem);
+  line-height: 1.6;
+  color: #b9c5d8;
+  text-wrap: pretty;
+}
+.heroCas .lead {
+  max-width: 680px;
+}
+/* Le fil d'Ariane, la phrase et l'illustration montent en fondu (1 s,
+   après 0,45 s). */
+.entree {
+  animation: rz-fondu 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+}
+@keyframes rz-fondu {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln > span,
+  .entree {
+    animation: none;
+  }
+}
+
+/* L'ILLUSTRATION DU HERO DE L'ÉTUDE DE CAS, détourée (sans carte ni fond),
+   de toute la largeur de la colonne. À LA MÊME DISTANCE DE LA PHRASE QUE
+   LA PHRASE DU TITRE (28/11/2026, demande d'Antonino) : 32px, plus le
+   petit bas de la dernière ligne du titre (0,06 de sa taille), 36px sur
+   1440px. L'écran de Coory commence 5,77 % plus bas que le haut de son
+   illustration (en proportion de sa largeur) : elle remonte d'autant. */
+.heroCas {
+  --ecart-titre: calc(32px + 0.06 * clamp(2.5rem, 4.86vw, 70px));
+}
+.visuel {
+  margin-top: var(--ecart-titre);
+  pointer-events: none;
+}
+.heroCoory .visuel {
+  margin-top: calc(var(--ecart-titre) - 5.77%);
+}
+
+/* LES ILLUSTRATIONS SE REGARDENT COMME UNE VIDÉO (28/11/2026, demande
+   d'Antonino) : on ne peut ni y faire défiler, ni y cliquer, ni y entrer
+   au clavier (`inert`). La molette et le doigt font défiler la page ; sur
+   les cartes de `/realisations`, le clic ouvre l'étude de cas. */
+.fixe {
+  pointer-events: none;
+}
+
+/* =====================================================================
+   CE QUE LES SECTIONS PARTAGENT
+   ===================================================================== */
+.h2 {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: var(--titre-section);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.054em;
+  color: var(--z-encre);
+  text-wrap: balance;
+  transition: color 0.6s ease;
+}
+.accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--z-accent);
+  transition: color 0.6s ease;
+}
+/* Un texte pour les lecteurs d'écran seulement. */
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* La flèche des liens, qui glisse de 5px au survol. */
+.fleche {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .fleche,
+  a:hover > :global(.btn-lib) > .fleche {
+    transform: translateX(5px);
+  }
+}
+/* Les deux boutons en pilule : à contour (« Voir l'étude de cas ») et
+   pleins (« Ouvrir la démo »). Ils sont aimantés comme tous les boutons du
+   site (`.btn`, `BoutonsAimantes`) ; les sélecteurs à deux classes passent
+   devant le corps commun des boutons. */
+.zone .bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.zone .bouton[data-aimant] {
+  transition-duration: 0.3s, 0.3s, 0.3s, 0.12s;
+}
+.zone .bouton:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 3px;
+}
+.zone .boutonContour {
+  height: 48px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border: 1px solid var(--z-encre);
+  background: transparent;
+  color: var(--z-encre);
+}
+.zone .boutonContour:hover {
+  background: var(--z-encre);
+  color: var(--z-bouton-texte);
+}
+.zone .boutonPlein {
+  height: 52px;
+  margin-top: 18px;
+  padding: 0 26px;
+  border: 0;
+  background: var(--z-bouton);
+  color: var(--z-bouton-texte);
+  font-size: 15px;
+}
+.zone .boutonPlein:hover {
+  background: var(--z-bouton-survol);
+}
+
+/* =====================================================================
+   RÉALISATIONS · LES PROJETS PHARES (Nexus, puis Coory)
+   ===================================================================== */
+.projet {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  align-items: center;
+  padding: clamp(40px, 4.17vw, 60px) 0;
+  border-top: 1px solid var(--z-filet);
+  transition: border-color 0.6s ease;
+}
+.projetTexte {
+  grid-row: 1;
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+.projetInverse .projetTexte {
+  grid-column: 8 / span 5;
+}
+.categorie {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--z-texte);
+}
+.projetNom {
+  margin: 14px 0 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: var(--titre-section);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.0385em;
+  color: var(--z-encre);
+}
+.accroche {
+  margin: 14px 0 0;
+  font-family: var(--font-accent), Georgia, serif;
+  font-size: clamp(21px, 1.81vw, 26px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--z-accent);
+  text-wrap: balance;
+}
+.description {
+  margin: 22px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--z-fonce);
+  text-wrap: pretty;
+}
+.fait {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--z-filet);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.statut {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.fait > span,
+.statut > span,
+.siteFait > span {
+  color: var(--z-encre);
+}
+.note {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--z-encadre-filet);
+  border-radius: 12px;
+  background: var(--z-encadre);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-fonce);
+  text-wrap: pretty;
+}
+/* LA CARTE ANIMÉE (6 colonnes), de la même taille pour les deux projets
+   (10/7, environ 630 x 440px), l'illustration au milieu en hauteur ; elle
+   monte un peu au survol. */
+.carte {
+  position: relative;
+  display: flex;
+  grid-row: 1;
+  grid-column: 7 / span 6;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 10 / 7;
+  padding: clamp(24px, 2.78vw, 40px) clamp(20px, 2.36vw, 34px);
+  overflow: hidden;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.projetInverse .carte {
+  grid-column: 1 / span 6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .carte:hover {
+    transform: translateY(-6px);
+  }
+}
+.carte:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 4px;
+}
+/* Nexus, sur fond clair ; Coory, sur le bleu nuit, avec le grain. */
+.carteClaire {
+  background:
+    radial-gradient(ellipse 80% 70% at 75% 0%, #ffffff 0%, rgb(255 255 255 / 0%) 70%),
+    linear-gradient(160deg, #eef2f8 0%, #dce4f0 100%);
+}
+.carteSombre {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 70% 60% at 20% 0%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    #090f1f;
+}
+
+/* =====================================================================
+   RÉALISATIONS · LES SITES WEB
+   ===================================================================== */
+/* L'en-tête animé de l'accueil, à la taille des titres de section, dans
+   les couleurs de la section. */
+.zone :global(.titre-anime-h2) {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: var(--titre-section);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.054em;
+  color: var(--z-encre);
+  transition: color 0.6s ease;
+}
+.zone :global(.titre-anime-fente) {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.zone :global(.titre-anime-mot) {
+  top: 0.12em;
+}
+.zone :global(.titre-anime-mot),
+.zone :global(.titre-anime-fin) {
+  color: var(--z-accent);
+}
+.zone :global(.titre-anime-traits) {
+  margin-top: 22px;
+}
+.zone :global(.titre-anime-traits span) {
+  background: var(--z-trait);
+}
+.zone :global(.titre-anime-traits span.est-actif) {
+  background: var(--z-accent);
+}
+@media (max-width: 699px) {
+  .zone :global(.titre-anime-fixe) {
+    display: block;
+  }
+  .zone :global(.titre-anime-fente) {
+    display: grid;
+    margin-left: 0;
+  }
+  .zone :global(.titre-anime-reserve),
+  .zone :global(.titre-anime-mot) {
+    white-space: normal;
+  }
+  .zone :global(.titre-anime-mot) {
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zone :global(.titre-anime-h2) {
+    white-space: normal;
+  }
+}
+/* Deux colonnes : la capture seule (sans carte), puis le nom et le
+   domaine sur la même ligne, la catégorie, la phrase et ce qu'on a fait. */
+.sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  row-gap: clamp(48px, 5vw, 72px);
+  margin: var(--rz-64) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.site {
+  min-width: 0;
+}
+.siteImage {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--z-filet);
+  border-radius: 14px;
+  transition: border-color 0.6s ease;
+}
+.siteImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .siteImage:hover img {
+    transform: scale(1.04);
+  }
+}
+.siteImage:focus-visible,
+.siteDomaine:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 3px;
+}
+.siteTete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+.siteNom {
+  margin: 0;
+  font-size: clamp(22px, 1.81vw, 26px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.027em;
+  color: var(--z-encre);
+  transition: color 0.6s ease;
+}
+.siteDomaine {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--z-bleu);
+  text-decoration: none;
+  transition: color 0.6s ease;
+}
+.siteCategorie {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--z-texte);
+}
+.siteTexte {
+  max-width: 560px;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--z-fonce);
+  text-wrap: pretty;
+}
+.siteFait {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.categorie,
+.description,
+.siteCategorie,
+.siteTexte,
+.siteFait,
+.fait,
+.statut,
+.note {
+  transition:
+    color 0.6s ease,
+    border-color 0.6s ease,
+    background-color 0.6s ease;
+}
+
+/* RÉALISATIONS · LA DÉCLARATION, qui s'éclaire mot par mot (44px). */
+.declaration {
+  max-width: 1120px;
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · LE CONTEXTE ET « EN BREF »
+   ===================================================================== */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+}
+.contexteTexte {
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+.etiquetteHaut {
+  margin: 0 0 28px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.bref {
+  grid-column: 9 / span 4;
+  min-width: 0;
+  padding-top: clamp(32px, 3.61vw, 52px);
+}
+.petiteEtiquette {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--z-texte);
+}
+.brefLigne {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--z-filet);
+}
+.brefLibelle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--z-texte);
+}
+.brefValeur {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+  text-wrap: pretty;
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · CE QU'ON A CONSTRUIT
+   ===================================================================== */
+.enteteListe {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: var(--rz-56);
+}
+.enteteListe .h2 {
+  max-width: 760px;
+}
+.etiquetteDroite {
+  flex: none;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--z-filet);
+}
+.ligne {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--z-filet);
+}
+/* LE FOND GRIS AU SURVOL ET AU TOUCHER, sur toute la largeur de l'écran,
+   derrière la ligne, sans rien changer à sa mise en page (la règle des
+   pages de service, demande d'Antonino du 28/11/2026 : aucun mot ne passe
+   à la ligne au survol). */
+.ligne::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--z-survol);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.ligne:is(:hover, :active)::before {
+  opacity: 1;
+}
+.ligneTitre {
+  grid-column: 1 / span 5;
+  margin: 0;
+  font-size: clamp(22px, 1.81vw, 26px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.027em;
+  color: var(--z-encre);
+  text-wrap: balance;
+}
+.ligneTexte {
+  grid-column: 6 / span 7;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · LES ÉCRANS (jamais recadrés)
+   ===================================================================== */
+.capture {
+  margin: 0;
+  min-width: 0;
+}
+.capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e3e7ee;
+  border-radius: 16px;
+  box-shadow: 0 40px 80px -40px rgb(11 20 36 / 25%);
+}
+.capturePrincipale img {
+  border-radius: 18px;
+}
+.legende {
+  max-width: 560px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.capturePrincipale .legende {
+  max-width: 620px;
+}
+.legende strong,
+.legendeTel strong {
+  font-weight: 600;
+  color: var(--z-encre);
+}
+/* « Sur téléphone » : le texte (4 colonnes), les deux téléphones (290px,
+   le second 110px plus bas). */
+.telephone {
+  align-items: center;
+  margin-top: var(--rz-170);
+}
+.telTexte {
+  grid-column: 1 / span 4;
+  min-width: 0;
+}
+.telEtiquette {
+  margin: 0 0 24px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.telTitre {
+  margin: 0;
+  font-size: clamp(28px, 2.64vw, 38px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.0316em;
+  color: var(--z-encre);
+  text-wrap: balance;
+}
+.telPhrase {
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.legendesTel {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legendeTel {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--z-filet);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.legendeTel:last-child {
+  border-bottom: 1px solid var(--z-filet);
+}
+.telImages {
+  --decalage: 110px;
+  --largeur-tel: 290px;
+  display: flex;
+  grid-column: 6 / span 7;
+  justify-content: center;
+  gap: clamp(24px, 3.89vw, 56px);
+  min-width: 0;
+  padding-bottom: var(--decalage);
+}
+.telImage {
+  flex: 0 1 var(--largeur-tel);
+  min-width: 0;
+}
+.telImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 34px 44px rgb(11 20 36 / 20%));
+}
+.telImage + .telImage {
+  margin-top: var(--decalage);
+  margin-bottom: calc(-1 * var(--decalage));
+}
+/* Les deux grandes captures en escalier. */
+.escalier {
+  row-gap: var(--rz-96);
+  margin-top: var(--rz-170);
+}
+.marche1 {
+  grid-column: 1 / span 9;
+}
+.marche2 {
+  grid-column: 4 / span 9;
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · LA DÉMO
+   ===================================================================== */
+.demo {
+  align-items: center;
+  padding: var(--rz-56);
+  border: 1px solid var(--z-encadre-filet);
+  border-radius: 18px;
+  background: var(--z-encadre);
+  transition:
+    background-color 0.6s ease,
+    border-color 0.6s ease;
+}
+.demoTexte {
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+.demoEtiquette {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--z-bleu);
+}
+.demoTexte .h2 {
+  margin-top: 16px;
+}
+.demoPhrase {
+  margin: 22px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-fonce);
+  text-wrap: pretty;
+}
+.demoDroite {
+  grid-column: 9 / span 4;
+  min-width: 0;
+}
+.identifiants {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--z-texte);
+}
+.identifiants strong {
+  font-weight: 600;
+  color: var(--z-encre);
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · L'IA ET LES OBJECTIFS (bleu nuit)
+   ===================================================================== */
+.iaTexte {
+  max-width: 860px;
+  margin: 32px 0 0;
+  font-size: clamp(17px, 1.39vw, 20px);
+  line-height: 1.6;
+  color: var(--z-clair);
+  text-wrap: pretty;
+  transition: color 0.6s ease;
+}
+.iaCitation {
+  max-width: 860px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--z-filet);
+  font-family: var(--font-accent), Georgia, serif;
+  font-size: clamp(22px, 1.94vw, 28px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--z-accent);
+  text-wrap: pretty;
+  transition:
+    color 0.6s ease,
+    border-color 0.6s ease;
+}
+.objTete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.objTete .h2 {
+  max-width: 720px;
+}
+.objNote {
+  max-width: 400px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: balance;
+  transition: color 0.6s ease;
+}
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  margin: var(--rz-64) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.colonne {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--z-filet);
+  font-size: clamp(17px, 1.39vw, 20px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--z-encre);
+  text-wrap: pretty;
+  transition:
+    color 0.6s ease,
+    border-color 0.6s ease;
+}
+
+/* =====================================================================
+   L'ÉTUDE DE CAS · LE PROJET SUIVANT (retour au blanc)
+   ===================================================================== */
+.suivant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: var(--rz-56) 0;
+  border-bottom: 1px solid #e3e7ee;
+  color: #0b1424;
+  text-decoration: none;
+}
+.suivant:focus-visible {
+  outline: 2px solid #4a78c8;
+  outline-offset: 4px;
+}
+.suivantLibelle {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5a6272;
+}
+.suivantNom {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--titre-section);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.0385em;
+}
+.suivant .fleche {
+  font-size: clamp(28px, 2.78vw, 40px);
+  line-height: 1;
+  color: #4a78c8;
+}
+
+/* =====================================================================
+   LES ILLUSTRATIONS ANIMÉES
+   ===================================================================== */
+/* Nexus : sa place réservée avant son montage (sa hauteur suit sa
+   largeur : 52,2 % dès 480px, 118,2 % en dessous), sa police servie par
+   le site. */
+.nexus {
+  container-type: inline-size;
+  width: 100%;
+}
+.nexus > div {
+  min-height: calc(52.22cqi + 4px);
+}
+@container (max-width: 479px) {
+  .nexus > div {
+    min-height: calc(118.23cqi + 4px);
+  }
+}
+.nexus :global(.nxs) {
+  font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* =====================================================================
+   TABLETTE ET TÉLÉPHONE
+   ===================================================================== */
+@media (max-width: 1024px) {
+  /* Les projets phares : le texte, puis la carte (toujours 10/7). */
+  .projet {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .projetTexte,
+  .projetInverse .projetTexte,
+  .carte,
+  .projetInverse .carte {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .sites {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Le contexte, puis « En bref ». */
+  .contexteTexte,
+  .bref {
+    grid-column: 1 / -1;
+  }
+  .bref {
+    padding-top: 48px;
+  }
+  /* Ce qu'on a construit : le titre au-dessus de sa description. */
+  .ligne {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 26px 0;
+  }
+  .ligneTitre,
+  .ligneTexte {
+    grid-column: 1 / -1;
+  }
+  .ligneTexte {
+    font-size: 16px;
+  }
+  /* Sur téléphone : le texte, puis les téléphones (240px, 60px plus bas). */
+  .telTexte,
+  .telImages {
+    grid-column: 1 / -1;
+  }
+  .telImages {
+    --decalage: 60px;
+    --largeur-tel: 240px;
+    margin-top: 56px;
+  }
+  .marche1,
+  .marche2 {
+    grid-column: 1 / -1;
+  }
+  .demoTexte,
+  .demoDroite {
+    grid-column: 1 / -1;
+  }
+  .demoDroite {
+    margin-top: 28px;
+  }
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .enteteListe,
+  .objTete {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .etiquetteDroite {
+    margin-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  .telImages {
+    --decalage: 40px;
+    --largeur-tel: 46%;
+    gap: 8%;
+  }
+  .siteTete {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .suivantNom {
+    margin-top: 6px;
+  }
+}

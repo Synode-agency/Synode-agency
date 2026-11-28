@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { WorkListPage } from "@/components/site/case-pages";
-import { ROUTES, getContent } from "@/content";
+import { RealisationsPage } from "@/components/site/realisations/realisations-page";
+import { ROUTES, REALISATIONS } from "@/content";
 
-const c = getContent("en").work;
+const page = REALISATIONS["en"];
+const base = pageMetadata({ locale: "en", route: ROUTES.work, title: page.meta.title, description: page.meta.description });
+/* La carte de partage : une capture de Nexus, le premier projet, au format
+   des cartes (1200 x 630, en JPEG léger : WhatsApp n'affiche pas l'aperçu
+   d'une image trop lourde). */
+const image = { url: "/images/realisations/partage-nexus.jpg", width: 1200, height: 630, alt: page.projets[0].nom };
 
-export const metadata: Metadata = pageMetadata({ locale: "en", route: ROUTES.work, title: c.metaTitle, description: c.metaDescription });
+export const metadata: Metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, images: [image] },
+  twitter: { ...base.twitter, images: [image.url] },
+};
 
 export default function Page() {
-  return <WorkListPage locale="en" />;
+  return <RealisationsPage locale="en" page={page} />;
 }
