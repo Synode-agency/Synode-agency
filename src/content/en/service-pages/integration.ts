@@ -11,7 +11,7 @@ export const integration = {
   key: "connect",
   metaTitle: "Integration and connected systems · Synode",
   metaDescription:
-    "CRM, accounting, online shop, calendar: Synode connects your software so that information entered once is correct everywhere, and your invoicing to Peppol. Free 30-min call.",
+    "CRM, accounting, online shop, calendar: Synode connects your software so that information entered once is correct everywhere, and links your invoicing to Peppol. Free 30-min call.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Integration & connected systems" },
     lignes: ["Tools that", "*finally talk to each other.*"],
@@ -33,14 +33,14 @@ export const integration = {
       titre: {
         prefix: "We connect your",
         rotating: ["CRM.", "accounting.", "online shop.", "calendar."],
-        full: "We connect your CRM, your accounting, your online shop and your calendar.",
-        fullEnd: "CRM, your accounting, your online shop and your calendar.",
+        full: "We connect your CRM, accounting, online shop and calendar.",
+        fullEnd: "CRM, accounting, online shop and calendar.",
       },
       etiquette: "What we connect",
       lignes: [
         {
           titre: "CRM and sales",
-          texte: "Contacts, requests and opportunities land in your CRM on their own, with no copy-pasting.",
+          texte: "Contacts, enquiries and opportunities land in your CRM on their own, with no copy-pasting.",
           pour: ["For example", "HubSpot, Pipedrive, Teamleader"],
         },
         {
@@ -61,7 +61,7 @@ export const integration = {
         {
           titre: "Software with no connector",
           texte: "When a tool offers no standard connection, we build the missing bridge.",
-          pour: ["For example", "industry software, an internal database"],
+          pour: ["For example", "industry-specific software, an internal database"],
         },
       ],
     },
@@ -70,7 +70,7 @@ export const integration = {
       id: "one-system",
       taille: "l",
       texte:
-        "Every company works with several pieces of software: a CRM, accounting, a shop, a calendar, sometimes an industry tool. Our job is to make them *work together,* so that information flows on its own, to the right place at the right time, and your tools form *a single system* instead of each keeping part of your data.",
+        "Every company works with several pieces of software: a CRM, an accounting package, a shop, a calendar, sometimes an industry-specific tool. Our job is to make them *work together,* so that information flows on its own, to the right place at the right time, and your tools form *a single system* instead of each holding a piece of your data.",
     },
     {
       type: "peppol",
@@ -78,13 +78,13 @@ export const integration = {
       surtitre: "Mandatory in Belgium since 1 January 2026",
       titre: "E-invoicing *with Peppol.*",
       texte:
-        "Between Belgian companies, a PDF invoice is no longer enough: it must be sent and received in a structured format through the Peppol network. We connect your invoicing and your accounting to Peppol, without changing the way you work.",
+        "For invoices between Belgian companies, a PDF is no longer enough: they must be sent and received in a structured format through the Peppol network. We connect your invoicing and your accounting to Peppol, without changing the way you work.",
       etiquette: "What we set up",
       lignes: [
         "Sending and receiving your invoices through Peppol, from your current tools",
         "Automatic sync with your accounting",
-        "Checking received invoices before payment",
-        "Foundations ready for the e-reporting planned for 2028",
+        "Checking incoming invoices before payment",
+        "The groundwork for e-reporting, planned for 2028",
       ],
     },
     {
@@ -95,12 +95,12 @@ export const integration = {
         "Connecting two tools takes an hour. Making sure it still works a year from now, with errors handled and duplicates avoided, is our job.",
       blocs: [
         {
-          titre: "A request that moves on its own",
+          titre: "An enquiry that moves on its own",
           chaine: "Website form → CRM record → assigned to the right person → reply tracked",
-          texte: "No more requests forgotten in an inbox: each one is recorded, assigned and followed up until it’s answered.",
+          texte: "No more enquiries lost in an inbox: each one is recorded, assigned and followed up until it’s answered.",
         },
         {
-          titre: "A new client welcomed without a miss",
+          titre: "Every new client, fully onboarded",
           chaine: "Contract signed → file created → documents requested → team notified",
           texte: "Every new client follows the same path, whoever is looking after them.",
         },
@@ -132,24 +132,24 @@ export const integration = {
       type: "etapes",
       id: "our-approach",
       titre: "How we run *an integration.*",
-      phrase: "Before connecting anything, we understand what moves through your business, and why.",
+      phrase: "Before we connect anything, we work out what flows through your business, and why.",
       etapes: [
-        { titre: "Audit of your tools", texte: "We list your software, what each one holds and what your team copies by hand." },
-        { titre: "Flow plan", texte: "For each piece of data, we define the reference tool and the path it must follow." },
+        { titre: "Tool audit", texte: "We list your software, what each one holds and what your team copies over by hand." },
+        { titre: "Flow mapping", texte: "For each piece of data, we decide which tool is the source of truth and the path the data must follow." },
         {
           titre: "Connection and testing",
-          texte: "We connect your tools and test each flow on your real data, including the cases that cause problems.",
+          texte: "We connect your tools and test each flow on your real data, including the tricky cases.",
         },
         { titre: "Go-live", texte: "Flows are switched on one by one, then monitored over time." },
       ],
     },
   ],
   appel: {
-    titreAvant: "Which tools do you want to",
-    accent: "connect",
+    titreAvant: "Which tools need",
+    accent: "connecting",
     titreApres: "?",
     texte:
-      "List your software and what you copy by hand today: in 30 minutes we’ll tell you what can flow on its own.",
+      "List your software and what you copy over by hand today. On a 30-minute call, we’ll tell you what can flow on its own.",
   },
   faq: {
     title: "Common questions",
@@ -158,10 +158,10 @@ export const integration = {
     items: [
       {
         q: "Is our invoicing software ready for Peppol?",
-        a: "Not always. We check what your tool allows, then connect it to Peppol or recommend the simplest solution.",
+        a: "Not always. We check what your tool supports, then connect it to Peppol or recommend the simplest solution.",
       },
       {
-        q: "Is our business interrupted during the setup?",
+        q: "Will our business be interrupted during setup?",
         a: "No. Each flow is tested separately, then switched on when it’s ready. Your team keeps working as usual.",
       },
       {
@@ -170,7 +170,7 @@ export const integration = {
       },
       {
         q: "Who looks after the connections over time?",
-        a: "Software vendors keep changing their tools. A maintenance subscription, priced in the quote, keeps your connections up to date.",
+        a: "Software vendors keep updating their tools. A maintenance subscription, priced upfront in the quote, keeps your connections up to date.",
       },
     ],
   },

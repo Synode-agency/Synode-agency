@@ -59,7 +59,7 @@ function ProjectFeature({
         aria-label={projet.lienCarte}
         data-rv-bloc={inverse ? "left" : "right"}
       >
-        {inverse ? <CooryVisuel label={illustration} className={s.fixe} /> : <NexusShowcase label={illustration} />}
+        {inverse ? <CooryVisuel label={illustration} className={s.fixe} /> : <NexusShowcase label={illustration} disposition="ordinateur" />}
       </Link>
     </article>
   );

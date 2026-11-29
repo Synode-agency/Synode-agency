@@ -106,15 +106,22 @@ main > .appel {
    service) : les questions des études de cas sont longues, elles coulent
    comme un texte sur deux lignes, et arrivent en fondu. */
 @media (max-width: 699px) {
-  main > .appel h2 {
+  main:has(> section.heroCas) > .appel h2 {
     font-size: min(var(--titre-section), 7.2vw);
   }
-  main > .appel h2 > span,
-  main > .appel h2 > span > span {
+  main:has(> section.heroCas) > .appel h2 > span,
+  main:has(> section.heroCas) > .appel h2 > span > span {
     display: inline;
   }
-  main > .appel[data-entree="avant"] h2 > span > span {
+  main:has(> section.heroCas) > .appel[data-entree="avant"] h2 > span > span {
     opacity: 0;
+  }
+  /* RÉALISATIONS ET À PROPOS (29/11/2026, demande d'Antonino) : le texte
+     blanc sur la première ligne, le bleu sur la seconde (« Et si votre
+     projet était » / « le prochain ? »), la taille réglée pour que la
+     première tienne sur une ligne. */
+  main:not(:has(> section.heroCas)) > .appel h2 {
+    font-size: min(var(--titre-section), 7.2vw);
   }
 }
 
@@ -144,8 +151,26 @@ main > .appel {
   z-index: -1;
   pointer-events: none;
 }
+/* LE HALO RESPIRE (29/11/2026, demande d'Antonino : que le fond des heros
+   bouge, comme celui de l'accueil) : sans fin, lentement, il s'agrandit
+   depuis sa lueur principale (`--origine-halo`) et pâlit un peu, puis
+   revient. Agrandi, jamais rétréci : son bord ne se voit jamais. Seules la
+   transformation et l'opacité bougent. */
 .hero::before {
   background: var(--halo);
+  transform-origin: var(--origine-halo, 50% 100%);
+  animation: rz-halo 13s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+@keyframes rz-halo {
+  to {
+    opacity: 0.68;
+    transform: scale(1.22);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
 }
 .hero::after {
   background: var(--grain-nuit);
@@ -165,6 +190,7 @@ main > .appel {
    libre, un peu plus haut que le centre exact, comme eux. Sans fil
    d'Ariane, sans bouton, sans chiffres. */
 .heroListe {
+  --origine-halo: 30% 100%;
   /* (Le halo de la fiche, un peu renforcé le 29/11/2026 : au même ton que
      les heros de l'accueil et des services.) */
   --halo:
@@ -207,12 +233,31 @@ main > .appel {
 .heroCas > :global(.col) > :not(.visuel) {
   pointer-events: auto;
 }
+/* L'OMBRE DE L'ILLUSTRATION SE FOND DANS LE BLANC (29/11/2026, demande
+   d'Antonino : elle était coupée net au bas du hero, qui rogne ce qui
+   dépasse). Le hero lui laisse sa place sous l'illustration (`--ombre`,
+   en part de la largeur de l'illustration : Nexus ~90px, Coory ~150px sur
+   1440px), et le contexte remonte d'autant : la page garde ses écarts. */
+main:has(> section.heroNexus) {
+  --ombre: calc(0.072 * (min(100vw, var(--container-max)) - 2 * var(--band-pad-x)));
+}
+main:has(> section.heroCoory) {
+  --ombre: calc(0.12 * (min(100vw, var(--container-max)) - 2 * var(--band-pad-x)));
+}
+.heroCas {
+  padding-bottom: var(--ombre, 0px);
+}
+main:has(> section.heroCas) > section.mContexte {
+  --haut: max(24px, calc(var(--rz-150) - var(--ombre, 0px)));
+}
 .heroNexus {
+  --origine-halo: 15% 30%;
   --halo:
     radial-gradient(ellipse 60% 60% at 15% 30%, #4a597770 0%, #26324e48 45%, transparent 75%),
     radial-gradient(ellipse 40% 50% at 90% 90%, #4a597740 0%, transparent 70%);
 }
 .heroCoory {
+  --origine-halo: 85% 35%;
   --halo: radial-gradient(ellipse 55% 70% at 85% 35%, #4a597775 0%, #26324e4d 45%, transparent 75%);
 }
 /* LE BLEU NUIT DE FIN DE PAGE, son halo propre à chaque page (le calque
@@ -331,6 +376,25 @@ main > .appel {
     transform: translateY(105%);
   }
 }
+/* LES ÉTUDES DE CAS SUR TÉLÉPHONE (29/11/2026, demande d'Antonino) : le
+   titre coule comme une phrase (« Tout le métier de coach, dans un » /
+   « seul outil. »), au lieu de deux blocs dont le premier se coupait en
+   deux et rejetait le second sur une troisième ligne. Un texte qui coule
+   ne monte pas dans un masque : il apparaît en fondu. */
+@media (max-width: 767px) {
+  .heroCas .ln,
+  .heroCas .ln > span {
+    display: inline;
+  }
+  .heroCas .ln > span {
+    animation-name: rz-apparait;
+  }
+}
+@keyframes rz-apparait {
+  from {
+    opacity: 0;
+  }
+}
 .titreAccent {
   font-family: var(--font-accent), Georgia, serif;
   font-style: italic;
@@ -383,6 +447,13 @@ main > .appel {
 }
 .heroCoory .visuel {
   margin-top: calc(var(--ecart-titre) - 5.77%);
+}
+/* (Sur téléphone, l'illustration de Coory passe en disposition téléphone,
+   comme celle de Nexus : son ordinateur commence tout en haut.) */
+@media (max-width: 559px) {
+  .heroCoory .visuel {
+    margin-top: var(--ecart-titre);
+  }
 }
 
 /* LES ILLUSTRATIONS SE REGARDENT COMME UNE VIDÉO (28/11/2026, demande
@@ -572,8 +643,8 @@ main > .appel {
   text-wrap: pretty;
 }
 /* LA CARTE ANIMÉE (6 colonnes), de la même taille pour les deux projets
-   (10/7, environ 630 x 440px), l'illustration au milieu en hauteur ; elle
-   monte un peu au survol. */
+   (10/7, environ 630 x 440px), l'illustration au milieu en hauteur ; au
+   survol, le passe-partout (voir plus bas). */
 .carte {
   position: relative;
   display: flex;
@@ -587,19 +658,29 @@ main > .appel {
   overflow: hidden;
   border-radius: 20px;
   text-decoration: none;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Un contexte à part : les coins découpent bien l'illustration animée
+     pendant le passe-partout (Safari compris). */
+  isolation: isolate;
+  clip-path: inset(0 round 20px);
+  transition: clip-path 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .projetInverse .carte {
   grid-column: 1 / span 6;
 }
+/* LE PASSE-PARTOUT AU SURVOL (29/11/2026, demande d'Antonino : le même
+   effet que les réalisations de l'accueil, `case-cards.module.css`) : la
+   carte se retire de 12px dans un fin cadre, ses coins à 10px. À la
+   souris ; le même effet au clavier, le contour du focus DANS la carte
+   (le découpage cacherait un contour posé autour) ; au doigt, rien. */
 @media (hover: hover) and (pointer: fine) {
   .carte:hover {
-    transform: translateY(-6px);
+    clip-path: inset(12px round 10px);
   }
 }
 .carte:focus-visible {
+  clip-path: inset(12px round 10px);
   outline: 2px solid var(--z-accent);
-  outline-offset: 4px;
+  outline-offset: -18px;
 }
 /* Nexus, sur fond clair ; Coory, sur le bleu nuit, avec le grain. */
 .carteClaire {
@@ -690,23 +771,51 @@ main > .appel {
   overflow: hidden;
   border: 1px solid var(--z-filet);
   border-radius: 14px;
-  transition: border-color 0.6s ease;
+  isolation: isolate;
+  clip-path: inset(0 round 14px);
+  transition:
+    border-color 0.6s ease,
+    clip-path 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .siteImage img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* Le même passe-partout sur les captures des sites (29/11/2026), et la
+   capture s'approche à peine, comme les photos des services. */
 @media (hover: hover) and (pointer: fine) {
+  .siteImage:hover {
+    clip-path: inset(12px round 10px);
+  }
   .siteImage:hover img {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
 }
 .siteImage:focus-visible,
 .siteDomaine:focus-visible {
   outline: 2px solid var(--z-accent);
   outline-offset: 3px;
+}
+.siteImage:focus-visible {
+  clip-path: inset(12px round 10px);
+  outline-offset: -18px;
+}
+/* Sans mouvement : le cadre apparaît d'un coup, la capture ne s'approche pas. */
+@media (prefers-reduced-motion: reduce) {
+  .carte {
+    transition: none;
+  }
+  .siteImage {
+    transition: border-color 0.6s ease;
+  }
+  .siteImage img {
+    transition: none;
+  }
+  .siteImage:hover img {
+    transform: none;
+  }
 }
 .siteTete {
   display: flex;
@@ -910,11 +1019,10 @@ main > .appel {
   width: 100%;
   height: auto;
   border: 1px solid #e3e7ee;
-  border-radius: 16px;
+  /* DES COINS À PEINE ARRONDIS (29/11/2026, demande d'Antonino : à 16px,
+     l'arrondi rognait le logiciel). */
+  border-radius: clamp(4px, 0.56vw, 8px);
   box-shadow: 0 40px 80px -40px rgb(11 20 36 / 25%);
-}
-.capturePrincipale img {
-  border-radius: 18px;
 }
 .legende {
   max-width: 560px;
@@ -1189,6 +1297,11 @@ main > .appel {
 @container (max-width: 479px) {
   .nexus > div {
     min-height: calc(118.23cqi + 4px);
+  }
+  /* (Dans les cartes de `/realisations`, toujours la disposition
+     ordinateur : `disposition="ordinateur"`.) */
+  .nexus.nexusOrdinateur > div {
+    min-height: calc(52.22cqi + 4px);
   }
 }
 .nexus :global(.nxs) {

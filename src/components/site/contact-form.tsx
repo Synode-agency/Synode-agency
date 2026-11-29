@@ -29,7 +29,20 @@ type FieldName = "name" | "email" | "need";
    prêt (voir plus bas). */
 const noSubscribe = () => () => {};
 
-export function ContactForm({ locale, form }: { locale: Locale; form: ContactFormCopy }) {
+export function ContactForm({
+  locale,
+  form,
+  variante = "classique",
+}: {
+  locale: Locale;
+  form: ContactFormCopy;
+  /** `refonte` (page Contact, 29/11/2026) : même logique, autre affichage.
+   *  Le conseil du message et la mention sur les données passent dans la
+   *  colonne de gauche de la page ; sous les champs, une petite phrase
+   *  (`pied`) et le bouton, sur la même ligne. */
+  variante?: "classique" | "refonte";
+}) {
+  const refonte = variante === "refonte";
   const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
   const f = form;
   const router = useRouter();
@@ -186,9 +199,11 @@ export function ContactForm({ locale, form }: { locale: Locale; form: ContactFor
             {f.fields.need.label}
             <span aria-hidden className="form-required">*</span>
           </label>
-          <span id={`${uid}-need-hint`} className="form-hint">
-            {f.fields.need.hint}
-          </span>
+          {refonte ? null : (
+            <span id={`${uid}-need-hint`} className="form-hint">
+              {f.fields.need.hint}
+            </span>
+          )}
           <textarea
             id={`${uid}-need`}
             name="need"
@@ -199,7 +214,9 @@ export function ContactForm({ locale, form }: { locale: Locale; form: ContactFor
             onChange={(e) => setNeed(e.target.value)}
             placeholder={f.fields.need.placeholder}
             aria-invalid={err("need") || undefined}
-            aria-describedby={`${uid}-need-hint${err("need") ? ` ${uid}-need-err` : ""}`}
+            aria-describedby={
+              [refonte ? null : `${uid}-need-hint`, err("need") ? `${uid}-need-err` : null].filter(Boolean).join(" ") || undefined
+            }
             className="form-input form-textarea"
           />
           {err("need") && (
@@ -228,18 +245,30 @@ export function ContactForm({ locale, form }: { locale: Locale; form: ContactFor
         )}
       </div>
 
-      <div className="form-foot">
-        <button type="submit" className="btn btn--primary" disabled={sending || !ready}>
-          <span className="btn-lib">
-            {sending ? f.sending : f.submit}
-            {!sending && <ArrowRight aria-hidden />}
-          </span>
-        </button>
-        <p className="form-privacy">
-          {f.privacyNote}{" "}
-          <a href={path(locale, ROUTES.privacy)}>{f.privacyLink}</a>
-        </p>
-      </div>
+      {refonte ? (
+        <div className="form-foot form-foot--refonte">
+          <p className="form-pied">{f.pied}</p>
+          <button type="submit" className="btn btn--primary" disabled={sending || !ready}>
+            <span className="btn-lib">
+              {sending ? f.sending : f.submit}
+              {!sending && <ArrowRight aria-hidden />}
+            </span>
+          </button>
+        </div>
+      ) : (
+        <div className="form-foot">
+          <button type="submit" className="btn btn--primary" disabled={sending || !ready}>
+            <span className="btn-lib">
+              {sending ? f.sending : f.submit}
+              {!sending && <ArrowRight aria-hidden />}
+            </span>
+          </button>
+          <p className="form-privacy">
+            {f.privacyNote}{" "}
+            <a href={path(locale, ROUTES.privacy)}>{f.privacyLink}</a>
+          </p>
+        </div>
+      )}
     </form>
   );
 }

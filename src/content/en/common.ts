@@ -57,7 +57,7 @@ export const site = {
   caseStatus: { live: "Live", beta: "Beta", demo: "Demo" },
   caseLink: "Explore the project",
   finalCta: {
-    title: "Is one task eating your time?",
-    text: "Let’s talk for 30 minutes. One process to improve is enough to start.",
+    title: "Is a task eating up your time?",
+    text: "Let’s talk for 30 minutes. Just one process to improve is enough to get started.",
   },
 } as const satisfies SiteContent["site"];

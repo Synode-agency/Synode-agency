@@ -7,13 +7,21 @@ import s from "./realisations.module.css";
 
 type Instance = { play(): void; pause(): void; restart(): void; destroy(): void };
 
-declare global {
-  interface Window {
-    NexusShowcase?: {
-      mount: (el: HTMLElement, opts?: { logo?: string; controls?: boolean; autoplay?: boolean }) => Instance;
-    };
-  }
-}
+/* Le moteur, tel qu'il s'expose (`window.NexusShowcase`). Lu par une
+   conversion locale plutôt qu'une déclaration globale : la copie de
+   l'enveloppe livrée avec le moteur en déclare une autre. */
+type Moteur = {
+  mount: (
+    el: HTMLElement,
+    opts?: {
+      logo?: string;
+      controls?: boolean;
+      autoplay?: boolean;
+      layout?: (W: number) => { dW: number; pW: number; pTop: number; pLeft: number; H?: number };
+    },
+  ) => Instance;
+};
+const moteur = () => (window as unknown as { NexusShowcase?: Moteur }).NexusShowcase;
 
 const SCRIPT = "/nexus/nexus-showcase.js";
 const LOGO = "/nexus/assets/nexus-logo-silver.png";
@@ -22,7 +30,7 @@ const LOGO = "/nexus/assets/nexus-logo-silver.png";
    visitées à la suite. */
 let chargement: Promise<void> | null = null;
 function chargerMoteur() {
-  if (window.NexusShowcase) return Promise.resolve();
+  if (moteur()) return Promise.resolve();
   if (!chargement) {
     chargement = new Promise<void>((resolve, reject) => {
       const script = document.createElement("script");
@@ -57,7 +65,22 @@ function chargerMoteur() {
  * Servie deux fois : dans le hero de `/realisations/nexus` et dans la
  * carte Nexus de `/realisations`.
  */
-export function NexusShowcase({ label, className }: { label: string; className?: string }) {
+/* LA DISPOSITION ORDINATEUR À TOUTE LARGEUR (celle du moteur dès 480px) :
+   l'ordinateur sur 86 % de la largeur, le téléphone sur 22 %, à droite. */
+const ORDINATEUR = (W: number) => ({ dW: W * 0.86, pW: W * 0.22, pLeft: W - W * 0.22, pTop: W * 0.06 });
+
+export function NexusShowcase({
+  label,
+  className,
+  disposition = "auto",
+}: {
+  label: string;
+  className?: string;
+  /** `ordinateur` : la disposition ordinateur même sur un écran étroit (les
+   *  cartes de `/realisations`, 29/11/2026 : sur téléphone, la disposition
+   *  téléphone, plus haute, débordait de la carte). */
+  disposition?: "auto" | "ordinateur";
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,18 +90,19 @@ export function NexusShowcase({ label, className }: { label: string; className?:
     let annule = false;
     chargerMoteur()
       .then(() => {
-        if (annule || !window.NexusShowcase) return;
-        instance = window.NexusShowcase.mount(hote, { logo: LOGO });
+        const m = moteur();
+        if (annule || !m) return;
+        instance = m.mount(hote, disposition === "ordinateur" ? { logo: LOGO, layout: ORDINATEUR } : { logo: LOGO });
       })
       .catch(() => {});
     return () => {
       annule = true;
       instance?.destroy();
     };
-  }, []);
+  }, [disposition]);
 
   return (
-    <div className={[s.nexus, s.fixe, interFont.variable, className].filter(Boolean).join(" ")} role="img" aria-label={label}>
+    <div className={[s.nexus, s.fixe, disposition === "ordinateur" ? s.nexusOrdinateur : null, interFont.variable, className].filter(Boolean).join(" ")} role="img" aria-label={label}>
       {/* Le contenu de l'illustration est décoratif : seul son nom est lu.
           Inerte : ses boutons et ses listes ne prennent ni la souris, ni
           la molette, ni le clavier (28/11/2026, demande d'Antonino : on

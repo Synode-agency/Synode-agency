@@ -184,12 +184,13 @@ export const home = {
      ⚠ CHAQUE TEXTE TIENT SUR 4 LIGNES (demande d'Antonino du 26/11/2026) :
      un nouveau texte doit avoir à peu près la longueur des autres (140 à
      155 signes), puis se vérifier à l'écran.
-     ⚠ TEXTES INVENTÉS (26/11/2026), à la demande d'Antonino, pour la mise
-     en page : ils seront remplacés par les vrais mots de chaque client.
-     Tant que `valide` est `false`, l'avis ne s'affiche qu'en local
-     (`npm run dev`), jamais en ligne : on ne publie pas un avis inventé.
-     Avec le vrai texte et l'accord écrit du client (nom, fonction,
-     entreprise, logo), passer `valide` à `true`.
+     LES TROIS TEXTES SONT VALIDÉS PAR LES CLIENTS (29/11/2026, Antonino :
+     ils les ont relus et acceptent qu'ils soient publiés, avec leur nom,
+     leur fonction, leur entreprise et leur logo) : `valide` à `true`.
+     Un avis dont `valide` est `false` ne s'affiche qu'en local
+     (`npm run dev`), jamais en ligne : on ne publie pas un avis sans
+     l'accord du client. Pour un nouvel avis : son vrai texte et l'accord
+     écrit du client, puis `valide` à `true`.
      `cle` : le passage en Castoro italique bleu, à la place du guillemet
      (choix « B » d'Antonino sur maquettes, le 26/11/2026) ; il doit figurer
      tel quel dans le texte. */
@@ -208,7 +209,7 @@ export const home = {
         poste: "Entrepreneur",
         entreprise: "BetaPro",
         logo: { src: "/clients/betapro.png", width: 198, height: 160, hauteur: 36 },
-        valide: false,
+        valide: true,
       },
       {
         texte:
@@ -218,7 +219,7 @@ export const home = {
         poste: "Manager",
         entreprise: "BEHYBRID",
         logo: { src: "/clients/behybrid.png", width: 900, height: 90, hauteur: 13 },
-        valide: false,
+        valide: true,
       },
       {
         texte:
@@ -228,7 +229,7 @@ export const home = {
         poste: "Fondateur",
         entreprise: "Bâtisseurs d’espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
-        valide: false,
+        valide: true,
       },
     ] as readonly {
       texte: string;

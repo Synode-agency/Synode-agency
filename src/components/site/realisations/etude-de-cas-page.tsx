@@ -122,7 +122,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
           </h1>
           <p className={`${s.lead} ${s.entree}`}>{sansVeuve(hero.texte)}</p>
           <div className={`${s.visuel} ${s.entree}`}>
-            {nexus ? <NexusShowcase label={hero.illustration} /> : <CooryVisuel label={hero.illustration} className={s.fixe} />}
+            {nexus ? <NexusShowcase label={hero.illustration} /> : <CooryVisuel label={hero.illustration} className={s.fixe} adaptable />}
           </div>
         </div>
       </section>

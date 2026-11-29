@@ -1,0 +1,195 @@
+/* =====================================================================
+   LES PAGES LÉGALES (29/11/2026, refaites dans la direction artistique du
+   site). Le hero et les jetons des sections viennent de
+   `realisations.module.css` ; ici, ce qui est propre aux pages légales.
+   ===================================================================== */
+
+/* ---- LE HERO : LA MÊME HAUTEUR QU'AVANT (demande d'Antonino) : les mêmes
+   marges (la hauteur de la barre plus `--band-pad-y` en haut,
+   `--band-pad-y` en bas ; 56px en bas sur téléphone) et un titre à la même
+   taille (60px sur ordinateur, 40px sur téléphone). Le fond du site : le
+   bleu nuit, un halo propre à ces pages (une lumière en haut à droite, une
+   autre plus discrète en bas à gauche), qui respire, et le grain. ---- */
+.hero {
+  --halo:
+    radial-gradient(ellipse 55% 110% at 78% 0%, #4a597790 0%, #26324e60 45%, transparent 75%),
+    radial-gradient(ellipse 35% 90% at 6% 110%, #4a597750 0%, transparent 70%);
+  --origine-halo: 78% 0%;
+  /* (3px de moins en bas : la place que le masque du titre garde encore.) */
+  padding: calc(var(--header-h) + var(--band-pad-y)) 0 calc(var(--band-pad-y) - 3px);
+}
+.titre {
+  max-width: 1100px;
+  margin: 0;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: clamp(2.5rem, 4.17vw, 60px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+/* (Chaque ligne monte dans un masque qui garde un peu de place sous elle,
+   pour les lettres qui descendent : rendue ici, pour que le hero garde sa
+   hauteur d'avant.) */
+.titre > span {
+  margin-bottom: -0.06em;
+}
+@media (max-width: 767px) {
+  .hero {
+    padding-bottom: 53px;
+  }
+}
+
+/* ---- LE TEXTE : le sommaire à gauche (colonnes 1 à 3), qui reste à
+   l'écran sous le voile flou du haut ; les sections à droite (5 à 12),
+   chacune sous un fin filet. ---- */
+.zoneTexte {
+  --haut: clamp(72px, 8.33vw, 120px);
+  --bas: var(--rz-150);
+}
+.grille {
+  align-items: start;
+}
+.sommaire {
+  position: sticky;
+  top: 190px;
+  grid-column: 1 / span 3;
+  min-width: 0;
+}
+.sommaireTitre {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.sommaireListe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--z-filet);
+}
+.sommaireListe li {
+  border-bottom: 1px solid var(--z-filet);
+}
+.sommaireListe a {
+  display: block;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--z-texte);
+  text-decoration: none;
+  text-wrap: pretty;
+  transition: color 0.2s ease;
+}
+.sommaireListe a:hover {
+  color: var(--z-encre);
+}
+.sommaireListe a:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+}
+.corps {
+  grid-column: 5 / span 8;
+  min-width: 0;
+  max-width: 760px;
+}
+.section {
+  padding-top: 32px;
+  border-top: 1px solid var(--z-filet);
+  /* Sous la barre quand on y arrive par le sommaire. */
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.section + .section {
+  margin-top: 64px;
+}
+.sectionTitre {
+  margin: 0 0 18px;
+  font-family: var(--font-manrope), var(--font-sans), sans-serif;
+  font-size: clamp(22px, 1.81vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.027em;
+  color: var(--z-encre);
+  text-wrap: balance;
+}
+.section p,
+.section li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--z-fonce);
+  text-wrap: pretty;
+}
+.section p {
+  margin: 0;
+}
+.section p + p,
+.section p + ul,
+.section ul + p {
+  margin-top: 14px;
+}
+.section ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Les éléments d'une liste : un court trait bleu devant, à la place de la
+   puce. */
+.section li {
+  position: relative;
+  padding-left: 22px;
+}
+.section li + li {
+  margin-top: 8px;
+}
+.section li::before {
+  content: "";
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  width: 10px;
+  height: 1.5px;
+  background: var(--z-accent);
+}
+.section strong {
+  font-weight: 600;
+  color: var(--z-encre);
+}
+.section a {
+  color: var(--z-bleu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.section a:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+}
+.miseAJour {
+  margin: 64px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--z-filet);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--z-texte);
+}
+
+/* Tablette et téléphone : le texte seul, sur toute la largeur (sans
+   sommaire). */
+@media (max-width: 1024px) {
+  .sommaire {
+    display: none;
+  }
+  .corps {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .section p,
+  .section li {
+    font-size: 16px;
+  }
+  .section + .section {
+    margin-top: 48px;
+  }
+}

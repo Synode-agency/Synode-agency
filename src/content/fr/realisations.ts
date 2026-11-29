@@ -233,7 +233,7 @@ export const coory: EtudeDeCas = {
   },
   hero: {
     ariane: ARIANE,
-    lignes: ["Tout le métier de coach,", "*dans un seul outil.*"],
+    lignes: ["Tout le métier de coach,", `*dans un seul${N}outil.*`],
     texte:
       "Une idée de GLB Coaching, coach sportif à Bruxelles, que nous développons pour lui. L’espace coach réunit ses sportifs, ses programmes, son agenda et ses paiements, avec un assistant IA pour l’aider au quotidien. Il est aujourd’hui en bêta.",
     illustration: "Démonstration animée de Coory sur ordinateur et téléphone",

@@ -11,6 +11,7 @@ import { AppelProjet } from "@/components/site/appel-projet";
 import { ApproachScroll } from "@/components/site/approach-scroll";
 import { MethodeScroll } from "@/components/site/methode-scroll";
 import { SectionNuit } from "@/components/site/section-nuit";
+import { TemoignagesBand } from "@/components/site/temoignages-band";
 import { ServicesSplit } from "@/components/site/services-split";
 import { InclusCartes } from "@/components/site/inclus-carte";
 import { TitreAnime } from "@/components/site/titre-anime";
@@ -156,7 +157,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
       {/* 4a. INCLUS DANS CHAQUE PROJET : ici commence le bleu nuit, qui va
           jusqu'à l'appel final. Le bas des services bascule avec lui. */}
       <Band id={includedAnchor(locale)} className={`rf-section svp-clair svp-inclus ${m.inclus}`}>
-        <SectionNuit aussi="#services, #etapes, #appel" />
+        <SectionNuit aussi="#services, #etapes, #temoignages, #appel" />
         <div className={m.entete}>
           <h2 className={m.titre}>
             {s.included.title} <em>{s.included.accent}</em>
@@ -191,7 +192,11 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           dans le bleu nuit posé au-dessus (`nuit={false}`). */}
       <MethodeScroll methode={s.pricing} nuit={false} />
 
-      {/* 4c. L'APPEL FINAL DE L'ACCUEIL, dans le même bleu nuit, avec sa
+      {/* 4c. CE QU'EN DISENT NOS CLIENTS : la section de l'accueil, dans le
+          même bleu nuit (29/11/2026, demande d'Antonino). */}
+      <TemoignagesBand locale={locale} />
+
+      {/* 4d. L'APPEL FINAL DE L'ACCUEIL, dans le même bleu nuit, avec sa
           propre question, tournée vers les services (27/11/2026, demande
           d'Antonino) ; le champ et ses exemples restent ceux de l'accueil. */}
       <AppelProjet locale={locale} appel={{ ...home.appel, ...s.appel }} />

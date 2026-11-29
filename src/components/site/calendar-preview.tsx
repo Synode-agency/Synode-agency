@@ -133,10 +133,10 @@ export function CalendarPreview({ locale, variant = "default" }: { locale: Local
               <div className="calendar-demo-month-nav">
                 <p className="calendar-demo-label">{monthLabel}</p>
                 <div>
-                  <button type="button" aria-label={fr ? "Mois précédent de l’aperçu" : "Previous preview month"} onClick={() => changeMonth(-1)}>
+                  <button type="button" aria-label={fr ? "Mois précédent de l’aperçu" : "Previous month (preview)"} onClick={() => changeMonth(-1)}>
                     <ChevronLeft aria-hidden />
                   </button>
-                  <button type="button" aria-label={fr ? "Mois suivant de l’aperçu" : "Next preview month"} onClick={() => changeMonth(1)}>
+                  <button type="button" aria-label={fr ? "Mois suivant de l’aperçu" : "Next month (preview)"} onClick={() => changeMonth(1)}>
                     <ChevronRight aria-hidden />
                   </button>
                 </div>
@@ -148,7 +148,7 @@ export function CalendarPreview({ locale, variant = "default" }: { locale: Local
                 ))}
               </div>
 
-              <div className="calendar-demo-days" role="group" aria-label={fr ? "Choisir une date dans l’aperçu" : "Choose a preview date"}>
+              <div className="calendar-demo-days" role="group" aria-label={fr ? "Choisir une date dans l’aperçu" : "Choose a date (preview)"}>
                 {Array.from({ length: blanks }, (_, i) => <span key={`blank-${i}`} />)}
                 {Array.from({ length: count }, (_, i) => {
                   const n = i + 1;
@@ -157,7 +157,7 @@ export function CalendarPreview({ locale, variant = "default" }: { locale: Local
                       type="button"
                       key={n}
                       aria-pressed={day === n}
-                      aria-label={`${fr ? "Tester le" : "Preview"} ${n} ${monthLabel}`}
+                      aria-label={`${fr ? "Tester le" : "Try"} ${n} ${monthLabel}`}
                       onClick={() => pickDay(n)}
                     >
                       {n}
@@ -209,7 +209,7 @@ export function CalendarPreview({ locale, variant = "default" }: { locale: Local
               <p>
                 {fr
                   ? "Cet aperçu n’enregistre aucune réservation. Confirmez-le en un message et nous vous renvoyons l’invitation et le lien de visioconférence."
-                  : "This preview records no booking. Confirm it in one message and we will send back the invitation and the video link."}
+                  : "This preview does not record any booking. Confirm the slot in a single message and we’ll send you the invitation and the video call link."}
               </p>
 
               <dl className="calendar-recap">
@@ -235,7 +235,7 @@ export function CalendarPreview({ locale, variant = "default" }: { locale: Local
 
       {!isCta && (
         <div className="calendar-demo-footer">
-          <span><Clock3 aria-hidden />{fr ? "Pour convenir d’un vrai rendez-vous :" : "To arrange an actual meeting:"}</span>
+          <span><Clock3 aria-hidden />{fr ? "Pour convenir d’un vrai rendez-vous :" : "To arrange a real meeting:"}</span>
           <Link className="go" href={contactHref}>
             {fr ? "Nous contacter" : "Contact us"}<ChevronRight aria-hidden />
           </Link>

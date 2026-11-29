@@ -826,7 +826,18 @@ const FeuillePaiement = memo(function FeuillePaiement(v: Pick<Valeurs, "s2Tf" | 
  * `label` décrit l'image aux lecteurs d'écran ; le dessin lui-même leur
  * est caché.
  */
-export function CooryVisuel({ label, className }: { label: string; className?: string }) {
+export function CooryVisuel({
+  label,
+  className,
+  adaptable = false,
+}: {
+  label: string;
+  className?: string;
+  /** Sur un écran étroit, la disposition téléphone, comme Nexus (le hero de
+   *  l'étude de cas, 29/11/2026) ; sans, la scène reste telle quelle (les
+   *  cartes de `/realisations`). */
+  adaptable?: boolean;
+}) {
   const racine = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const pointeur = useRef<HTMLDivElement>(null);
@@ -950,7 +961,7 @@ export function CooryVisuel({ label, className }: { label: string; className?: s
   }, []);
 
   return (
-    <div ref={racine} role="img" aria-label={label} className={[s.racine, jakartaFont.variable, className].filter(Boolean).join(" ")}>
+    <div ref={racine} role="img" aria-label={label} className={[s.racine, adaptable ? s.adaptable : null, jakartaFont.variable, className].filter(Boolean).join(" ")}>
       <div ref={scene} className={s.scene} aria-hidden="true">
         <div className={s.bureau}>
           <div className={s.ecran}>

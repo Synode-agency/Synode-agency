@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { AboutPage } from "@/components/site/about-page";
-import { ROUTES, getContent } from "@/content";
+import { AProposPage } from "@/components/site/a-propos/a-propos-page";
+import { A_PROPOS, ROUTES } from "@/content";
 
-const c = getContent("fr").about;
+const page = A_PROPOS["fr"];
 
-export const metadata: Metadata = pageMetadata({ locale: "fr", route: ROUTES.about, title: c.metaTitle, description: c.metaDescription });
+export const metadata: Metadata = pageMetadata({ locale: "fr", route: ROUTES.about, title: page.meta.title, description: page.meta.description });
 
 export default function Page() {
-  return <AboutPage locale="fr" />;
+  return <AProposPage locale="fr" page={page} />;
 }

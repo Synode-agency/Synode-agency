@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata, withBrand } from "@/lib/seo";
-import { LegalPage } from "@/components/site/simple-pages";
+import { LegalPage } from "@/components/site/legal/legal-page";
 import { ROUTES, getContent } from "@/content";
 
 const c = getContent("fr").legal;

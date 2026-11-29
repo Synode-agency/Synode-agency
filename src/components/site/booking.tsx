@@ -13,8 +13,9 @@ import { CHAMP_CAL_PROJET, lireProjet } from "@/lib/projet";
 const suivreRien = () => () => {};
 const rienCoteServeur = () => null;
 
-/** Accept a Cal.com event path or a full public booking URL. */
-function bookingUrl(value: string | undefined) {
+/** Accept a Cal.com event path or a full public booking URL. (Aussi utilisé
+    par l'agenda de la page Contact, `contact/agenda-contact.tsx`.) */
+export function bookingUrl(value: string | undefined) {
   if (!value?.trim()) return null;
   try {
     const url = new URL(value.startsWith("https://") ? value : `https://cal.com/${value.replace(/^\/+/, "")}`);

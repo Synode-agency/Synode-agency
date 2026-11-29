@@ -5,12 +5,12 @@ export const software = {
   key: "software",
   metaTitle: "Custom software development · Synode",
   metaDescription:
-    "An internal tool, a client portal or a SaaS platform: Synode builds the software you have in mind, robust, secure and made to last. Free 30-min call.",
+    "Whether it’s an internal tool, a client portal or a SaaS platform, Synode builds the software you have in mind: robust, secure and made to last. Free 30-min call.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Software development" },
     lignes: ["Software designed", "for *the people who use it.*"],
     texte:
-      "For your team, your clients or a whole market: an internal tool, a portal or a SaaS platform, we build the software you have in mind, robust, secure and made to last.",
+      "Internal tools, portals and SaaS platforms for your team, your clients or a whole market. We build the software you have in mind: robust, secure and made to last.",
     photo: "/images/services/service-logiciel.webp",
     focus: "60% 50%",
     fond: {
@@ -35,7 +35,7 @@ export const software = {
         {
           titre: "SaaS platforms",
           texte:
-            "Software you sell on subscription to your own customers: accounts, payments, a separate space for each customer and administration.",
+            "Software you sell to your own customers by subscription: accounts, payments, an admin area and a separate space for each customer.",
           pour: ["For", "founders and companies launching a product"],
         },
         {
@@ -52,17 +52,17 @@ export const software = {
         },
         {
           titre: "Client portals",
-          texte: "An online space where your clients follow their files, upload their documents and find their invoices.",
+          texte: "An online space where your clients track their cases, upload their documents and find their invoices.",
           pour: ["For", "service companies and freelancers"],
         },
         {
           titre: "MVPs",
-          texte: "A solid first version of your idea, tested by real users and designed to grow afterwards.",
+          texte: "A solid first version of your idea, tested by real users and designed to grow from there.",
           pour: ["For", "founders and startups"],
         },
         {
           titre: "Taking over existing software",
-          texte: "Your tool was built by someone who is no longer around: we take it over, stabilise it and keep it evolving.",
+          texte: "Your tool was built by someone who is no longer around. We take it over, stabilise it and keep it evolving.",
           pour: ["For", "those who don’t want to start from scratch"],
         },
       ],
@@ -71,12 +71,12 @@ export const software = {
       type: "conseil",
       id: "our-advice",
       texte:
-        "Custom software is an investment. For invoicing, scheduling or email marketing, an *off-the-shelf tool* often does the job. If your tools don’t talk to each other, an *integration* is sometimes enough. *Custom software* makes sense when your way of working is your own, and a *SaaS platform* when you want to sell your software to others. We’ll tell you on the very first call.",
-      etiquette: "Our advice, depending on your need",
+        "Custom software is an investment. For invoicing, scheduling or email marketing, an *off-the-shelf tool* often does the job. If your tools don’t talk to each other, an *integration* is sometimes enough. *Custom software* makes sense when your way of working is unique to you, and a *SaaS platform* when you want to sell your software to others. We’ll tell you which on the very first call.",
+      etiquette: "Our advice, based on your needs",
       conseils: [
         { besoin: "Invoicing, scheduling, email marketing", reponse: "An off-the-shelf tool" },
         { besoin: "Tools that don’t talk to each other", reponse: "An integration" },
-        { besoin: "A way of working that is your own", reponse: "Custom software" },
+        { besoin: "A way of working unique to you", reponse: "Custom software" },
         { besoin: "A product to sell on subscription", reponse: "A SaaS platform" },
       ],
     },
@@ -88,33 +88,33 @@ export const software = {
       titre: "What’s included *in every build.*",
       items: [
         {
-          titre: "Access suited to each person",
+          titre: "Access tailored to each person",
           texte:
             "An employee, a manager and a client don’t see the same information. You decide who can view, edit or delete what.",
         },
         { titre: "Automatic backups", texte: "Your data is copied every day. If something goes wrong, we restore it." },
-        { titre: "A change history", texte: "You know who changed what, and when. A mistake is easy to find and fix." },
-        { titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted exchanges." },
+        { titre: "Change history", texte: "You know who changed what, and when. A mistake is easy to find and fix." },
+        { titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted communications." },
         { titre: "Tests before every update", texte: "A new version doesn’t break what already worked." },
         { titre: "Clear, documented code", texte: "Another developer can take over your software without relearning everything." },
       ],
       apres:
-        "The code *belongs to you.* If you ever change providers, you leave with everything: the code, the data and the documentation.",
+        "The code *belongs to you.* If you ever change providers, you take everything with you: the code, the data and the documentation.",
     },
     {
       type: "etapes",
       id: "how-it-works",
       titre: "How we run *a software project.*",
-      phrase: "You know where your software stands at every moment, and nothing is developed without your approval.",
+      phrase: "You always know where your software stands, and nothing is developed without your approval.",
       etapes: [
         {
           titre: "Scoping",
-          texte: "We get to know your business and write down together what the software must do, how long it will take and what it will cost.",
+          texte: "We get to know your business and, together, set out in writing what the software must do, how long it will take and what it will cost.",
         },
         { titre: "Mockups", texte: "You see the screens before development and approve them with your team." },
         { titre: "Development", texte: "We move forward in stages and you test each part as we go, on your real cases." },
         { titre: "Go-live", texte: "We install the software, import your data and train the people who will use it." },
-        { titre: "Evolution", texte: "The software grows with you: new features, maintenance and updates." },
+        { titre: "Ongoing development", texte: "The software grows with you: new features, maintenance and updates." },
       ],
     },
   ],
@@ -123,7 +123,7 @@ export const software = {
     accent: "build",
     titreApres: "?",
     texte:
-      "A tool for your team, a portal for your clients or a platform to sell: describe it in one sentence and in 30 minutes we’ll tell you where to start.",
+      "A tool for your team, a portal for your clients or a platform to sell: describe it in one sentence, and on a 30-minute call we’ll tell you where to start.",
   },
   faq: {
     title: "Common questions",
@@ -136,7 +136,7 @@ export const software = {
       },
       {
         q: "How much does custom software cost?",
-        a: "It depends on the scope. The written scoping sets what we build, how long it takes and what it costs, before any development starts.",
+        a: "It depends on the size of the project. Before any development starts, the written scope sets out what we build, how long it takes and what it costs.",
       },
       {
         q: "Can we start small?",
@@ -148,11 +148,11 @@ export const software = {
       },
       {
         q: "Is there funding available for software?",
-        a: "Depending on your region and your project, public digitalisation grants may cover part of the cost. We point out which ones to check during scoping.",
+        a: "Depending on your region and your project, public digitalisation grants may cover part of the cost. We tell you which ones to look into during scoping.",
       },
       {
         q: "What happens after delivery?",
-        a: "For maintenance, security updates and new features, a monthly subscription is offered with the quote.",
+        a: "For maintenance, security updates and new features, we offer a monthly subscription, priced upfront in the quote.",
       },
     ],
   },

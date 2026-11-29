@@ -12,13 +12,13 @@ export const services = {
     title: "Four services|to move\nyour|business forward.",
     accents: ["forward"],
     subtitle:
-      "For companies and freelancers alike: we build what’s missing, connect what already exists and add AI when it genuinely helps.",
+      "For companies and freelancers alike, we build what’s missing, connect what already exists and add AI when it genuinely helps.",
     tilesLabel: "The four services",
   },
 
   approach: {
     label: "Our approach",
-    text: "Company or freelancer, everyone has their own tools, data and rules. We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
+    text: "Whether you’re a company or a freelancer, you have your own tools, data and rules. We don’t sell off-the-shelf solutions: we build custom software, connect what already exists and add artificial intelligence only when it genuinely helps.",
     accents: ["software", "artificial", "intelligence"],
   },
 
@@ -39,7 +39,7 @@ export const services = {
       image: "/images/services/service-logiciel.webp",
       heading: ["Software built for ", "the people who use it."],
       sentence:
-        "For your team, your clients or an entire market: desktop software, web app or SaaS platform, we build the software you have in mind, solid and secure.",
+        "For your team, your clients or an entire market, we build the desktop software, web app or SaaS platform you have in mind, solid and secure.",
       deliverables: [
         "Desktop software, web apps, SaaS platforms",
         "Internal tools, client portals, MVPs",
@@ -53,7 +53,7 @@ export const services = {
       image: "/images/services/service-ia.webp",
       heading: ["AI at work on ", "your real files."],
       sentence:
-        "We automate repetitive tasks and put AI to work on your tools and documents: time saved, without exposing your data or your clients.",
+        "We automate repetitive tasks and put AI to work on your tools and documents, saving you time without exposing your data or your clients.",
       deliverables: [
         "Repetitive tasks automated: follow-ups, quotes, data entry",
         "AI assistants that sort, draft, reply and act in your tools",
@@ -62,14 +62,14 @@ export const services = {
     },
     {
       key: "connect",
-      name: ["Integrations &", "connected systems"],
+      name: ["Integration &", "connected systems"],
       line: "CRM, ERP, invoicing, APIs",
       image: "/images/services/service-integration.webp",
       heading: ["Tools that finally ", "talk to each other."],
       sentence:
-        "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no re-typing.",
+        "CRM, accounting, online shop, calendar: we connect your tools so your data is accurate everywhere, with no double entry.",
       deliverables: [
-        "API, CRM, ERP and invoicing connections",
+        "API, CRM, ERP and invoicing links",
         "Duplicates and errors handled, alerts when a flow gets stuck",
         "Every flow documented",
       ],
@@ -82,9 +82,9 @@ export const services = {
       heading: ["An online presence ", "that reflects you."],
       sentence: "Fast websites and iPhone and Android apps,\npolished and connected to your tools.",
       deliverables: [
-        "Showcase sites, online shops, online booking and payments",
+        "Brochure websites, online shops, online booking and payments",
         "Client areas and admin dashboards",
-        "iPhone and Android apps, published on the stores",
+        "iPhone and Android apps, published on the app stores",
         "Performance, accessibility, GDPR",
       ],
     },
@@ -93,8 +93,8 @@ export const services = {
   included: {
     title: "Included in",
     accent: "every project.",
-    more: "Show the explanation",
-    less: "Close the explanation",
+    more: "Show details",
+    less: "Hide details",
     text: "Software, AI, integrations, website or app: we don’t stop at delivery. You walk away with a project that is live, understood and documented.",
     items: [
       {
@@ -109,28 +109,28 @@ export const services = {
         text: "Depending on the project, your team learns to use it: app, software or AI assistant.",
         image: "/images/services/inclus-formation.webp",
         detail:
-          "We show your team how to use it day to day: editing the website’s content, using the app, the software or the AI assistant. On your own cases, so everyone can work independently.",
+          "We show your team how to use it day to day: editing the website’s content, using the app, the software or the AI assistant. We use your own cases, so everyone can work independently.",
       },
       {
         title: "Documentation",
         text: "A clear guide to what was delivered: access, settings, procedures.",
         image: "/images/services/inclus-documentation.webp",
         detail:
-          "You get a clear guide: access, settings, procedures and, for an integration, what flows between your tools. Your team, or another provider, can pick everything up.",
+          "You get a clear guide: access, settings, procedures and, for an integration, what flows between your tools. Your team, or another provider, can take over.",
       },
       {
         title: "Support",
-        text: "After launch, we stay available until everything is fully in hand.",
+        text: "After launch, we stay available until you’re fully up to speed.",
         image: "/images/services/inclus-accompagnement.webp",
         detail:
-          "After launch, we answer your questions, fix what needs fixing and fine-tune the settings. You’re not on your own until everything is fully in hand.",
+          "After launch, we answer your questions, fix what needs fixing and fine-tune the settings. You’re not left on your own until you’re fully up to speed.",
       },
     ],
     recurring: {
       before:
         "Some projects live on after delivery: security updates, hosting, evolving AI models, new features. For those, we offer a ",
       accent: "monthly subscription",
-      after: " for maintenance and follow-up, priced from the quote.",
+      after: " for maintenance and support, priced in the quote from the start.",
     },
   },
 
@@ -143,24 +143,24 @@ export const services = {
       fullEnd: "your project, every step, with no surprises.",
     },
     etapes: [
-      { debut: "A first", cle: "free call.", description: "30 minutes to understand your business and what you’d like to improve." },
+      { debut: "A first call,", cle: "free of charge.", description: "30 minutes to understand your business and what you’d like to improve." },
       { debut: "A written", cle: "scope.", description: "Paid, then deducted from the project: what we build, how long it takes, what it costs." },
       { debut: "A quote in", cle: "three lines.", description: "Development, running costs and future changes, clearly separated." },
     ],
   },
 
   appel: {
-    titreAvant: "Which service to",
-    accent: "start with",
+    titreAvant: "Which service",
+    accent: "to start with",
     titreApres: "?",
     texte:
-      "Software, AI, tools to connect, a website or an app: describe your project in one sentence and we’ll help you choose during a 30-minute call.",
+      "Whether it’s software, AI, tools to connect, a website or an app, describe your project in one sentence and we’ll help you choose on a 30-minute call.",
   },
 
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
         q: "How long does a project take?",
@@ -168,7 +168,7 @@ export const services = {
       },
       {
         q: "Who pays for AI and hosting costs?",
-        a: "Your choice: we manage them for you, or you subscribe directly with the providers.",
+        a: "It’s up to you: we manage them for you, or you sign up directly with the providers.",
       },
       {
         q: "What happens to our data?",

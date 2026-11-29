@@ -1,56 +1,86 @@
 import type { SiteContent } from "../types";
 
+/** THE CONTACT PAGE IN ENGLISH (29/11/2026): the same substance as the French page. */
 export const contact = {
-  metaTitle: "Contact · Book a call · Synode",
-  metaDescription: "Book a free 30-minute call to talk about your project.",
+  metaTitle: "Contact · Synode, software development & AI agency in Brussels",
+  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, no commitment.",
 
   hero: {
-    eyebrow: "Contact",
-    title: "Let’s talk about your project",
-    accents: ["your project"],
+    lignes: ["Let’s talk about", "*your project.*"],
     text: "A 30-minute video call to understand your needs and see whether we can help. Free, no commitment.",
+    faits: [
+      { titre: "30-minute video call", detail: "Whenever suits you." },
+      { titre: "Free, no commitment", detail: "You owe us nothing." },
+      { titre: "In French or English", detail: "With both founders." },
+    ],
   },
 
   booking: {
     title: "Book a 30-minute call",
-    text: "A 30-minute video call to understand your needs.",
-    openLabel: "Open the calendar",
+    bandeau: "Discovery call · 30 min",
+    visio: "Video · Google Meet",
+    openLabel: "Show available slots",
+    loading: "Loading the calendar…",
+    reduire: "Collapse",
+    agrandir: "Expand",
+    chargementCreneaux: "Finding available slots…",
+    moisPrecedent: "Previous month",
+    moisSuivant: "Next month",
+    aucunJour: "No available slots this month",
+    voirMoisSuivant: "See next month",
+    fuseau: "Time zone",
+    a: "at",
+    changer: "Change slot",
+    votreCreneau: "Your slot",
+    chargementFormulaire: "Loading the form…",
     closedTitle: "Choose your slot",
-    closedText: "30 minutes by video call.",
-    closedNote: "The calendar is provided by Cal.com. It only loads when you open it, and may then use its own cookies.",
+    closedText: "Available slots appear as soon as you open the calendar.",
+    closedNote: "Available slots and bookings are handled by Cal.com. Its form only loads when you ask for it, and may then use its own cookies.",
     closedNoteLink: "Learn more",
+    direct: "Open on Cal.com",
     projetLabel: "Your project",
   },
 
   write: {
-    title: "Prefer to write?",
-    text: "Email us at",
-    or: "or leave us a message here.",
-    replyDelay: "",
+    lignes: ["Prefer to", "*write?*"],
+    text: "Describe your project in a few lines and we’ll reply by email. One concrete example beats a general description.",
+    rgpd: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
+    rgpdLien: "How we handle your data",
   },
 
   next: {
-    title: "What happens next",
+    title: "What happens *next.*",
+    phrase: "No sales pitch. Just a real conversation about your project.",
     items: [
-      "We listen.",
-      "We tell you honestly whether we can help.",
-      "If so, we propose a scope.",
+      {
+        titre: "We get to know your project.",
+        texte: "Your business, your tools, what wastes your time and what you would like to build.",
+      },
+      {
+        titre: "We give you a straight answer.",
+        texte: "If we can help, we explain how. If not, we tell you just as clearly.",
+      },
+      {
+        titre: "We propose a scope.",
+        texte: "What we build, the timeline and the price, set out in writing. Then you decide, at your own pace.",
+      },
     ],
   },
 
   form: {
     fields: {
       name: { label: "Name", placeholder: "Your name" },
-      email: { label: "Email", placeholder: "you@example.com" },
+      email: { label: "Email", placeholder: "you@company.com" },
       need: {
         label: "Your message",
-        placeholder: "Describe the task that wastes your time, or the software you would like to connect.",
+        placeholder: "For example: we write our quotes in Excel, then retype them into our invoicing tool…",
         hint: "One concrete example beats a general description.",
       },
     },
+    pied: "We reply by email, in French or English.",
     submit: "Send my message",
     sending: "Sending…",
-    privacyNote: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
+    privacyNote: "Your details are used only to handle your request and are kept for 12 months after the last exchange. Data controllers: Antonino Lo Bianco and Killian Schoebben (Synode). No newsletter, no reselling.",
     privacyLink: "How we handle your data",
     errors: {
       name: "Please enter your name.",
@@ -59,9 +89,9 @@ export const contact = {
       need: "Tell us what you need in a few words (10 characters minimum).",
       tooLong: "This field is too long.",
       rateLimited: "You have just sent a request. Give it a moment before trying again.",
-      server: "We could not save your request. Your text is still here: try again in a moment.",
+      server: "We couldn’t save your request. Your text is still here, so please try again in a moment.",
       notConfigured:
-        "Sending messages is not switched on in this version of the site. Your text is kept below; write to us directly at contact@synode-agency.com in the meantime.",
+        "Sending messages isn’t switched on yet in this version of the site. Your text is still below; in the meantime, email us directly at contact@synode-agency.com.",
     },
   },
 } as const satisfies SiteContent["contact"];

@@ -1730,3 +1730,33 @@
   pointer-events: none;
   transition: opacity 0.25s;
 }
+
+/* =====================================================================
+   LA DISPOSITION TÉLÉPHONE (29/11/2026, demande d'Antonino : sur
+   téléphone, le hero de Coory doit montrer ses appareils aussi grands que
+   celui de Nexus). Avec `adaptable`, quand l'illustration fait moins de
+   480px de large (écran de moins de 560px), la même disposition que Nexus :
+   l'ordinateur sur 94 % de la largeur, tout en haut ; le téléphone sur
+   42 %, à droite, 30 % de la largeur plus bas. La scène s'allonge d'autant
+   (800 x 944). Le pointeur est dans l'ordinateur et le doigt dans le
+   téléphone : ils suivent leur appareil.
+   ===================================================================== */
+@media (max-width: 559px) {
+  .adaptable {
+    aspect-ratio: 800 / 944;
+  }
+  .adaptable .scene {
+    height: 944px;
+  }
+  .adaptable .bureau {
+    left: 24px;
+    top: 0;
+    transform: scale(1.016);
+  }
+  .adaptable .telephone {
+    left: 448px;
+    top: 240px;
+    transform-origin: 0 0;
+    transform: scale(1.6);
+  }
+}

@@ -2,7 +2,7 @@ import type { SiteContent } from "../types";
 
 export const work = {
   metaTitle: "Our work · Synode",
-  metaDescription: "Tools in production built by Synode: B2B prospecting, AI-assisted coaching…",
+  metaDescription: "Tools built by Synode and running in production: B2B prospecting, AI-assisted coaching…",
   hero: {
     eyebrow: "Work",
     title: "Our work",
@@ -21,7 +21,7 @@ export const work = {
   },
   demo: {
     title: "Try Coory",
-    text: "A demo account with sample data reset every night. Coory is available in French only.",
+    text: "A demo account with sample data that resets every night. Coory is available in French only.",
     link: "Open the demo",
     email: "Email",
     password: "Password",

@@ -45,6 +45,9 @@ import { serviceSlug, type ServiceKey } from "@/lib/routes";
 import type { EtudeDeCas, PageRealisations } from "./realisations-types";
 import { pageRealisations as realisationsFr, etudes as etudesFr } from "./fr/realisations";
 import { pageRealisations as realisationsEn, etudes as etudesEn } from "./en/realisations";
+import type { PageAPropos } from "./a-propos-types";
+import { aPropos as aProposFr } from "./fr/a-propos";
+import { aPropos as aProposEn } from "./en/a-propos";
 
 export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, localePrefix, locales, path, serviceAnchor, serviceHref, servicePageHref, servicePageRoute, serviceSlug, switchLocalePath, translateHash } from "@/lib/routes";
 export type { Locale, ServiceKey } from "@/lib/routes";
@@ -52,6 +55,7 @@ export type { CaseCard, CaseStatus, CaseStudy, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { ServicePageContent, SectionService } from "./service-page-types";
 export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
+export type { Fondateur, PageAPropos } from "./a-propos-types";
 export { SMART_ACTIVITY_NUMBER } from "./legal-shared";
 
 export const content: Record<Locale, SiteContent> = { fr, en };
@@ -84,6 +88,10 @@ export function findCase(locale: Locale, slug: string) {
  */
 export const REALISATIONS: Record<Locale, PageRealisations> = { fr: realisationsFr, en: realisationsEn };
 export const ETUDES: Record<Locale, readonly EtudeDeCas[]> = { fr: etudesFr, en: etudesEn };
+
+/** LA PAGE À PROPOS (29/11/2026, fiche d'Antonino). (`about`, dans
+    `SiteContent`, reste la source des fondateurs du JSON-LD de l'accueil.) */
+export const A_PROPOS: Record<Locale, PageAPropos> = { fr: aProposFr, en: aProposEn };
 
 /** Une étude de cas par son adresse, ou rien. */
 export function findEtude(locale: Locale, slug: string) {

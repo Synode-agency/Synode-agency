@@ -8,7 +8,7 @@ export const home = {
     /* « | » : a line break on phones only, a space on desktop (see
        fr/home.ts). */
     eyebrow: "Software development|& AI agency · Brussels",
-    title: "We build your|software.\nAI makes|it intelligent.",
+    title: "We build your|software.\nAI makes|it smart.",
     accents: ["software", "AI"],
     subtitle:
       "Synode, a software development & AI agency in Brussels, designs and builds software, websites and mobile apps. We integrate artificial intelligence, connect your systems and automate your processes to support your company’s growth.",
@@ -16,7 +16,7 @@ export const home = {
   },
 
   proof: {
-    logosLabel: "They trust us",
+    logosLabel: "Clients who trust us",
     logos: [
       { src: "/clients/behybrid.png", alt: "BEHYBRID", width: 900, height: 90, display: 16 },
       { src: "/clients/betapro.png", alt: "Betapro, construction and renovation", width: 198, height: 160, display: 48 },
@@ -100,8 +100,9 @@ export const home = {
     ],
   },
 
-  /* ⚠ Invented texts, shown only locally while `valide` is false: see the
-     French content. */
+  /* The three texts are approved by the clients (29/11/2026): this is their
+     English translation. A testimonial whose `valide` is false only shows
+     locally: see the French content. */
   temoignages: {
     title: "What our clients say",
     accent: "clients",
@@ -110,33 +111,33 @@ export const home = {
     items: [
       {
         texte:
-          "Synode took the time to understand our trade before proposing anything. Our quotes and our job sites are finally tracked in a single place.",
-        cle: "in a single place",
+          "Synode took the time to understand our trade before suggesting anything. Our quotes and our job sites are finally tracked in one place.",
+        cle: "in one place",
         nom: "Salvatore B.",
         poste: "Entrepreneur",
         entreprise: "BetaPro",
         logo: { src: "/clients/betapro.png", width: 198, height: 160, hauteur: 36 },
-        valide: false,
+        valide: true,
       },
       {
         texte:
-          "From the website to the newsletter, everything is built for our members. Synode got the spirit of the club and turned it into tools we use every week.",
+          "From website to newsletter, everything is built for our members. Synode got the spirit of the club and turned it into simple tools we use every week.",
         cle: "the spirit of the club",
         nom: "Clara C.",
         poste: "Manager",
         entreprise: "BEHYBRID",
         logo: { src: "/clients/behybrid.png", width: 900, height: 90, hauteur: 13 },
-        valide: false,
+        valide: true,
       },
       {
         texte:
-          "For a non-profit like ours, every hour counts. Synode helped us automate what was eating our time, without ever making things complicated.",
+          "For a non-profit like ours, every hour counts. Synode helped us automate what was eating up our time, without ever making things complicated.",
         cle: "every hour counts",
         nom: "Paolo L.",
         poste: "Founder",
         entreprise: "Bâtisseurs d’espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
-        valide: false,
+        valide: true,
       },
     ],
   },
@@ -146,7 +147,7 @@ export const home = {
     accent: "build",
     titreApres: "?",
     texte:
-      "Software, a website, an app, an AI agent or tools that finally work together: describe your project in one sentence and we’ll talk it through in 30 minutes.",
+      "Whether it’s software, a website, an app, an AI agent or tools that finally work together, describe your project in one sentence and we’ll talk it through on a 30-minute call.",
     label: "Your project in one sentence",
     attente: "Describe your project in one sentence",
     exemples: [
@@ -154,23 +155,23 @@ export const home = {
       "A website that brings in clients",
       "An app for our members",
       "An AI agent that answers clients",
-      "Connect our CRM and our invoices",
-      "Automate our payment reminders",
+      "Connect our CRM to our invoicing",
+      "Automate our follow-ups",
     ],
   },
 
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
-        q: "Do we need to change our software?",
-        a: "No. We start from the tools you already use and connect them. We only replace what truly gets in the way.",
+        q: "Do we need new software?",
+        a: "No. We start with the tools you already use and connect them. We only replace what truly gets in the way.",
       },
       {
         q: "How much does it cost?",
-        a: "The first call is free. Scoping is paid, then deducted from the project price. The quote separates development, running costs and future changes.",
+        a: "The first call is free. Scoping is billed, then deducted from the project price. The quote lists development, running costs and future changes separately.",
       },
       {
         q: "How long does it take?",

@@ -1,0 +1,887 @@
+/* =====================================================================
+   LA PAGE CONTACT (29/11/2026, fiche d'Antonino). Le hero, les jetons des
+   sections (couleurs sur blanc et en bleu nuit) et les titres viennent de
+   `realisations.module.css` ; ici, ce qui est propre à la page. Mesures de
+   la fiche sur un écran de 1440px, qui suivent la largeur ailleurs.
+   ===================================================================== */
+
+/* ---- LES MARGES DES SECTIONS (1440px) : écrire 150 / 160, ensuite 150 /
+   160 (le début du bleu nuit, jusqu'au pied de page). ---- */
+.mEcrire,
+.mEnsuite {
+  --haut: var(--rz-150);
+  --bas: clamp(96px, 11.11vw, 160px);
+}
+
+/* =====================================================================
+   1. LE HERO : au moins la hauteur de l'écran (plus si l'agenda le
+   demande), 90px sous la barre, 130px en bas. SON HALO, derrière
+   l'agenda, et une lueur discrète en bas à gauche.
+   ===================================================================== */
+.hero {
+  --halo:
+    radial-gradient(ellipse 55% 75% at 82% 55%, #4a5977a8 0%, #26324e70 45%, transparent 75%),
+    radial-gradient(ellipse 35% 45% at 10% 100%, #4a597750 0%, transparent 70%);
+  --origine-halo: 82% 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(48px, 6.25vw, 90px)) 0 clamp(72px, 9.03vw, 130px);
+}
+.heroGrille {
+  align-items: center;
+}
+.heroTexte {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+.lead {
+  max-width: 470px;
+}
+/* Les trois promesses, entre de fins filets. */
+.faits {
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(201 209 222 / 16%);
+}
+.fait {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgb(201 209 222 / 16%);
+}
+.faitTitre {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff;
+}
+.faitDetail {
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+  color: #8c97aa;
+}
+.agendaCol {
+  grid-column: 7 / span 6;
+  min-width: 0;
+  /* L'ancre `#reserver` : l'agenda arrive sous la barre, pas dessous. */
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+/* SUR ORDINATEUR, LE HERO FAIT LA HAUTEUR DE L'ÉCRAN, comme sur toutes les
+   pages (29/11/2026, demande d'Antonino ; la carte de l'agenda l'allongeait
+   avant) : la carte prend la hauteur qui reste entre les marges, et
+   l'agenda défile à l'intérieur. Au plus 760px de carte sur un très grand
+   écran ; sur un écran très bas, le hero garde 640px. */
+@media (min-width: 1025px) {
+  /* (Sur un écran trop bas pour le texte, le hero grandit plutôt que de
+     le faire passer sous la barre.) */
+  .hero {
+    height: auto;
+    min-height: max(100svh, 640px);
+  }
+  .hero > :global(.col) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .heroGrille {
+    flex: 1;
+    grid-template-rows: minmax(min-content, 1fr);
+    min-height: 0;
+  }
+  /* (`contain: size` : la colonne de l'agenda ne compte pas dans la hauteur
+     du hero, seul le texte la fixe ; sinon, Cal.com ouvert, toute la
+     hauteur de son agenda allongeait le hero.) */
+  .agendaCol {
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    contain: size;
+  }
+  .agenda {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  /* La carte prend toute la hauteur entre les marges du hero ; le texte, en
+     bas de sa colonne : le filet sous « En français ou en anglais » tombe
+     sur le bas de la carte (29/11/2026, demande d'Antonino). */
+  .carte {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .heroTexte {
+    align-self: end;
+  }
+  .corps {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  /* DES CASES PLUS PETITES (29/11/2026, demande d'Antonino) : Cal.com taille
+     ses cases d'après la largeur qu'on lui donne (80px dans toute la
+     carte : le mois débordait). Le calendrier sur 440px, au milieu de la
+     carte : des cases d'environ 55px, le mois tient dans la carte. */
+  .cal :global(iframe) {
+    max-width: 440px;
+    margin-inline: auto;
+    transition: max-width 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* L'AGENDA PREND TOUT LE HERO (29/11/2026, demande d'Antonino). Trois
+     pistes au lieu des 12 colonnes : le texte (5), l'écart (1), l'agenda
+     (6). Ouvert (`data-agrandi`), les deux premières se referment et
+     l'agenda s'élargit sur toute la largeur ; le texte, à sa largeur
+     d'avant (il ne se recompose pas en se refermant), glisse vers la gauche
+     et s'efface. Assez large, Cal.com range les dates et les heures en
+     colonnes. */
+  .hero .heroGrille {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 1fr) minmax(0, 6fr);
+    column-gap: 0;
+    transition: grid-template-columns 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .heroTexte {
+    grid-row: 1;
+    grid-column: 1;
+    width: calc((min(100vw, var(--container-max)) - 2 * var(--band-pad-x)) * 5 / 12);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0s;
+  }
+  .agendaCol {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .hero .heroGrille:has(.agenda[data-agrandi]) {
+    grid-template-columns: minmax(0, 0fr) minmax(0, 0fr) minmax(0, 12fr);
+  }
+  .heroGrille:has(.agenda[data-agrandi]) .heroTexte {
+    opacity: 0;
+    transform: translateX(-72px);
+    visibility: hidden;
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.6s;
+  }
+  .agenda[data-agrandi] .cal :global(iframe) {
+    max-width: 1280px;
+  }
+}
+/* Le bouton « Réduire / Agrandir » : sur ordinateur seulement. */
+.bandeauDroite {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+}
+.agrandir {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c9d1de;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.agrandir:hover {
+  border-color: rgb(255 255 255 / 30%);
+  color: #ffffff;
+}
+.agrandir:focus-visible {
+  outline: 2px solid #8faee6;
+  outline-offset: 2px;
+}
+@media (min-width: 1025px) {
+  .agrandir {
+    display: inline-block;
+  }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+  .hero .heroGrille,
+  .heroTexte,
+  .heroGrille:has(.agenda[data-agrandi]) .heroTexte,
+  .cal :global(iframe) {
+    transition: none;
+  }
+}
+/* Le bleu nuit de fin de page, son halo (centré à 50 % 20 %). */
+:global(body):has(main > section.hero) > :global(.fond-nuit) {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 60% 70% at 50% 20%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    var(--fond-nuit);
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    --halo:
+      radial-gradient(ellipse 100% 55% at 75% 72%, #4a5977c8 0%, #26324e8a 45%, transparent 78%),
+      radial-gradient(ellipse 70% 40% at 10% 100%, #4a597770 0%, transparent 72%);
+  }
+  :global(body):has(main > section.hero) > :global(.fond-nuit) {
+    background:
+      var(--grain-nuit),
+      radial-gradient(ellipse 95% 60% at 50% 30%, #4a597798 0%, #26324e6c 45%, transparent 78%),
+      var(--fond-nuit);
+  }
+}
+
+/* ---- L'AGENDA : la carte (le bandeau du site, puis Cal.com), et sous elle
+   la phrase sur ses cookies et le lien direct. ---- */
+/* LA CARTE EN VERRE (29/11/2026, demande d'Antonino : le bleu plein était
+   « trop bleu ») : un voile blanc très léger, le fond du hero flouté
+   derrière (son halo passe à travers), un fin liseré clair et un reflet
+   en haut. */
+.carte {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 20px;
+  /* (Le voile allégé le 29/11/2026 : « un rien trop gris ».) */
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%) 0%, rgb(255 255 255 / 1.5%) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 40px 90px -30px rgb(3 8 28 / 60%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  backdrop-filter: blur(22px) saturate(120%);
+}
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+.bandeauGauche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.photos {
+  display: flex;
+  flex: none;
+}
+/* Les fondateurs en ronds de 30px qui se chevauchent (détourés : un fond
+   bleu très clair derrière). */
+.photo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border: 2px solid rgb(30 37 55);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #eef2f8 0%, #e2e8f1 100%);
+}
+.photo + .photo {
+  margin-left: -20px;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bandeauTitre {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.visio {
+  flex: none;
+  font-size: 12px;
+  color: #8c97aa;
+}
+/* Le corps de la carte : la taille finale de l'agenda, ouvert ou fermé
+   (rien ne saute au clic). */
+.corps {
+  position: relative;
+  height: 560px;
+}
+.ferme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 32px;
+  text-align: center;
+}
+.fermeTitre {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  color: #ffffff;
+}
+.fermeTexte {
+  max-width: 34ch;
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b9c5d8;
+  text-wrap: balance;
+}
+.projet {
+  max-width: 40ch;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8c97aa;
+  text-wrap: pretty;
+}
+.ouvrir {
+  margin-top: 28px;
+}
+/* L'agenda de Cal.com (son script l'insère ici) : il défile dans la carte,
+   et apparaît en fondu quand il est prêt. */
+.cal {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.cal[data-pret] {
+  opacity: 1;
+}
+/* (Le même jeu de couleurs que l'agenda, sombre : sans lui, le navigateur
+   peint un fond opaque derrière son cadre, et le verre ne se voit plus.) */
+.cal :global(iframe) {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color-scheme: dark;
+}
+/* LE FORMULAIRE DE CAL.COM POUR LE CRÉNEAU CHOISI (29/11/2026) : le
+   créneau rappelé (Cal.com, sans son panneau de gauche, ne le montre plus)
+   et le bouton pour en changer. Étroit : une ligne au-dessus du
+   formulaire. Large (l'agenda agrandi) : un panneau à gauche, le
+   formulaire à droite, pour occuper la largeur (deux moitiés : sous 768px
+   de large, Cal.com étend son formulaire sur tout son cadre ; au-dessus,
+   il le garde sur 370px, au milieu d'un grand vide). */
+.vueCal {
+  height: 100%;
+  container-type: inline-size;
+}
+.vueCalDispo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.choix {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+.choixLabel,
+.choixFuseau {
+  display: none;
+}
+.choixTexte {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff;
+}
+.changer {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c9d1de;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.changer:focus-visible {
+  outline: 2px solid #8faee6;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .changer:hover {
+    border-color: rgb(255 255 255 / 30%);
+    color: #ffffff;
+  }
+}
+/* (Téléphone : le créneau, puis le bouton dessous.) */
+@container (max-width: 479px) {
+  .choix {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+}
+@container (min-width: 900px) {
+  .vueCalDispo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .choix {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 26px 28px 28px;
+    border-right: 1px solid rgb(255 255 255 / 8%);
+    border-bottom: 0;
+  }
+  .choixLabel {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #8c97aa;
+  }
+  .choixTexte > span {
+    display: block;
+  }
+  .choixTexte > .choixA {
+    display: none;
+  }
+  .choixDate,
+  .choixHeure {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+  .choixHeure {
+    color: #9aa3b4;
+  }
+  .choixFuseau {
+    display: block;
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #8c97aa;
+  }
+}
+.calZone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.chargement {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 14px;
+  color: #8c97aa;
+}
+/* LE PIED DE LA CARTE (29/11/2026, demande d'Antonino : sous la carte,
+   la phrase dépassait du hero) : la phrase sur Cal.com et le lien direct,
+   sous un fin filet. */
+.sousCarte {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 24px 16px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+.note {
+  max-width: 440px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8c97aa;
+  text-wrap: pretty;
+}
+.note a {
+  color: #c9d1de;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.direct {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d1de;
+  text-decoration: none;
+}
+.direct:focus-visible,
+.note a:focus-visible,
+.mail:focus-visible {
+  outline: 2px solid #8faee6;
+  outline-offset: 3px;
+}
+.fleche {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.direct .fleche {
+  margin-left: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .direct:hover .fleche,
+  .mail:hover .fleche {
+    transform: translateX(5px);
+  }
+}
+
+/* =====================================================================
+   2. VOUS PRÉFÉREZ ÉCRIRE ? : le texte à gauche (5 colonnes), le
+   formulaire à droite (6 colonnes). Couleurs par les jetons de la
+   section : elle bascule au bleu nuit avec la suivante.
+   ===================================================================== */
+.ecrire {
+  align-items: start;
+}
+.ecrireTexte {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+.ecrirePhrase {
+  max-width: 420px;
+  margin: 28px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+  transition: color 0.6s ease;
+}
+.mail {
+  display: inline-block;
+  margin-top: 36px;
+  font-size: clamp(19px, 1.53vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  color: var(--z-encre);
+  text-decoration: none;
+  transition: color 0.6s ease;
+}
+.mail .fleche {
+  color: var(--z-accent);
+}
+.rgpd {
+  max-width: 420px;
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--z-filet);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--z-texte);
+  text-wrap: pretty;
+  transition:
+    color 0.6s ease,
+    border-color 0.6s ease;
+}
+.rgpd a {
+  color: var(--z-bleu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- LE FORMULAIRE (`ContactForm`, variante `refonte`) : sa logique est
+   intacte ; ici, son nouvel habillage (les classes globales du formulaire,
+   reprises dans cette section seulement). Des champs sans cadre ni fond,
+   seulement un filet en bas. ---- */
+.formulaire {
+  --champ-filet: #c9d0db;
+  grid-column: 7 / span 6;
+  min-width: 0;
+}
+:global(section[data-nuit]) .formulaire {
+  --champ-filet: rgb(201 209 222 / 32%);
+}
+.formulaire :global(.form) {
+  gap: 30px;
+}
+.formulaire :global(.form-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
+}
+.formulaire :global(.form-field--wide) {
+  grid-column: 1 / -1;
+}
+.formulaire :global(.form-field) {
+  gap: 10px;
+}
+.formulaire :global(.form-label) {
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--z-encre);
+  transition: color 0.6s ease;
+}
+.formulaire :global(.form-required) {
+  color: var(--z-accent);
+}
+.formulaire :global(.form-input) {
+  min-height: 52px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--champ-filet);
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--z-encre);
+  box-shadow: none;
+  transition:
+    border-color 0.25s ease,
+    color 0.6s ease;
+}
+.formulaire :global(.form-input:hover) {
+  border-color: var(--champ-filet);
+}
+.formulaire :global(.form-input:focus),
+.formulaire :global(.form-input:focus-visible) {
+  border-color: var(--z-accent);
+  box-shadow: none;
+  outline: none;
+}
+.formulaire :global(.form-input::placeholder) {
+  color: var(--z-texte);
+  opacity: 0.7;
+}
+.formulaire :global(.form-textarea) {
+  min-height: 0;
+  height: calc(5 * 1.6em + 28px);
+  padding: 14px 2px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.formulaire :global(.form-input[aria-invalid="true"]) {
+  border-color: var(--destructive);
+}
+.formulaire :global(.form-error) {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--destructive);
+}
+:global(section[data-nuit]) .formulaire :global(.form-error) {
+  color: #ff8a9c;
+}
+:global(section[data-nuit]) .formulaire :global(.form-input[aria-invalid="true"]) {
+  border-color: #ff8a9c;
+}
+.formulaire :global(.form-foot--refonte) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.formulaire :global(.form-pied) {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--z-texte);
+  text-wrap: pretty;
+  transition: color 0.6s ease;
+}
+.formulaire :global(.form-foot--refonte .btn) {
+  flex: none;
+  width: auto;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.formulaire :global(.btn[disabled]) {
+  opacity: 0.7;
+}
+
+/* =====================================================================
+   3. CE QUI SE PASSE ENSUITE : l'en-tête (le titre, la phrase à droite),
+   puis trois colonnes sous un filet, une petite flèche entre deux ; ni
+   numéro, ni point.
+   ===================================================================== */
+.enteteDeux {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.titreEnsuite {
+  max-width: 720px;
+}
+.phraseDroite {
+  max-width: 380px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: balance;
+  transition: color 0.6s ease;
+}
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  margin: var(--rz-64) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.etape {
+  position: relative;
+  min-width: 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--z-filet);
+  transition: border-color 0.6s ease;
+}
+:global(section[data-nuit]) .etape {
+  border-top-color: rgb(201 209 222 / 28%);
+}
+.etapeFleche {
+  position: absolute;
+  top: -10px;
+  right: -19px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--z-accent);
+}
+.etapeTitre {
+  margin: 0;
+  font-size: clamp(19px, 1.53vw, 22px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  color: var(--z-encre);
+  text-wrap: balance;
+  transition: color 0.6s ease;
+}
+.etapeTexte {
+  max-width: 340px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+  transition: color 0.6s ease;
+}
+
+/* =====================================================================
+   TABLETTE ET TÉLÉPHONE
+   ===================================================================== */
+@media (max-width: 1024px) {
+  /* Le hero : le texte, puis l'agenda, en pleine largeur. */
+  .heroTexte,
+  .agendaCol {
+    grid-column: 1 / -1;
+  }
+  .agendaCol {
+    margin-top: 56px;
+  }
+  /* Écrire : le texte au-dessus du formulaire. */
+  .ecrireTexte,
+  .formulaire {
+    grid-column: 1 / -1;
+  }
+  .formulaire {
+    margin-top: 56px;
+  }
+  /* Ensuite : la phrase sous le titre, les colonnes l'une sous l'autre,
+     chacune sous son filet, sans flèche. */
+  .enteteDeux {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .etapes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .etapeFleche {
+    display: none;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .corps {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  /* Les promesses : le détail sous la promesse (côte à côte, les deux se
+     coupaient sur un téléphone de 375px). */
+  .fait {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .faitDetail {
+    text-align: left;
+  }
+  /* La carte jusqu'aux marges de la page, « Visio » sous le titre. */
+  .carte {
+    border-radius: 16px;
+  }
+  .bandeau {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+  .visio {
+    padding-left: 22px;
+  }
+  /* FERMÉE, LA CARTE EST COMPACTE (29/11/2026, demande d'Antonino) : la
+     place du titre, de la phrase et du bouton ; au clic, elle s'agrandit
+     en douceur jusqu'à la taille de l'agenda. */
+  .corps {
+    height: 290px;
+    transition: height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .corps[data-ouvert] {
+    height: 620px;
+  }
+  .sousCarte {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px 16px;
+  }
+  /* Le formulaire : Nom et E-mail l'un sous l'autre, le bouton en pleine
+     largeur sous la petite phrase. */
+  .formulaire :global(.form-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formulaire :global(.form-foot--refonte) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .formulaire :global(.form-foot--refonte .btn) {
+    width: 100%;
+  }
+  /* (16px au moins dans les champs : en dessous, iOS zoome sur le champ.) */
+  .formulaire :global(.form-input) {
+    font-size: 16px;
+  }
+}

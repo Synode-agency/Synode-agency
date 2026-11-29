@@ -6,7 +6,7 @@ export const thanks = {
   metaTitle: "Message received",
   title: "Your message has been received.",
   accents: ["message"],
-  text: "We have saved it. Here is what happens next.",
+  text: "We’ve saved it. Here’s what happens next.",
   steps: [
     {
       title: "An acknowledgement",
@@ -14,11 +14,11 @@ export const thanks = {
     },
     {
       title: "Our reply",
-      text: "We read your request and get back to you by email.",
+      text: "We’ll read your request and get back to you by email.",
     },
     {
-      title: "A call, if it is urgent",
-      text: "This message is not a meeting. To set one up, book a call directly.",
+      title: "A call, if it’s urgent",
+      text: "Sending this message doesn’t book a meeting. To set one up, book a call directly.",
     },
   ],
   bookCta: ctaLabel.en,

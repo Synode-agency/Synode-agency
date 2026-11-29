@@ -25,7 +25,10 @@
   transform-origin: var(--origine);
   /* Sans fin, aller et retour, chacun à son rythme ; une courbe douce aux
      deux bouts (« sinus ») : jamais d'à-coup au demi-tour. */
-  animation: voile-respire var(--duree, 24s) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  /* PLUS VISIBLE (29/11/2026, demande d'Antonino : « on ne voit pas que le
+     fond bouge ») : chaque aller dure un peu plus de la moitié de sa
+     `duree` (10 à 15 secondes), toujours lent. */
+  animation: voile-respire calc(var(--duree, 24s) * 0.55) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 .grain {
   position: absolute;
@@ -34,10 +37,13 @@
 }
 /* L'écart, au plus loin : la lueur un peu agrandie (elle glisse) et un peu
    plus pâle. Le départ est sa place et sa couleur exactes. */
+/* (Depuis le 29/11/2026, l'écart est quatre fois plus grand : la lueur
+   glisse de 150 à 350px sur 1440px au lieu de 40 à 60, et pâlit
+   davantage.) */
 @keyframes voile-respire {
   to {
-    opacity: var(--opacite, 1);
-    transform: scale(var(--echelle));
+    opacity: calc(var(--opacite, 1) * 0.7);
+    transform: scale(calc(1 + (var(--echelle) - 1) * 4));
   }
 }
 /* SUR UNE IMAGE (`image`) : elle couvre le fond, immobile ; les lueurs
@@ -85,6 +91,18 @@
 .avecImage .lueurs {
   opacity: 0.35;
   mix-blend-mode: screen;
+}
+/* SUR UNE PHOTO, UN ÉCART PLUS GRAND (29/11/2026) : atténuées, les lueurs
+   bougeaient sans qu'on le voie ; plus fortes, elles éclaircissaient le
+   hero. Elles gardent leur force et vont plus loin. */
+.avecImage .calque {
+  animation-name: voile-respire-fort;
+}
+@keyframes voile-respire-fort {
+  to {
+    opacity: calc(var(--opacite, 1) * 0.55);
+    transform: scale(calc(1 + (var(--echelle) - 1) * 7));
+  }
 }
 /* LE GRAIN PARTOUT SUR LE FOND, SAUF SUR LE SUJET DE LA PHOTO (29/11/2026,
    demande d'Antonino, après le 28/11 : grain à gauche seulement). Il couvre

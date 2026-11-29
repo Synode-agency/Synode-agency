@@ -40,16 +40,16 @@ export const ai = {
         },
         {
           titre: "Smart automations",
-          texte: "Chains of tasks where AI makes the simple decisions and leaves the others to you.",
+          texte: "Workflows where AI makes the simple decisions and leaves the rest to you.",
           pour: ["For", "companies and freelancers"],
         },
         {
           titre: "Internal assistants",
           texte: "They answer your team’s questions using your own information.",
-          pour: ["For", "teams that lose time searching"],
+          pour: ["For", "teams that waste time searching"],
         },
         {
-          titre: "Analyses and reports",
+          titre: "Analysis and reporting",
           texte: "AI gathers your figures and writes the summaries you still prepare by hand.",
           pour: ["For", "executives and managers"],
         },
@@ -70,7 +70,7 @@ export const ai = {
         fullEnd: "prepare your quotes, answer your customers, know your documents and process your invoices.",
       },
       texte:
-        "Not gadgets: agents that work inside your tools, on tasks that matter to your business. Click a case to see what it involves.",
+        "No gimmicks: agents that work inside your tools, on tasks that matter to your business. Click a case to see what it involves.",
       libelle: "Use cases",
       etiquettes: { savoirFaire: "What takes real expertise", exemple: "For example" },
       cas: [
@@ -83,27 +83,27 @@ export const ai = {
           exemple: "A complete quote ready to review, instead of half a day of calculations.",
         },
         {
-          onglet: "Customer service connected to your systems",
+          onglet: "Connected customer service",
           description:
-            "Where’s my order? When is the technician coming? Why this amount on my invoice? The agent answers in French, Dutch or English using the real data in your tools, checks the customer’s identity before discussing their file and passes tricky cases to the right person, with a summary.",
+            "Where’s my order? When is the technician coming? What’s this amount on my invoice? The agent answers in French, Dutch or English using the real data in your tools, checks the customer’s identity before discussing their account and passes tricky cases to the right person, with a summary.",
           savoirFaire:
-            "A wrong answer in front of a customer is costly. You have to limit what the agent is allowed to say, measure the quality of its answers and correct its behaviour over time.",
-          exemple: "Repetitive questions handled around the clock, while your team keeps the conversations that matter.",
+            "A wrong answer to a customer is costly. You have to limit what the agent is allowed to say, measure the quality of its answers and correct its behaviour over time.",
+          exemple: "Repetitive questions handled around the clock, while your team handles the conversations that matter.",
         },
         {
           onglet: "An assistant across all your documentation",
           description:
-            "Procedures, contracts, technical sheets, past exchanges: thousands of documents spread across several tools. The assistant answers by citing its sources, updates itself when a document changes and says clearly when it doesn’t know.",
+            "Procedures, contracts, technical data sheets, past correspondence: thousands of documents spread across several tools. The assistant answers questions about them, cites its sources, updates itself when a document changes and says clearly when it doesn’t know.",
           savoirFaire:
-            "Everyone must only see what they’re allowed to see: an HR employee, a salesperson and a subcontractor don’t have the same access. That’s what separates a prototype from a tool you can roll out.",
+            "Each person should see only what they’re allowed to see: someone in HR, a salesperson and a subcontractor don’t have the same access. That’s what separates a prototype from a tool you can roll out.",
           exemple: "A sourced answer in seconds, with no information leaking between departments.",
         },
         {
-          onglet: "Incoming invoices and documents",
+          onglet: "Incoming invoices & documents",
           description:
-            "Supplier invoices, purchase orders, contracts, scanned forms: the agent reads each document, extracts the information, checks it against the order and the delivery, then records it in your accounting.",
+            "Supplier invoices, purchase orders, contracts, scanned forms: the agent reads each document, extracts the information, checks it against the order and the delivery, then enters it into your accounting system.",
           savoirFaire:
-            "Different formats, poor-quality scans, duplicates, amounts that don’t match: the agent must spot anomalies and set doubtful cases aside for a human check.",
+            "Different formats, poor-quality scans, duplicates, amounts that don’t match: the agent must spot anomalies and set questionable cases aside for human review.",
           exemple: "No more re-keying, and every discrepancy caught before payment.",
         },
       ],
@@ -111,22 +111,22 @@ export const ai = {
     {
       type: "controle",
       id: "control",
-      titre: "You’re the one who *sets the rule.*",
+      titre: "You set *the rules.*",
       phrase: "For each task, you choose how far the AI can go. You can change this setting at any time.",
       libelle: "How far the AI can go",
       options: [
         {
           bouton: "You approve everything",
-          texte: "The AI prepares, you review and approve each action before it goes out. Ideal to get started.",
+          texte: "The AI prepares, you review and approve each action before it goes out. Ideal for getting started.",
         },
         {
           bouton: "Only what’s sensitive",
           texte:
-            "The AI acts on its own on simple tasks. Anything involving a customer, an amount or sensitive data waits for your approval.",
+            "The AI handles simple tasks on its own. Anything involving a customer, money or sensitive data waits for your approval.",
         },
         {
           bouton: "The AI handles it",
-          texte: "The AI acts on its own on well-mastered tasks. Every action is logged and can be reviewed at any time.",
+          texte: "The AI handles well-established tasks on its own. Every action is logged and can be reviewed at any time.",
         },
       ],
       depart: 1,
@@ -140,20 +140,20 @@ export const ai = {
       phrase: "We start small, on a specific case, and measure the result before going further.",
       etapes: [
         {
-          titre: "Diagnosis",
+          titre: "Assessment",
           texte: "We analyse your processes and your data to spot the tasks where AI will really make a difference.",
         },
         { titre: "Prototype", texte: "A first agent on a specific case, to measure its reliability before going further." },
         { titre: "Integration", texte: "We connect it to your tools, with access rights, approval rules and alerts." },
-        { titre: "Follow-up", texte: "We measure the quality of the results over time and improve the agent." },
+        { titre: "Monitoring", texte: "We measure the quality of the results over time and improve the agent." },
       ],
-      note: "Your data is scattered across files, emails and several tools? That’s often the real first step, and we take care of it too.",
+      note: "Is your data scattered across files, emails and several tools? Sorting that out is often the real first step, and we take care of it too.",
     },
     {
       type: "refus",
       id: "what-we-wont-do",
       titre: "What we *won’t do.*",
-      texte: "That’s also why every project starts with written scoping.",
+      texte: "That’s also why every project starts with a written scope.",
       lignes: [
         "Connect an AI to all your data without limiting its access.",
         "Promise you it never makes mistakes.",
@@ -166,7 +166,7 @@ export const ai = {
     accent: "automate",
     titreApres: "?",
     texte:
-      "Quotes, reminders, replies, documents to sort: describe the task in one sentence and in 30 minutes we’ll tell you whether AI can really help.",
+      "Quotes, reminders, replies, documents to sort: describe the task in one sentence, and on a 30-minute call we’ll tell you whether AI can really help.",
   },
   faq: {
     title: "Common questions",
@@ -175,11 +175,11 @@ export const ai = {
     items: [
       {
         q: "Does our data need to be perfectly organised to start?",
-        a: "No. The diagnosis shows what can be used as it is and what needs organising first. That’s often where we start.",
+        a: "No. The assessment shows what can be used as it is and what needs organising first. That’s often where we start.",
       },
       {
         q: "Is our data used to train the AI?",
-        a: "No. We use business plans whose terms exclude training on your data, and we confirm it in writing in the scoping.",
+        a: "No. We use professional AI services whose terms rule out training on your data, and we confirm this in the written scope.",
       },
       {
         q: "Which AI models do you use?",
@@ -187,7 +187,7 @@ export const ai = {
       },
       {
         q: "How much does AI cost day to day?",
-        a: "AI usage costs are listed separately from development in the quote. You know in advance what each month of operation costs.",
+        a: "AI usage costs are listed separately from development in the quote. You know in advance what it will cost to run each month.",
       },
     ],
   },

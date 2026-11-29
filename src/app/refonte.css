@@ -1039,6 +1039,11 @@ main > #etapes .titre-anime-traits {
   .titre-anime-statique {
     display: inline;
   }
+  /* (La fin de la phrase passe à la ligne comme le reste : d'un bloc,
+     elle sortait de l'écran d'un téléphone, 29/11/2026.) */
+  .titre-anime-statique .titre-anime-fin {
+    white-space: normal;
+  }
   .titre-anime-etiquette,
   .titre-anime-fixe,
   .titre-anime-fente,
@@ -1514,16 +1519,6 @@ main > .band#faq .faq-question {
   line-height: 1.55;
   color: var(--foreground);
 }
-.service-block-result {
-  max-width: 52ch;
-  padding: 1.25rem 1.5rem;
-  border-left: 3px solid var(--brand);
-  border-radius: 0 var(--r-xs) var(--r-xs) 0;
-  background: var(--surface-2);
-  font-size: var(--fs-lead);
-  line-height: 1.45;
-  color: var(--foreground);
-}
 
 /* La sécurité : quatre garanties, une icône chacune. */
 .security-grid {
@@ -1683,21 +1678,6 @@ main > section.case-hero p.case-note {
 .case-results p {
   font-size: var(--fs-lead);
   line-height: 1.5;
-}
-.case-quote {
-  margin-top: 2rem;
-  padding-left: 1.5rem;
-  border-left: 3px solid var(--brand);
-}
-.case-quote blockquote {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--foreground);
-}
-.case-quote figcaption {
-  margin-top: 0.75rem;
-  font-size: var(--fs-small);
-  color: var(--muted-foreground);
 }
 .case-tech {
   font-size: var(--fs-body);

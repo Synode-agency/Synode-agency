@@ -1,0 +1,427 @@
+/* =====================================================================
+   LA PAGE À PROPOS (29/11/2026, fiche d'Antonino). Le hero, les jetons des
+   sections (couleurs sur blanc et en bleu nuit), les titres et l'en-tête
+   au mot tournant viennent de `realisations.module.css` ; ici, ce qui est
+   propre à la page. Mesures de la fiche sur un écran de 1440px, qui
+   suivent la largeur ailleurs (`clamp`).
+   ===================================================================== */
+
+/* ---- LES MARGES DES SECTIONS (1440px) : l'histoire 150 / 160, les
+   fondateurs 0 / 160, les principes et les métiers 0 / 150, l'engagement
+   150 / 90 (le début du bleu nuit), les logos 130 / 0. ---- */
+.mHistoire {
+  --haut: var(--rz-150);
+  --bas: clamp(96px, 11.11vw, 160px);
+}
+.mFondateurs {
+  --bas: clamp(96px, 11.11vw, 160px);
+}
+.mPrincipes,
+.mMetiers {
+  --bas: var(--rz-150);
+}
+.mEngagement {
+  --haut: var(--rz-150);
+  --bas: var(--rz-90);
+}
+.mConfiance {
+  --haut: clamp(80px, 9.03vw, 130px);
+  /* (Les témoignages, 170px sous les logos sur 1440px.) */
+  --bas: clamp(24px, 2.78vw, 40px);
+}
+
+/* =====================================================================
+   1. LE HERO : de la hauteur de l'écran, comme tous les heros du site, le
+   titre et la phrase au milieu de la place libre, un peu plus haut que le
+   centre. SON HALO, propre à la page : une lumière qui monte du bas, au
+   milieu, et une lueur discrète en haut à gauche.
+   ===================================================================== */
+.hero {
+  /* (Le halo de la fiche, renforcé : au même ton que les autres heros.) */
+  --halo:
+    radial-gradient(ellipse 75% 75% at 50% 118%, #4a5977ec 0%, #26324ea0 45%, transparent 76%),
+    radial-gradient(ellipse 34% 44% at 8% 10%, #4a597784 0%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(40px, 6vh, 64px)) 0 clamp(72px, 12vh, 110px);
+}
+/* LE TITRE ET LA PHRASE ALIGNÉS À GAUCHE, sur ordinateur comme sur
+   téléphone (29/11/2026, demande d'Antonino, après un essai centré). */
+.titre {
+  max-width: 1100px;
+}
+.lead {
+  max-width: 660px;
+}
+/* Le bleu nuit de fin de page, son halo propre (le calque fixe
+   `.fond-nuit`, `SectionNuit`). */
+:global(body):has(main > section.hero) > :global(.fond-nuit) {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 60% 70% at 50% 25%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    var(--fond-nuit);
+}
+/* En portrait, les halos plus denses : sur un écran étroit, ils se
+   diluent (le même ton que les autres pages, 29/11/2026). */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    --halo:
+      radial-gradient(ellipse 100% 60% at 50% 105%, #4a5977f0 0%, #26324ea8 45%, transparent 80%),
+      radial-gradient(ellipse 70% 40% at 8% 10%, #4a597790 0%, transparent 72%);
+  }
+  :global(body):has(main > section.hero) > :global(.fond-nuit) {
+    background:
+      var(--grain-nuit),
+      radial-gradient(ellipse 95% 60% at 50% 35%, #4a597798 0%, #26324e6c 45%, transparent 78%),
+      var(--fond-nuit);
+  }
+}
+
+/* =====================================================================
+   2. NOTRE HISTOIRE : l'étiquette et la date à gauche (3 colonnes), le
+   texte qui s'éclaire mot par mot à droite (38px sur 1440px).
+   ===================================================================== */
+.histoireGauche {
+  grid-column: 1 / span 3;
+  min-width: 0;
+  padding-top: 10px;
+}
+.etiquette {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.date {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--z-texte);
+}
+.histoireTexte {
+  grid-column: 4 / span 9;
+  min-width: 0;
+}
+.histoireTexte .texteHistoire {
+  font-size: clamp(24px, 2.64vw, 38px);
+  line-height: 1.22;
+  letter-spacing: -0.0316em;
+}
+
+/* =====================================================================
+   3. LES FONDATEURS : l'en-tête (le titre à gauche, la phrase à droite),
+   puis Antonino (colonnes 1 à 5) et Killian (7 à 11), 64px plus bas.
+   ===================================================================== */
+.enteteDeux {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: clamp(40px, 4.44vw, 64px);
+}
+.titreFondateurs {
+  max-width: 760px;
+}
+.phraseDroite {
+  max-width: 380px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: balance;
+}
+.fondateurs {
+  align-items: start;
+}
+.fondateur {
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+.fondateur2 {
+  grid-column: 7 / span 5;
+  margin-top: clamp(40px, 4.44vw, 64px);
+}
+/* La photo (détourée, fond transparent) dans un cadre carré, sur un
+   dégradé bleu très clair. */
+.photo {
+  position: relative;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #eef2f8 0%, #e2e8f1 100%);
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nom {
+  margin: 28px 0 0;
+  font-size: clamp(26px, 2.36vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--z-encre);
+}
+.role {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--z-bleu);
+  text-wrap: pretty;
+}
+.bio {
+  max-width: 520px;
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+
+/* =====================================================================
+   4. CE QUI GUIDE CHAQUE PROJET : le titre reste à l'écran (190px sous le
+   haut), les quatre principes défilent à droite ; celui qu'on lit est net,
+   les autres s'estompent (`PrincipesActifs`).
+   ===================================================================== */
+.principesGrille {
+  align-items: start;
+}
+/* Le titre s'arrête 190px sous le haut de l'écran (120px avant) : plus
+   bas que le voile flou du haut de l'écran (170px), où il semblait entrer
+   (29/11/2026, demande d'Antonino). */
+.principesGauche {
+  position: sticky;
+  top: 190px;
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+.principesTexte {
+  max-width: 420px;
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.principes {
+  grid-column: 7 / span 6;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.principe {
+  min-height: 260px;
+  padding: 30px 0 56px;
+  border-top: 1px solid var(--z-filet);
+  transition: opacity 0.6s ease;
+}
+@media (min-width: 1025px) {
+  .principes[data-pret] .principe:not([data-actif]) {
+    opacity: 0.35;
+  }
+}
+.principeTitre {
+  margin: 0;
+  font-size: clamp(26px, 2.36vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--z-encre);
+  text-wrap: balance;
+}
+.principeSous {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--z-accent);
+}
+.principeTexte {
+  max-width: 520px;
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+
+/* =====================================================================
+   5. QUATRE MÉTIERS : une ligne par service, qui mène à sa page. Au survol
+   et au toucher, le fond gris sur toute la largeur de l'écran, sans rien
+   déplacer (la règle des listes des pages de service, 28/11/2026).
+   ===================================================================== */
+.metiers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--z-filet);
+  transition: border-color 0.6s ease;
+}
+.metier {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--rz-g);
+  align-items: baseline;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--z-filet);
+  color: var(--z-encre);
+  text-decoration: none;
+  transition: border-color 0.6s ease;
+}
+.metier::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--z-survol);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.metier:is(:hover, :active)::before {
+  opacity: 1;
+}
+.metier:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 4px;
+}
+.metierTitre {
+  grid-column: 1 / span 5;
+  margin: 0;
+  font-size: clamp(22px, 1.81vw, 26px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.027em;
+  color: var(--z-encre);
+  text-wrap: balance;
+}
+.metierTexte {
+  grid-column: 6 / span 5;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--z-texte);
+  text-wrap: pretty;
+}
+.metierLien {
+  grid-column: 11 / span 2;
+  justify-self: end;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--z-bleu);
+}
+@media (hover: hover) and (pointer: fine) {
+  .metier:hover .metierLien > span {
+    transform: translateX(5px);
+  }
+}
+
+/* =====================================================================
+   6. LE BLEU NUIT : l'engagement (44px, qui s'éclaire mot par mot) et les
+   logos des clients, d'un bord à l'autre de l'écran.
+   ===================================================================== */
+.engagement {
+  max-width: 1120px;
+}
+/* La colonne des logos sans marges : le bandeau va d'un bord à l'autre ;
+   la mention garde la marge de la page (`.col` à l'intérieur). */
+.confianceCol {
+  max-width: none;
+  padding-inline: 0;
+}
+.confiance {
+  margin: 0 0 36px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #8c97aa;
+}
+/* Les logos, à la taille de ceux du hero de l'accueil. */
+.logos {
+  --logo-echelle: 0.7;
+}
+
+/* =====================================================================
+   TABLETTE ET TÉLÉPHONE
+   ===================================================================== */
+@media (max-width: 1024px) {
+  /* L'histoire : l'étiquette au-dessus du texte. */
+  .histoireGauche,
+  .histoireTexte {
+    grid-column: 1 / -1;
+  }
+  .histoireTexte {
+    margin-top: 28px;
+  }
+  /* Les fondateurs : deux colonnes égales, sans décalage. */
+  .fondateur {
+    grid-column: 1 / span 6;
+  }
+  .fondateur2 {
+    grid-column: 7 / span 6;
+    margin-top: 0;
+  }
+  .photo {
+    max-width: none;
+  }
+  /* Les principes : le titre au-dessus, qui ne reste plus à l'écran. */
+  .principesGauche,
+  .principes {
+    position: static;
+    grid-column: 1 / -1;
+  }
+  .principes {
+    margin-top: 48px;
+  }
+  .principe {
+    min-height: 0;
+    padding-bottom: 36px;
+  }
+  /* Les métiers : le titre, la description, puis « Découvrir ». */
+  .metier {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 26px 0;
+  }
+  .metierTitre,
+  .metierTexte,
+  .metierLien {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .metierTexte {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .enteteDeux {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}
+@media (max-width: 640px) {
+  /* Les fondateurs l'un sous l'autre, la photo carrée pleine largeur
+     (420px au plus). */
+  .fondateur,
+  .fondateur2 {
+    grid-column: 1 / -1;
+  }
+  .fondateur2 {
+    margin-top: 56px;
+  }
+  .photo {
+    max-width: 420px;
+  }
+}

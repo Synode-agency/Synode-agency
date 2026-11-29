@@ -59,7 +59,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           .
         </p>
         <p lang="en" style={{ margin: "12px auto 0", maxWidth: 640, fontSize: 15, lineHeight: 1.6, color: "#a9b3c6" }}>
-          A technical problem occurred. Please try again in a moment.
+          A technical problem has occurred. Please try again in a moment.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 40 }}>
           <button type="button" onClick={() => retry()} style={{ ...bouton, border: 0, background: "#325ca4", color: "#ffffff" }}>

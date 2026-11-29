@@ -25,14 +25,14 @@ export const web = {
       id: "what-we-create",
       titre: {
         prefix: "We create",
-        rotating: ["showcase websites.", "client areas.", "mobile apps.", "booking websites."],
-        full: "We create showcase websites, client areas, mobile apps and booking websites.",
-        fullEnd: "showcase websites, client areas, mobile apps and booking websites.",
+        rotating: ["brochure websites.", "client areas.", "mobile apps.", "booking websites."],
+        full: "We create brochure websites, client areas, mobile apps and booking websites.",
+        fullEnd: "brochure websites, client areas, mobile apps and booking websites.",
       },
       etiquette: "What we create",
       lignes: [
         {
-          titre: "Showcase websites",
+          titre: "Brochure websites",
           texte: "What you do, explained clearly, with an easy way to get in touch.",
           pour: ["For", "freelancers and service companies"],
         },
@@ -44,7 +44,7 @@ export const web = {
         {
           titre: "Client areas",
           texte: "Documents, orders and tracking, accessible to each client.",
-          pour: ["For", "companies that follow their clients over time"],
+          pour: ["For", "companies that work with clients over the long term"],
         },
         {
           titre: "Apps for your customers",
@@ -57,7 +57,7 @@ export const web = {
           pour: ["For", "teams that work away from the office"],
         },
       ],
-      note: "Always included: several languages (FR, NL, EN), loading speed, accessibility, GDPR, visitor statistics, and for iPhone and Android apps, publishing on the stores.",
+      note: "Always included: several languages (FR, NL, EN), fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores.",
     },
     {
       type: "revele",
@@ -65,21 +65,21 @@ export const web = {
       taille: "xl",
       centre: true,
       texte:
-        "A website or an app is often the first thing your customers see of you. We design them so they’re *understood* in seconds, *used* without effort and *working* for you, day and night.",
+        "A website or an app is often your customers’ first impression of you. We design them to be *understood* in seconds and *used* without effort, and to *work* for you, day and night.",
     },
     {
       type: "changement",
       id: "what-it-changes",
       titre: {
-        prefix: "What it changes",
+        prefix: "The difference it makes",
         rotating: ["for your customers.", "for your team.", "for your image."],
-        full: "What it changes for your customers, for your team and for your image.",
+        full: "The difference it makes for your customers, for your team and for your image.",
         fullEnd: "for your customers, for your team and for your image.",
       },
       cases: [
         {
-          titre: "More *requests.*",
-          texte: "A clear path, short forms and a fast reply: your visitors take action more easily.",
+          titre: "More *enquiries.*",
+          texte: "A clear journey, short forms and a quick reply make it easier for your visitors to take action.",
         },
         {
           titre: "Less *admin.*",
@@ -87,10 +87,10 @@ export const web = {
         },
         {
           titre: "Information *in the right place.*",
-          texte: "Every request, order or sign-up goes straight into your tools, with no re-keying.",
+          texte: "Every enquiry, order or sign-up goes straight into your tools, with no re-keying.",
         },
         {
-          titre: "An image *that measures up.*",
+          titre: "A *first-rate* image.",
           texte: "A polished website or app builds trust before the very first conversation.",
         },
       ],
@@ -103,27 +103,27 @@ export const web = {
       etiquette: "Redesign",
       titre: "Your website or app *no longer reflects you?*",
       texte:
-        "We rebuild it without losing what works: your old addresses are redirected and your users find their accounts.",
+        "We rebuild it without losing what works: your old links are redirected and your users keep their accounts.",
       garde: {
         etiquette: "What we keep",
-        lignes: ["Your content that works", "Your place on Google", "Your users’ accounts"],
+        lignes: ["Your content that works", "Your Google ranking", "Your users’ accounts"],
       },
       change: {
         etiquette: "What we change",
-        lignes: ["The design", "The speed", "Your visitors’ journey", "The links with your tools"],
+        lignes: ["The design", "The speed", "Your visitors’ journey", "The connections to your tools"],
       },
     },
     {
       type: "etapes",
       id: "method",
-      titre: "From the idea *to launch.*",
+      titre: "From idea *to launch.*",
       phrase: "You approve each step before we move on to the next.",
       etapes: [
-        { titre: "Scoping", texte: "Your goals, your users, the pages or the screens, set in writing with the price." },
+        { titre: "Scoping", texte: "Your goals, your users and the pages or screens, set out in writing along with the price." },
         { titre: "Mockups", texte: "You see each screen before development and approve it." },
-        { titre: "Development", texte: "The website or the app takes shape, and you test it as we go." },
-        { titre: "Launch", texte: "Website go-live or publishing on the stores, redirects and handover." },
-        { titre: "Follow-up", texte: "Updates, new pages or features, improvements based on real use." },
+        { titre: "Development", texte: "The website or app takes shape, and you test it as we go." },
+        { titre: "Launch", texte: "Website go-live or publishing on the app stores, redirects and handover." },
+        { titre: "Ongoing support", texte: "Updates, new pages or features, improvements based on real use." },
       ],
     },
   ],
@@ -132,7 +132,7 @@ export const web = {
     accent: "launch",
     titreApres: "?",
     texte:
-      "A new website, a redesign or an app: describe your project in one sentence and in 30 minutes we’ll tell you how we’d go about it.",
+      "A new website, a redesign or an app: describe your project in one sentence, and on a 30-minute call we’ll tell you how we’d go about it.",
   },
   faq: {
     title: "Common questions",
@@ -140,24 +140,24 @@ export const web = {
     more: "Another question?",
     items: [
       {
-        q: "How long does a website or an app take?",
+        q: "How long does it take to build a website or an app?",
         a: "It depends on the number of pages or screens, the features and the content available. The timeline is set in writing before we start.",
       },
       {
-        q: "Do you need two apps for iPhone and Android?",
+        q: "Do we need separate apps for iPhone and Android?",
         a: "No. We build a single codebase for both, which lowers the cost and makes updates easier.",
       },
       {
-        q: "How much does publishing on the stores cost?",
+        q: "How much does it cost to publish on the app stores?",
         a: "Apple charges an annual fee of about €100 and Google a one-off payment of about €25. The account is in your name, and we take care of publishing.",
       },
       {
         q: "Will my website show up on Google as soon as it goes live?",
-        a: "It’s built to be well indexed, but visibility builds over time, with useful content that’s regularly updated.",
+        a: "It’s built to be search-engine friendly, but visibility builds over time, through useful content that’s regularly updated.",
       },
       {
         q: "Who takes care of hosting and updates?",
-        a: "We can handle it under a monthly subscription, priced in the quote, or work with your current host.",
+        a: "We can handle both as part of a monthly subscription, priced upfront in the quote, or work with your current host.",
       },
     ],
   },
