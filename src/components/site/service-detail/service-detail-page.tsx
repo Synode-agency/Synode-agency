@@ -308,7 +308,13 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
   return (
     <Shell locale={locale}>
       {/* 1. LE HERO. */}
-      <section id="top" className={`${s.hero} ${FONDS[page.key]}`}>
+      {/* La zone du sujet de la photo (`zoneSujet`), où le grain s'efface
+          (`fond-voile.module.css`). */}
+      <section
+        id="top"
+        className={`${s.hero} ${FONDS[page.key]}`}
+        style={{ "--sujet-paysage": hero.fond.zoneSujet.ordinateur, "--sujet-portrait": hero.fond.zoneSujet.telephone } as CSSProperties}
+      >
         {/* Son fond : l'image du service (sa photo prolongée), qui respire
             très lentement, et les lueurs qui passent dessus. */}
         <FondVoile

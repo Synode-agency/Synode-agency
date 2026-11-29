@@ -86,12 +86,16 @@
   opacity: 0.35;
   mix-blend-mode: screen;
 }
-/* LE GRAIN SUR LE BLEU NUIT SEULEMENT (28/11/2026, demande d'Antonino) :
-   sur une image, il s'efface en fondu là où commence la photo (à droite ;
-   en bas en portrait, plus bas), qui reste nette. */
+/* LE GRAIN PARTOUT SUR LE FOND, SAUF SUR LE SUJET DE LA PHOTO (29/11/2026,
+   demande d'Antonino, après le 28/11 : grain à gauche seulement). Il couvre
+   tout le bleu nuit, celui de la photo compris, et s'efface en fondu dans
+   une ellipse autour de son sujet (`--sujet-paysage`, `--sujet-portrait` :
+   ses deux rayons et son centre, posés par la page) : le sujet reste net.
+   Plein de 70 % du rayon vers l'intérieur, le grain revient tout à fait à
+   110 %. */
 .avecImage .grain {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 34%, transparent 56%);
-  mask-image: linear-gradient(to right, #000 0%, #000 34%, transparent 56%);
+  -webkit-mask-image: radial-gradient(ellipse var(--sujet-paysage, 30% 40% at 78% 55%), transparent 70%, #000 110%);
+  mask-image: radial-gradient(ellipse var(--sujet-paysage, 30% 40% at 78% 55%), transparent 70%, #000 110%);
 }
 /* En portrait, la version verticale : son sujet est en bas, au milieu. */
 @media (max-aspect-ratio: 1/1) {
@@ -99,8 +103,8 @@
     object-position: var(--cadrage-portrait, 50% 60%);
   }
   .avecImage .grain {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 46%);
+    -webkit-mask-image: radial-gradient(ellipse var(--sujet-portrait, 60% 30% at 55% 75%), transparent 70%, #000 110%);
+    mask-image: radial-gradient(ellipse var(--sujet-portrait, 60% 30% at 55% 75%), transparent 70%, #000 110%);
   }
   /* En portrait : le voile dense en haut (le texte), les deux coins du
      bas assombris, le même léger voile sur le tout. */

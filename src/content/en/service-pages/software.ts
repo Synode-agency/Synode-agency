@@ -14,9 +14,10 @@ export const software = {
     photo: "/images/services/service-logiciel.webp",
     focus: "60% 50%",
     fond: {
-      ordinateur: "/images/services/hero-logiciel-ordinateur.webp",
-      telephone: "/images/services/hero-logiciel-telephone.webp",
-      cadrage: { ordinateur: "70% 60%", telephone: "75% 80%" },
+      ordinateur: "/images/services/hero-logiciel-blocs-ordinateur.webp",
+      telephone: "/images/services/hero-logiciel-blocs-telephone.webp",
+      cadrage: { ordinateur: "70% 55%", telephone: "55% 75%" },
+      zoneSujet: { ordinateur: "26% 44% at 79% 57%", telephone: "60% 32% at 55% 72%" },
     },
   },
   sections: [

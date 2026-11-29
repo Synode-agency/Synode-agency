@@ -20,9 +20,10 @@ export const integration = {
     photo: "/images/services/service-integration.webp",
     focus: "50% 50%",
     fond: {
-      ordinateur: "/images/services/hero-integration-ordinateur.webp",
-      telephone: "/images/services/hero-integration-telephone.webp",
-      cadrage: { ordinateur: "70% 55%", telephone: "50% 80%" },
+      ordinateur: "/images/services/hero-integration-fibres-ordinateur.webp",
+      telephone: "/images/services/hero-integration-fibres-telephone.webp",
+      cadrage: { ordinateur: "70% 55%", telephone: "55% 75%" },
+      zoneSujet: { ordinateur: "24% 38% at 79% 53%", telephone: "60% 30% at 55% 74%" },
     },
   },
   sections: [

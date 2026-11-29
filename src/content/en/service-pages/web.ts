@@ -13,9 +13,10 @@ export const web = {
     photo: "/images/services/service-web.webp",
     focus: "64% 45%",
     fond: {
-      ordinateur: "/images/services/hero-web-ordinateur.webp",
-      telephone: "/images/services/hero-web-telephone.webp",
-      cadrage: { ordinateur: "70% 45%", telephone: "88% 55%" },
+      ordinateur: "/images/services/hero-web-vitre-ordinateur.webp",
+      telephone: "/images/services/hero-web-vitre-telephone.webp",
+      cadrage: { ordinateur: "70% 50%", telephone: "60% 75%" },
+      zoneSujet: { ordinateur: "26% 32% at 80% 50%", telephone: "60% 26% at 62% 72%" },
     },
   },
   sections: [

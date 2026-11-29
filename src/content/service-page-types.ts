@@ -205,8 +205,16 @@ export type ServicePageContent = {
      *  droite, et une verticale (téléphone, tablette debout), son sujet en
      *  bas. `cadrage` : le point gardé quand l'écran rogne l'image
      *  (`object-position`), pour chacune ; sur un téléphone, seule une
-     *  bande verticale de la version verticale est visible. */
-    fond: { ordinateur: string; telephone: string; cadrage: { ordinateur: string; telephone: string } };
+     *  bande verticale de la version verticale est visible. `zoneSujet` :
+     *  l'ellipse autour du sujet de la photo, en part de la taille du hero
+     *  (« 26% 44% at 79% 57% » : ses deux rayons, puis son centre), où le
+     *  grain s'efface pour que la photo reste nette (29/11/2026). */
+    fond: {
+      ordinateur: string;
+      telephone: string;
+      cadrage: { ordinateur: string; telephone: string };
+      zoneSujet: { ordinateur: string; telephone: string };
+    };
   };
   /** Les sections sur blanc, dans l'ordre. */
   sections: readonly SectionService[];

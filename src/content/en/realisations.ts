@@ -93,7 +93,7 @@ export const pageRealisations: PageRealisations = {
         url: "https://www.groupservices.be/fr/services/desinfection/",
         description:
           "A professional cleaning company. Each service has its own page and a detailed quote form: surface area, frequency and timing.",
-        fait: "service pages, quote forms, multilingual website",
+        fait: "the whole website, from design to development, copywriting included: service pages, quote forms, multilingual site",
       },
     ],
   },

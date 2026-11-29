@@ -152,6 +152,18 @@ main > .appel {
 :global(body):has(main > section.heroIa) > :global(.fond-nuit) {
   background: var(--grain-nuit), url("/fonds/voile-nuit-ia.svg") 50% 10% / cover no-repeat, var(--fond-nuit);
 }
+/* (En portrait, le bleu nuit de la page IA sortait plus sombre que celui
+   des autres pages, quelle que soit la position de son voile : une lueur
+   douce en plus, du même bleu acier, le 29/11/2026.) */
+@media (max-aspect-ratio: 1/1) {
+  :global(body):has(main > section.heroIa) > :global(.fond-nuit) {
+    background:
+      var(--grain-nuit),
+      radial-gradient(ellipse 95% 55% at 50% 45%, #4a597738 0%, transparent 75%),
+      url("/fonds/voile-nuit-ia.svg") 50% 10% / cover no-repeat,
+      var(--fond-nuit);
+  }
+}
 :global(body):has(main > section.heroIntegration) > :global(.fond-nuit) {
   background: var(--grain-nuit), url("/fonds/voile-nuit-integration.svg") 18% 30% / cover no-repeat, var(--fond-nuit);
 }

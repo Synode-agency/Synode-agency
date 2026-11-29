@@ -94,7 +94,7 @@ export const pageRealisations: PageRealisations = {
         domaine: "groupservices.be",
         url: "https://www.groupservices.be/fr/services/desinfection/",
         description: `Une entreprise de nettoyage professionnel. Chaque service a sa page et son formulaire de devis détaillé${N}: surface, fréquence et délai.`,
-        fait: "pages de services, formulaires de devis, site multilingue",
+        fait: `tout le site, du design au développement, textes compris${N}: pages de services, formulaires de devis, site multilingue`,
       },
     ],
   },

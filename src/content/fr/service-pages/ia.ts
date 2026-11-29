@@ -19,9 +19,10 @@ export const ia = {
     photo: "/images/services/service-ia.webp",
     focus: "42% 45%",
     fond: {
-      ordinateur: "/images/services/hero-ia-ordinateur.webp",
-      telephone: "/images/services/hero-ia-telephone.webp",
-      cadrage: { ordinateur: "70% 42%", telephone: "50% 60%" },
+      ordinateur: "/images/services/hero-ia-lumiere-ordinateur.webp",
+      telephone: "/images/services/hero-ia-lumiere-telephone.webp",
+      cadrage: { ordinateur: "70% 45%", telephone: "55% 75%" },
+      zoneSujet: { ordinateur: "36% 42% at 72% 50%", telephone: "70% 28% at 55% 78%" },
     },
   },
   sections: [

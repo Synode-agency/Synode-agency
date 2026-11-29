@@ -165,9 +165,11 @@ main > .appel {
    libre, un peu plus haut que le centre exact, comme eux. Sans fil
    d'Ariane, sans bouton, sans chiffres. */
 .heroListe {
+  /* (Le halo de la fiche, un peu renforcé le 29/11/2026 : au même ton que
+     les heros de l'accueil et des services.) */
   --halo:
-    radial-gradient(ellipse 70% 60% at 30% 110%, #4a597770 0%, #26324e48 45%, transparent 75%),
-    radial-gradient(ellipse 35% 45% at 85% 20%, #4a597740 0%, transparent 70%);
+    radial-gradient(ellipse 70% 60% at 30% 110%, #4a5977a8 0%, #26324e70 45%, transparent 75%),
+    radial-gradient(ellipse 35% 45% at 85% 20%, #4a597768 0%, transparent 70%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -232,6 +234,35 @@ main > .appel {
     var(--grain-nuit),
     radial-gradient(ellipse 60% 70% at 70% 20%, #4a597775 0%, #26324e4d 45%, transparent 75%),
     var(--fond-nuit);
+}
+
+/* EN PORTRAIT (téléphone, tablette debout), LES HALOS PLUS DENSES
+   (29/11/2026, demande d'Antonino : le même ton sur toutes les pages) : sur
+   un écran étroit, ces halos dessinés en CSS se diluent, et ces trois
+   pages sortaient plus sombres que l'accueil et les services (clarté
+   moyenne 23 contre 28 à 31). */
+@media (max-aspect-ratio: 1/1) {
+  .heroListe {
+    --halo:
+      radial-gradient(ellipse 90% 60% at 30% 105%, #4a5977d0 0%, #26324e90 45%, transparent 78%),
+      radial-gradient(ellipse 60% 40% at 85% 18%, #4a597790 0%, transparent 72%);
+  }
+  .heroNexus {
+    --halo:
+      radial-gradient(ellipse 90% 55% at 15% 30%, #4a5977b0 0%, #26324e80 45%, transparent 78%),
+      radial-gradient(ellipse 70% 50% at 90% 90%, #4a597770 0%, transparent 72%);
+  }
+  .heroCoory {
+    --halo: radial-gradient(ellipse 90% 60% at 85% 35%, #4a5977b8 0%, #26324e88 45%, transparent 78%);
+  }
+  :global(body):has(main > section.heroListe) > :global(.fond-nuit),
+  :global(body):has(main > section.heroNexus) > :global(.fond-nuit),
+  :global(body):has(main > section.heroCoory) > :global(.fond-nuit) {
+    background:
+      var(--grain-nuit),
+      radial-gradient(ellipse 95% 60% at 50% 40%, #4a597798 0%, #26324e6c 45%, transparent 78%),
+      var(--fond-nuit);
+  }
 }
 
 /* Le fil d'Ariane : « Réalisations / Nexus ». */
