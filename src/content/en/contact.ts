@@ -2,7 +2,7 @@ import type { SiteContent } from "../types";
 
 /** THE CONTACT PAGE IN ENGLISH (29/11/2026): the same substance as the French page. */
 export const contact = {
-  metaTitle: "Contact · Synode, software development & AI agency in Brussels",
+  metaTitle: "Contact · Book a free 30-minute call · Synode",
   metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, no commitment.",
 
   hero: {

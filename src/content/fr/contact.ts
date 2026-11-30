@@ -7,7 +7,7 @@
 const N = " ";
 
 export const contact = {
-  metaTitle: "Contact · Synode, agence de développement logiciel & IA à Bruxelles",
+  metaTitle: "Contact · Réserver un appel gratuit de 30 min · Synode",
   metaDescription:
     "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
 

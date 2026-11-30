@@ -10,7 +10,7 @@ export const ia = {
   key: "ai",
   metaTitle: "Intelligence artificielle et automatisation · Synode",
   metaDescription:
-    "Des agents IA branchés sur vos outils et vos documents, testés sur vos vrais dossiers : c’est vous qui décidez de ce qu’ils peuvent faire seuls. Appel gratuit de 30 min.",
+    "Des agents IA branchés sur vos outils et vos documents, testés sur vos vrais dossiers. Vous décidez de ce qu’ils font seuls. Appel gratuit de 30 min.",
   hero: {
     ariane: { libelle: "Fil d’Ariane", services: "Services", nom: "Intelligence artificielle & automatisation" },
     lignes: ["L’IA au travail", "sur *vos vrais dossiers.*"],

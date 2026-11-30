@@ -9,9 +9,9 @@ const N = " ";
 
 export const aPropos: PageAPropos = {
   meta: {
-    title: "À propos · Synode, agence de développement logiciel & IA à Bruxelles",
+    title: "À propos · Développement logiciel & IA à Bruxelles · Synode",
     description:
-      "Synode est une agence de développement logiciel et d’IA fondée en 2026 à Bruxelles par deux développeurs. Nous concevons, construisons et maintenons nous-mêmes chaque solution.",
+      "Agence de développement logiciel et d’IA fondée à Bruxelles par deux développeurs. Nous concevons, construisons et maintenons nous-mêmes chaque solution.",
   },
   hero: {
     lignes: ["Des neurones connectés", "*au service de vos projets.*"],

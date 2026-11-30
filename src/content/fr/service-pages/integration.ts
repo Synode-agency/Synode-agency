@@ -13,7 +13,7 @@ export const integration = {
   key: "connect",
   metaTitle: "Intégration et systèmes connectés · Synode",
   metaDescription:
-    "CRM, comptabilité, boutique, agenda : Synode relie vos logiciels pour qu’une information saisie une fois soit juste partout, et votre facturation à Peppol. Appel gratuit de 30 min.",
+    "CRM, comptabilité, boutique, agenda : Synode relie vos logiciels pour qu’une information saisie une fois soit juste partout, et votre facturation à Peppol.",
   hero: {
     ariane: { libelle: "Fil d’Ariane", services: "Services", nom: "Intégration & systèmes connectés" },
     lignes: ["Des outils qui", "*se parlent enfin.*"],

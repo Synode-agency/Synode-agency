@@ -10,9 +10,11 @@ import { SectionNuit } from "@/components/site/section-nuit";
 import { TitreAnime } from "@/components/site/titre-anime";
 import { FondVoile } from "@/components/site/fond-voile";
 import { ImageDeFond } from "@/components/site/image-de-fond";
-import { ROUTES, getContent, path, type Locale, type SectionService, type ServicePageContent } from "@/content";
+import { ROUTES, getContent, homePath, path, servicePageRoute, type Locale, type SectionService, type ServicePageContent } from "@/content";
 import { ctaLabel } from "@/content/cta";
 import { bookingHref } from "@/lib/routes";
+import { organizationName } from "@/lib/organization";
+import { siteUrl } from "@/lib/site-url";
 import { sansVeuve } from "@/lib/sans-veuve";
 import { accentue } from "./accentue";
 import { ConseilRevele, TexteRevele, Traits } from "./texte-revele";
@@ -305,8 +307,42 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
     .filter(Boolean)
     .join(", ");
 
+  /* LES DONNÉES STRUCTURÉES (30/11/2026, audit SEO) : le service, rattaché
+     à l'agence décrite sur l'accueil (même `@id`), et le fil d'Ariane
+     affiché dans le hero. */
+  const fr = locale === "fr";
+  const adresse = `${siteUrl}${path(locale, servicePageRoute(page.key))}`;
+  const donnees = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${adresse}#service`,
+        name: hero.ariane.nom,
+        serviceType: hero.ariane.nom,
+        description: page.metaDescription,
+        url: adresse,
+        inLanguage: fr ? "fr-BE" : "en",
+        provider: { "@type": "ProfessionalService", "@id": `${siteUrl}/#organization`, name: organizationName, url: `${siteUrl}/` },
+        areaServed: [
+          { "@type": "City", name: fr ? "Bruxelles" : "Brussels" },
+          { "@type": "Country", name: fr ? "Belgique" : "Belgium" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
+          { "@type": "ListItem", position: 2, name: hero.ariane.services, item: `${siteUrl}${path(locale, ROUTES.services)}` },
+          { "@type": "ListItem", position: 3, name: hero.ariane.nom, item: adresse },
+        ],
+      },
+    ],
+  };
+
   return (
     <Shell locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
       {/* 1. LE HERO. */}
       {/* La zone du sujet de la photo (`zoneSujet`), où le grain s'efface
           (`fond-voile.module.css`). */}

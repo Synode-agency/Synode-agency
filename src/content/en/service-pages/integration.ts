@@ -11,7 +11,7 @@ export const integration = {
   key: "connect",
   metaTitle: "Integration and connected systems · Synode",
   metaDescription:
-    "CRM, accounting, online shop, calendar: Synode connects your software so that information entered once is correct everywhere, and links your invoicing to Peppol. Free 30-min call.",
+    "CRM, accounting, online shop, calendar: Synode connects your software so information entered once is right everywhere, and links your invoicing to Peppol.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Integration & connected systems" },
     lignes: ["Tools that", "*finally talk to each other.*"],

@@ -7,7 +7,7 @@ import type { EtudeDeCas, PageRealisations } from "../realisations-types";
  */
 export const pageRealisations: PageRealisations = {
   meta: {
-    title: "Work · Synode",
+    title: "Work · Software, AI and websites · Synode",
     description:
       "Software, artificial intelligence and websites: Nexus, Coory and the sites Synode has built for its clients in Brussels.",
   },
@@ -232,7 +232,7 @@ export const coory: EtudeDeCas = {
   meta: {
     title: "Coory · Case study · Synode",
     description:
-      "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant whose actions the coach approves.",
+      "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant the coach approves.",
   },
   hero: {
     ariane: ARIANE,

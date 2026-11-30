@@ -10,7 +10,7 @@ const N = " ";
 
 export const pageRealisations: PageRealisations = {
   meta: {
-    title: "Réalisations · Synode",
+    title: "Réalisations · Logiciels, IA et sites web · Synode",
     description:
       "Logiciels, intelligence artificielle et sites web : Nexus, Coory et les sites que Synode a conçus pour ses clients, à Bruxelles.",
   },
@@ -229,7 +229,7 @@ export const coory: EtudeDeCas = {
   meta: {
     title: "Coory · Étude de cas · Synode",
     description:
-      "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements au même endroit, avec un assistant IA validé par le coach.",
+      "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements réunis, avec un assistant IA validé par le coach.",
   },
   hero: {
     ariane: ARIANE,
