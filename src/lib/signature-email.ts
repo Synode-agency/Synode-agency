@@ -8,28 +8,38 @@
  * - à Gmail, où elle est COPIÉE (Paramètres > Signature). Un changement ici
  *   doit donc être refait à la main dans Gmail.
  *
- * Le texte reste lisible quand une messagerie bloque les images : le logo
- * est la seule image, avec « Synode » pour texte de remplacement : SYNODE
- * en bleu nuit #090F1F, sans fond (`public/email/synode-signature.png`,
- * 102 × 22, dessiné ×3 ; choix d'Antonino, le cartouche noir essayé avant
- * est refusé). En mode sombre, il ressort peu : c'est accepté. Les couleurs
- * sont celles du design system : encre
- * #0B1424, gris #5A6272, bleu des petits liens #3A64AE. Les coordonnées
- * viennent de `content/coordonnees.ts`.
+ * MISE EN PAGE « A » (30/11/2026, choisie sur planche par Antonino, d'après
+ * un modèle « photo + infos à côté ») : à gauche, le logo carré SYNODE sur
+ * fond bleu nuit, le même que LinkedIn (`public/email/synode-signature-logo.png`,
+ * 96 × 96, dessiné ×3, coins arrondis DANS l'image pour Outlook) ; un filet
+ * gris ; à droite, l'équipe, l'agence, puis téléphone, e-mail, site et
+ * LinkedIn, un par ligne, précédés d'une lettre en bleu (T, E, W, in).
+ * L'ancien logo en ligne (`synode-signature.png`) reste dans `public/email/` :
+ * les e-mails déjà envoyés l'affichent encore.
  *
- * Les messageries suivent mal les navigateurs : mise en page en tableau,
- * styles en ligne, polices système, image en adresse complète.
+ * Le texte reste lisible quand une messagerie bloque les images : « Synode »
+ * remplace le logo. Les couleurs sont celles du design system : encre
+ * #0B1424, gris #5A6272, bleu des liens #3A64AE, filet #D5DBE4. Les
+ * coordonnées viennent de `content/coordonnees.ts`.
+ *
+ * Les messageries suivent mal les navigateurs : mise en page en tableaux
+ * (les lettres et les valeurs sont deux cellules, Outlook ignorant la
+ * largeur d'un span), styles en ligne, polices système, image en adresse
+ * complète. Le filet est la bordure gauche des infos : une cellule de 1px
+ * disparaissait sur un téléphone de 360px. L'ensemble tient dans 328px.
  */
 
 import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../content/coordonnees";
 
 const SITE = "https://synode-agency.com";
 const LINKEDIN = "https://www.linkedin.com/company/synode-agency/";
-export const LOGO_SIGNATURE = `${SITE}/email/synode-signature.png`;
+export const LOGO_SIGNATURE = `${SITE}/email/synode-signature-logo.png`;
+const TAILLE_LOGO = 96;
 
 const ENCRE = "#0B1424";
 const GRIS = "#5A6272";
 const BLEU = "#3A64AE";
+const FILET = "#D5DBE4";
 const POLICE = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 type Langue = "fr" | "en";
@@ -45,23 +55,44 @@ const insecable = (s: string) => `<span style="white-space:nowrap;">${s}</span>`
 const point = `<span style="color:${GRIS};">&nbsp;·</span> `;
 const lien = (href: string, libelle: string, couleur: string, graisse = 400) =>
   insecable(`<a href="${href}" style="color:${couleur};font-weight:${graisse};text-decoration:none;">${libelle}</a>`);
+const TABLE = `role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"`;
+
+/** Une ligne de texte sur les deux colonnes (l'équipe, l'agence). */
 const ligne = (contenu: string, style: string, bas = 0) =>
-  `<tr><td style="padding:0 0 ${bas}px 0;font-family:${POLICE};${style}">${contenu}</td></tr>`;
+  `<tr><td colspan="2" style="padding:0 0 ${bas}px 0;font-family:${POLICE};${style}">${contenu}</td></tr>`;
+/** Une coordonnée : la lettre en bleu, puis la valeur. */
+const coordonnee = (lettre: string, valeur: string) =>
+  `<tr><td width="20" style="width:20px;padding:0 0 3px 0;font-family:${POLICE};font-size:13px;line-height:19px;font-weight:700;color:${BLEU};vertical-align:top;">${lettre}</td>` +
+  `<td style="padding:0 0 3px 0;font-family:${POLICE};font-size:13px;line-height:19px;color:${ENCRE};">${valeur}</td></tr>`;
 
 /** La signature en HTML, à placer telle quelle sous la formule de politesse. */
 export function signatureHtml(langue: Langue): string {
   const t = TEXTE[langue];
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-  <tr><td style="padding:0 0 14px 0;"><a href="${t.site}" style="text-decoration:none;"><img src="${LOGO_SIGNATURE}" width="102" height="22" alt="Synode" style="display:block;border:0;outline:none;width:102px;height:22px;font-family:${POLICE};font-size:14px;font-weight:700;color:${ENCRE};"></a></td></tr>
-  ${ligne(t.equipe, `font-size:14px;line-height:20px;font-weight:700;color:${ENCRE};`)}
-  ${ligne(t.agence.replace("&", "&amp;").split(" · ").map(insecable).join(point), `font-size:13px;line-height:20px;color:${GRIS};`, 6)}
-  ${ligne(`${lien(`tel:${TELEPHONE_LIEN}`, TELEPHONE, ENCRE)}${point}${lien(`mailto:${EMAIL}`, EMAIL, ENCRE)}`, `font-size:13px;line-height:20px;color:${ENCRE};`)}
-  ${ligne(`${lien(t.site, "synode-agency.com", BLEU, 700)}${point}${lien(LINKEDIN, "LinkedIn", BLEU, 700)}`, `font-size:13px;line-height:20px;`)}
+  const infos = `<table ${TABLE}>
+      ${ligne(t.equipe, `font-size:16px;line-height:22px;font-weight:700;color:${ENCRE};`, 2)}
+      ${ligne(t.agence.replace("&", "&amp;").split(" · ").join(point), `font-size:13px;line-height:19px;color:${GRIS};`, 10)}
+      ${coordonnee("T", lien(`tel:${TELEPHONE_LIEN}`, TELEPHONE, ENCRE))}
+      ${coordonnee("E", lien(`mailto:${EMAIL}`, EMAIL, ENCRE))}
+      ${coordonnee("W", lien(t.site, "synode-agency.com", BLEU, 700))}
+      ${coordonnee("in", lien(LINKEDIN, "LinkedIn", BLEU, 700))}
+    </table>`;
+  return `<table ${TABLE}>
+  <tr>
+    <td style="padding:0 16px 0 0;vertical-align:middle;"><a href="${t.site}" style="text-decoration:none;"><img src="${LOGO_SIGNATURE}" width="${TAILLE_LOGO}" height="${TAILLE_LOGO}" alt="Synode" style="display:block;border:0;outline:none;width:${TAILLE_LOGO}px;height:${TAILLE_LOGO}px;font-family:${POLICE};font-size:14px;font-weight:700;color:${ENCRE};"></a></td>
+    <td style="padding:0 0 0 16px;border-left:1px solid ${FILET};vertical-align:middle;">${infos}</td>
+  </tr>
 </table>`;
 }
 
 /** La même, en texte seul (la version texte des e-mails). */
 export function signatureTexte(langue: Langue): string {
   const t = TEXTE[langue];
-  return [t.equipe, t.agence, `${TELEPHONE} · ${EMAIL}`, `${t.site.replace("https://", "")} · ${LINKEDIN.replace("https://www.", "").replace(/\/$/, "")}`].join("\n");
+  return [
+    t.equipe,
+    t.agence,
+    `T  ${TELEPHONE}`,
+    `E  ${EMAIL}`,
+    `W  ${t.site.replace("https://", "")}`,
+    `in ${LINKEDIN.replace("https://www.", "").replace(/\/$/, "")}`,
+  ].join("\n");
 }

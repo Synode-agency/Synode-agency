@@ -6,13 +6,14 @@
  * est gardée dans son navigateur le temps de l'onglet (`sessionStorage`,
  * aucun cookie), puis la réservation de la page Contact (`Booking`) la
  * reprend : elle l'affiche, et la transmet à Cal.com quand l'agenda s'ouvre,
- * dans la question de réservation dont l'identifiant est `projet` (à créer
- * dans l'événement de 30 minutes sur Cal.com). Rien ne passe par notre
- * serveur ni par l'adresse du site.
+ * dans « Notes supplémentaires » (identifiant `notes`, une question de base
+ * de Cal.com : 30/11/2026, la question `projet` n'avait jamais été créée et
+ * la phrase se perdait). Rien ne passe par notre serveur ni par l'adresse
+ * du site.
  */
 export const CLE_PROJET = "synode-projet";
-/** L'identifiant de la question « Votre projet » dans Cal.com. */
-export const CHAMP_CAL_PROJET = "projet";
+/** L'identifiant de la question de Cal.com qui reçoit la phrase : « Notes supplémentaires ». */
+export const CHAMP_CAL_PROJET = "notes";
 /** Une phrase, pas un roman. */
 export const LONGUEUR_PROJET = 200;
 

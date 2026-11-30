@@ -9,7 +9,7 @@ import type { BookingCopy } from "@/content";
 import { CHAMP_CAL_PROJET, lireProjet } from "@/lib/projet";
 import { agendaCal } from "@/lib/cal-embed";
 import { lireLienCal } from "@/lib/cal-creneaux";
-import { bookingUrl } from "@/components/site/booking";
+import { bookingUrl, lienCal } from "@/components/site/booking";
 import { CalendrierContact, type Creneau } from "./calendrier-contact";
 import s from "./contact.module.css";
 
@@ -72,7 +72,8 @@ const COULEURS = {
  *   direct.
  */
 export function AgendaContact({ locale, copy }: { locale: Locale; copy: BookingCopy }) {
-  const url = bookingUrl(process.env.NEXT_PUBLIC_CAL_LINK);
+  /* Le rendez-vous Cal.com dans la langue de la page (`lienCal`). */
+  const url = bookingUrl(lienCal(locale));
   const projet = useSyncExternalStore(suivreRien, lireProjet, rienCoteServeur);
   if (url && projet) url.searchParams.set(CHAMP_CAL_PROJET, projet);
   /* Le chemin de l'événement (« synode/30min »), sans `/embed`. */

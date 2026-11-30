@@ -13,6 +13,21 @@ import { CHAMP_CAL_PROJET, lireProjet } from "@/lib/projet";
 const suivreRien = () => () => {};
 const rienCoteServeur = () => null;
 
+/**
+ * LE RENDEZ-VOUS CAL.COM DANS LA LANGUE DE LA PAGE (30/11/2026, demande
+ * d'Antonino). Cal.com affiche son formulaire dans la langue du NAVIGATEUR
+ * du visiteur, et aucun paramètre d'adresse ne la change (vérifié : `lng`,
+ * `locale`, `lang`). Il y a donc deux rendez-vous Cal.com, chacun réglé sur
+ * une langue fixe (« Interface language ») : « Rendez-vous de 30 min » en
+ * français (`NEXT_PUBLIC_CAL_LINK`) et « 30-minute call » en anglais
+ * (`NEXT_PUBLIC_CAL_LINK_EN`), sur le même agenda. Sans le second, la page
+ * anglaise reprend le premier.
+ */
+export function lienCal(locale: Locale) {
+  const fr = process.env.NEXT_PUBLIC_CAL_LINK;
+  return locale === "en" ? process.env.NEXT_PUBLIC_CAL_LINK_EN || fr : fr;
+}
+
 /** Accept a Cal.com event path or a full public booking URL. (Aussi utilisé
     par l'agenda de la page Contact, `contact/agenda-contact.tsx`.) */
 export function bookingUrl(value: string | undefined) {
@@ -51,11 +66,11 @@ export function bookingUrl(value: string | undefined) {
 export function Booking({ locale, copy, variant = "default" }: { locale: Locale; copy: BookingCopy; variant?: "default" | "card" }) {
   const b = copy;
   const fr = locale === "fr";
-  const url = bookingUrl(process.env.NEXT_PUBLIC_CAL_LINK);
+  const url = bookingUrl(lienCal(locale));
   const [open, setOpen] = useState(false);
   /* LA PHRASE DU PROJET (26/11/2026) : rappelée sur la carte, puis donnée à
-     Cal.com, qui pré-remplit la question « Votre projet » (identifiant
-     `projet`) ; le visiteur peut la corriger avant de confirmer. */
+     Cal.com, qui pré-remplit « Notes supplémentaires » (`CHAMP_CAL_PROJET`) ;
+     le visiteur peut la corriger avant de confirmer. */
   const projet = useSyncExternalStore(suivreRien, lireProjet, rienCoteServeur);
   if (url && projet) url.searchParams.set(CHAMP_CAL_PROJET, projet);
   /* À l'ouverture, le bouton cliqué disparaît : le focus passe au calendrier
