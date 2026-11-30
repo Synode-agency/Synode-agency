@@ -63,7 +63,7 @@ const COPY: Record<"fr" | "en", Copy> = {
     button: ctaLabel.en,
     bookingUrl: `${SITE}/en/contact#book`,
     reply: "To add anything to your request, simply reply to this email.",
-    closing: "Best regards,",
+    closing: "Kind regards,",
   },
 };
 
