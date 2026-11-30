@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:#0B6BE6}a:hover{color:#0957BD}</style>
+</helmet>
+<div ref="{{ wrapRef }}" aria-hidden="true" style="position:relative;width:100%;aspect-ratio:16 / 10;overflow:visible;background:transparent">
+  <div style="position:absolute;left:0;top:0;width:800px;height:500px;transform-origin:0 0;transform:{{ scaleTf }};font-family:'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1C1C28">
+
+    <div style="position:absolute;left:22px;top:46px;width:740px;height:452px;transform-origin:0 0;transform:scale(.82)">
+      <div style="position:absolute;inset:0;box-sizing:border-box;border-radius:14px;background:#F3F3F7;border:1px solid #E3E3EC;box-shadow:0 40px 80px rgba(40,30,90,.16),0 4px 12px rgba(40,30,90,.06);overflow:hidden">
+        <div style="height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#FFFFFF;border-bottom:1px solid #ECECF2"><span style="width:8px;height:8px;border-radius:50%;background:#E3E3EA"></span><span style="width:8px;height:8px;border-radius:50%;background:#E3E3EA"></span><span style="width:8px;height:8px;border-radius:50%;background:#E3E3EA"></span><span style="margin:0 auto;font-size:9.5px;color:#8A8D9A;padding:3px 40px;border-radius:6px;background:#F4F4F8;white-space:nowrap">app.coory.be/coach/{{ path }}</span></div>
+        <div style="position:absolute;left:8px;top:36px;bottom:8px;width:140px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2">
+          <div style="height:50px;display:flex;align-items:center;padding:0 12px"><img src="assets/coory-logo-light.png" alt="Coory" width="63" height="15" style="height:15px;width:63px;display:block"></div>
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8"><div style="margin:0 6px;height:25px;box-sizing:border-box;padding:0 8px;border-radius:7px;display:flex;align-items:center;gap:8px;font-size:10.5px;white-space:nowrap;transition:background .3s,color .3s;background:{{ n.bg }};color:{{ n.c }};margin-top:{{ n.mt }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.ic }}"></path></svg>{{ n.t }}</div></sc-for>
+        </div>
+        <div style="position:absolute;left:156px;right:8px;top:36px;bottom:8px">
+          <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+            <div style="height:40px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;white-space:nowrap"><span style="font-size:12px;font-weight:600">Tableau de bord</span><span style="margin-left:auto;height:24px;padding:0 10px;border-radius:7px;background:#7C5CFA;color:#FFFFFF;font-size:10px;display:flex;align-items:center">✦ Assistant IA</span><span style="height:24px;padding:0 10px;border-radius:7px;background:#16161F;color:#FFFFFF;font-size:10px;display:flex;align-items:center">+ Créer</span></div>
+            <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <div style="height:112px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #DCD3FE;padding:10px 12px"><div style="font-size:8.5px;letter-spacing:1px;color:#6B6E7B">PROCHAINE SÉANCE</div><div style="margin-top:6px;font-size:22px;font-weight:700;color:#7C5CFA">08:30</div><div style="margin-top:4px;font-size:10.5px">Run club du samedi</div><div style="margin-top:2px;font-size:9px;color:#6B6E7B">Collective · 3 inscrits · 90 min</div></div>
+              <div style="height:112px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:10px 12px"><div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:600">Tâches<span style="font-size:9px;color:#7C5CFA;background:#F1EEFF;border-radius:6px;padding:1px 6px">2</span></div><div style="margin-top:9px;display:flex;gap:7px;font-size:9.5px;line-height:1.35"><span style="flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid #D5D6DE"></span><span>Préparer le bloc 2 du programme de Lucas</span></div><div style="margin-top:8px;display:flex;gap:7px;font-size:9.5px;line-height:1.35"><span style="flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid #D5D6DE"></span><span>Relancer Sophie pour la facture</span></div></div>
+              <div style="height:112px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:10px 12px"><div style="font-size:8.5px;letter-spacing:1px;color:#6B6E7B">ENCAISSÉS CETTE SEMAINE</div><div style="margin-top:8px;font-size:18px;font-weight:700;letter-spacing:-.4px;white-space:nowrap">3 395,00 €</div><div style="margin-top:3px;font-size:9px;color:#6B6E7B">6 paiements</div><span style="display:inline-block;margin-top:10px;font-size:9px;padding:3px 7px;border-radius:6px;background:#EAF8EF;color:#1F8A4C">715,00 € prévus</span></div>
+            </div>
+            <div style="margin-top:8px;height:240px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:10px 12px"><div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:600">Séances à venir<span style="font-weight:400;font-size:9.5px;color:#7C5CFA">Voir tout</span></div>
+              <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="5"><div style="height:34px;display:grid;grid-template-columns:8px 40px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:9.5px"><span style="width:7px;height:7px;border-radius:50%;background:{{ u.c }}"></span><b style="font-weight:600">{{ u.h }}</b><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4A4D5A">{{ u.n }}</span><span style="font-size:9px;color:{{ u.c }}">{{ u.tag }}</span></div></sc-for></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isAgenda }}">
+            <div style="height:40px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;white-space:nowrap"><span style="font-size:10px;padding:4px 8px;border-radius:6px;border:1px solid #ECECF2">Aujourd’hui</span><span style="font-size:11px;color:#6B6E7B">‹ ›</span><span style="font-size:12px;font-weight:600">Novembre 2026</span><span style="font-size:10px;padding:4px 8px;border-radius:6px;border:1px solid #ECECF2">Semaine ⌄</span><span style="margin-left:auto;height:24px;padding:0 10px;border-radius:7px;background:#7C5CFA;color:#FFFFFF;font-size:10px;display:flex;align-items:center">✦ Assistant IA</span><span style="height:24px;padding:0 10px;border-radius:7px;color:#FFFFFF;font-size:10px;display:flex;align-items:center;transition:background .2s;background:{{ nsBg }}">+ Nouvelle séance</span></div>
+            <div style="margin-top:8px;height:360px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:0 8px 8px;overflow:hidden;transition:opacity .35s;opacity:{{ agOp }}">
+              <div style="display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));height:38px;align-items:center;text-align:center;border-bottom:1px solid #ECECF2"><span></span><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><span style="font-size:8.5px;line-height:1.2;color:{{ d.c }}">{{ d.l }}<br><b style="font-size:12px;font-weight:600">{{ d.n }}</b></span></sc-for></div>
+              <div style="position:relative;display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));height:308px">
+                <div style="position:relative"><sc-for list="{{ hours }}" as="h" hint-placeholder-count="10"><span style="position:absolute;left:4px;font-size:8px;color:#9A9DAA;top:{{ h.top }}">{{ h.t }}</span></sc-for></div>
+                <sc-for list="{{ cols }}" as="col" hint-placeholder-count="7"><div style="position:relative;border-left:1px solid #F0F0F5;background:{{ col.bg }}"><div style="position:absolute;left:3px;right:3px;top:58px;height:24px;border-radius:5px;border:1.5px dashed #9F8BFB;background:#F1EEFF;transition:opacity .25s;opacity:{{ col.slot }}"></div><sc-for list="{{ col.ev }}" as="e"><div style="position:absolute;left:3px;right:3px;box-sizing:border-box;border-radius:5px;padding:3px 5px;overflow:hidden;font-size:8.5px;line-height:1.25;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .5s;color:{{ e.tc }};background:{{ e.c }};top:{{ e.top }};height:{{ e.h }};opacity:{{ e.op }};transform:{{ e.tf }};box-shadow:{{ e.sh }}"><b style="display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.n }}</b>{{ e.time }}</div></sc-for></div></sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isTasks }}">
+            <div style="height:40px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;white-space:nowrap"><span style="font-size:12px;font-weight:600">Tâches</span><span style="margin-left:auto;height:24px;padding:0 10px;border-radius:7px;background:#7C5CFA;color:#FFFFFF;font-size:10px;display:flex;align-items:center">✦ Assistant IA</span><span style="height:24px;padding:0 10px;border-radius:7px;background:#16161F;color:#FFFFFF;font-size:10px;display:flex;align-items:center">+ Nouvelle tâche</span></div>
+            <div style="margin-top:8px;height:360px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;transition:opacity .35s;opacity:{{ tkOp }}">
+              <div style="position:relative;background:#FAFAFC;border-right:1px solid #ECECF2;padding:8px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><sc-for list="{{ tiles }}" as="k" hint-placeholder-count="4"><div style="height:50px;box-sizing:border-box;border-radius:8px;padding:6px 7px;transition:background .3s;background:{{ k.bg }};border:1px solid {{ k.b }}"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:14px;height:14px;border-radius:50%;background:{{ k.ic }}"></span><b style="font-size:13px;font-weight:700">{{ k.n }}</b></div><div style="margin-top:6px;font-size:8.5px;white-space:nowrap">{{ k.t }}</div></div></sc-for></div>
+                <div style="margin:12px 0 4px 4px;font-size:7.5px;letter-spacing:1px;color:#8A8D9A">MES LISTES</div>
+                <sc-for list="{{ lists }}" as="l" hint-placeholder-count="4"><div style="height:24px;border-radius:6px;padding:0 4px;display:flex;align-items:center;gap:7px;font-size:9.5px;transition:background .4s;background:{{ l.bg }}"><span style="width:14px;height:14px;border-radius:50%;background:{{ l.c }};display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:7px">≡</span><span style="flex:1;white-space:nowrap">{{ l.t }}</span><span style="color:#6B6E7B;font-size:9px;padding-right:6px">{{ l.n }}</span></div></sc-for>
+                <sc-if value="{{ liShow }}"><div style="height:24px;margin-top:2px;box-sizing:border-box;border-radius:6px;padding:0 4px;display:flex;align-items:center;gap:7px;font-size:9.5px;background:#FFFFFF;border:1px solid #C9BCFF"><span style="width:14px;height:14px;border-radius:50%;background:#DADAE2"></span><span style="white-space:nowrap;color:{{ liC }}">{{ liText }}</span><span style="width:1px;height:11px;background:#7C5CFA;opacity:{{ liCaret }}"></span></div></sc-if>
+                <div style="position:absolute;left:12px;bottom:12px;font-size:9.5px;font-weight:500;color:#7C5CFA;white-space:nowrap">+ Nouvelle liste</div>
+              </div>
+              <div style="min-width:0">
+                <div style="height:44px;box-sizing:border-box;padding:0 84px 0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ECECF2"><span style="font-size:17px;font-weight:700">Toutes</span><span style="font-size:9px;color:#6B6E7B;white-space:nowrap">{{ tCount }}</span></div>
+                <sc-for list="{{ tasks }}" as="r" hint-placeholder-count="2"><div style="height:48px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #ECECF2;transition:background .5s;background:{{ r.bg }}"><span style="flex:none;width:13px;height:13px;border-radius:50%;border:1.5px solid #D5D6DE"></span><div style="min-width:0"><div style="font-size:10.5px;white-space:nowrap">{{ r.t }}</div><div style="margin-top:3px;display:flex;align-items:center;gap:5px;font-size:8.5px;color:#6B6E7B;white-space:nowrap"><span style="font-size:6.5px;padding:1px 3px;border-radius:4px;background:#F1EEFF;color:#7C5CFA">{{ r.i }}</span>{{ r.p }}<span style="margin-left:4px;color:{{ r.c }}">●</span><span style="color:#1C1C28">{{ r.l }}</span></div></div></div></sc-for>
+                <div style="height:38px;padding:0 14px;display:flex;align-items:center;gap:10px"><span style="flex:none;width:13px;height:13px;border-radius:50%;border:1.5px solid #D5D6DE"></span><span style="font-size:10.5px;white-space:nowrap;color:{{ ntC }}">{{ ntText }}</span><span style="width:1px;height:12px;background:#7C5CFA;opacity:{{ ntCaret }}"></span></div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div style="position:absolute;inset:0;background:#16161F;pointer-events:none;transition:opacity .3s;opacity:{{ mDim }}"></div>
+        <div style="position:absolute;left:190px;top:64px;width:400px;height:330px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;padding:18px 20px;box-shadow:0 30px 60px rgba(20,20,40,.25);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);opacity:{{ mOp }};transform:{{ mTf }}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:15px;font-weight:700">Nouvelle séance</div><div style="margin-top:2px;font-size:9.5px;color:#6B6E7B">Elle apparaît tout de suite dans l’agenda.</div></div><span style="width:24px;height:24px;border-radius:50%;background:#F1F1F6;display:flex;align-items:center;justify-content:center;font-size:11px">✕</span></div>
+          <div style="margin-top:12px;font-size:9.5px;font-weight:600">Type de séance</div>
+          <div style="margin-top:5px;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:8px;background:#F1F1F6;font-size:9.5px;text-align:center"><span style="padding:5px 0;border-radius:6px;background:#FFFFFF;font-weight:600">Individuelle</span><span style="padding:5px 0;color:#6B6E7B">Collective</span></div>
+          <div style="margin-top:10px;font-size:9.5px;font-weight:600">Titre</div>
+          <div style="margin-top:5px;height:30px;box-sizing:border-box;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:10px;background:#F4F4F8;transition:border-color .3s;border:1px solid {{ dTitleB }};color:{{ dTitleC }}">{{ dTitle }}<span style="display:inline-block;width:1px;height:12px;margin-left:1px;background:#7C5CFA;opacity:{{ dCaret }}"></span></div>
+          <div style="margin-top:10px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px"><sc-for list="{{ mFields }}" as="f" hint-placeholder-count="3"><div><div style="font-size:9.5px;font-weight:600">{{ f.l }}</div><div style="margin-top:5px;height:30px;box-sizing:border-box;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:10px;background:#F4F4F8;border:1px solid #ECECF2">{{ f.v }}</div></div></sc-for></div>
+          <div style="margin-top:10px;font-size:9.5px;font-weight:600">Sportif</div>
+          <div style="margin-top:5px;height:30px;box-sizing:border-box;border-radius:8px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:10px;background:#F4F4F8;border:1px solid #ECECF2">Thomas Petit<span style="color:#8A8D9A">⌄</span></div>
+          <div style="position:absolute;right:20px;bottom:16px;display:flex;gap:8px"><span style="height:30px;padding:0 14px;border-radius:8px;border:1px solid #E3E3EC;font-size:10px;display:flex;align-items:center;white-space:nowrap">Annuler</span><span style="height:30px;padding:0 14px;border-radius:8px;white-space:nowrap;color:#FFFFFF;font-size:10px;font-weight:600;display:flex;align-items:center;transition:background .2s,transform .2s;background:{{ dCreateBg }};transform:{{ dCreateTf }}">Créer la séance</span></div>
+        </div>
+        <div style="position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;transform:{{ curTf }}"><svg width="18" height="22" viewBox="0 0 18 22" style="display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))"><path d="M1 1l15 9.5-6.6 1.4 3.9 7.4-2.8 1.5-3.9-7.5L1 18z" fill="#16161F" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></path></svg></div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:566px;top:42px;width:210px;height:432px;box-sizing:border-box;border-radius:34px;border:7px solid #1C1C28;background:#F4F4F8;overflow:hidden;box-shadow:0 30px 60px rgba(40,30,90,.28),0 0 0 1px rgba(255,255,255,.6)">
+      <div style="position:absolute;left:50%;top:6px;width:62px;height:16px;margin-left:-31px;border-radius:9px;background:#1C1C28;z-index:9"></div>
+      <div style="height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:9.5px;font-weight:600"><span>9:41</span><span style="width:15px;height:7px;border-radius:2px;border:1.2px solid #1C1C28;box-sizing:border-box"></span></div>
+      <div style="display:flex;align-items:center;gap:6px;padding:2px 9px 0"><span style="width:24px;height:24px;border-radius:7px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;transition:transform .2s;transform:{{ burgerTf }}">☰</span><span style="font-size:11px;font-weight:600;white-space:nowrap">{{ pTitle }}</span><span style="margin-left:auto;width:22px;height:22px;border-radius:6px;background:#7C5CFA;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center">✦</span></div>
+
+      <div style="position:absolute;left:0;right:0;top:62px;bottom:0;padding:0 9px;transition:opacity .3s;opacity:{{ dashOp }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <div style="height:92px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #DCD3FE;padding:8px"><div style="font-size:6.5px;letter-spacing:.4px;color:#6B6E7B;white-space:nowrap">PROCHAINE SÉANCE</div><div style="margin-top:3px;font-size:17px;font-weight:700;color:#7C5CFA">08:30</div><div style="margin-top:4px;font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Run club du samedi</div><div style="font-size:7.5px;color:#6B6E7B">Collective · 3 inscrits</div></div>
+          <div style="height:92px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:8px"><div style="font-size:9.5px;font-weight:600">Tâches</div><div style="margin-top:6px;font-size:8px;line-height:1.35">○ Préparer le bloc 2…</div><div style="margin-top:5px;font-size:8px;line-height:1.35">○ Relancer Sophie…</div></div>
+        </div>
+        <div style="margin-top:7px;height:118px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:8px 10px"><div style="font-size:9.5px;font-weight:600">Séances à venir</div><div style="margin-top:7px;border-radius:7px;background:#F1EEFF;padding:6px 8px;font-size:8px"><b>08:30</b> · Run club du samedi</div><div style="margin-top:5px;padding:6px 8px;font-size:8px"><b>10:00</b> · Circuit Hyrox du samedi</div></div>
+        <div style="margin-top:7px;height:86px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:8px 10px"><div style="font-size:7px;letter-spacing:.8px;color:#6B6E7B">ENCAISSÉS CETTE SEMAINE</div><div style="margin-top:5px;font-size:17px;font-weight:700;white-space:nowrap">3 395,00 €</div></div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;top:62px;bottom:0;padding:0 9px;transition:opacity .3s;opacity:{{ comptaOp }}">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:9px;font-size:8.5px;text-align:center;color:#6B6E7B"><span style="padding:5px 0">Semaine</span><span style="padding:5px 0;border-radius:7px;background:#FFFFFF;color:#1C1C28;font-weight:600">Mois</span><span style="padding:5px 0">Année</span></div>
+        <div style="margin-top:6px;box-sizing:border-box;border-radius:11px;background:#FFFFFF;border:1px solid #ECECF2;padding:9px 10px">
+          <div style="font-size:8px;color:#6B6E7B">Résultat · Novembre 2026</div>
+          <div style="margin-top:2px;font-size:19px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;transition:color .4s;color:{{ resC }}">{{ result }}</div>
+          <div style="font-size:7.5px;color:#6B6E7B">Gagné – dépensé</div>
+          <div style="margin-top:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px">
+            <div style="border-radius:7px;background:#F6F6FA;padding:6px 7px"><div style="font-size:7.5px;color:#6B6E7B"><span style="color:#7C5CFA">●</span> Gagné</div><div style="margin-top:2px;font-size:10.5px;font-weight:700;white-space:nowrap">{{ gained }}</div></div>
+            <div style="border-radius:7px;background:#F6F6FA;padding:6px 7px"><div style="font-size:7.5px;color:#6B6E7B"><span style="color:#F2B23A">●</span> Dépensé</div><div style="margin-top:2px;font-size:10.5px;font-weight:700">605,00 €</div></div>
+            <div style="grid-column:1 / -1;border-radius:7px;background:#F6F6FA;padding:6px 7px"><div style="font-size:7.5px;color:#6B6E7B"><span style="color:#6B6E7B">●</span> Gagné cette semaine</div><div style="margin-top:2px;font-size:10.5px;font-weight:700;white-space:nowrap">{{ week }}</div></div>
+          </div>
+        </div>
+        <div style="margin-top:7px;height:118px;box-sizing:border-box;border-radius:11px;background:#FFFFFF;border:1px solid #ECECF2;padding:8px 10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:600">Gagné et dépensé<span style="font-weight:400;font-size:7px;color:#6B6E7B"><span style="color:#7C5CFA">●</span> Gagné <span style="color:#F2B23A">●</span> Dépensé</span></div>
+          <div style="margin-top:8px;height:72px;display:flex;align-items:flex-end;justify-content:flex-end;gap:7px;border-bottom:1px solid #ECECF2"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="5"><div style="display:flex;align-items:flex-end;gap:2px;height:100%"><span style="width:6px;border-radius:2px 2px 0 0;transition:height .6s cubic-bezier(.2,.8,.2,1);background:{{ b.c }};height:{{ b.h }}"></span><span style="width:4px;border-radius:2px 2px 0 0;background:#FCD9A0;height:{{ b.d }}"></span></div></sc-for></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;right:11px;bottom:14px;width:38px;height:38px;border-radius:11px;background:#16161F;color:#FFFFFF;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(20,20,40,.3);transition:transform .2s;transform:{{ fabTf }}">+</div>
+
+      <div style="position:absolute;left:0;right:0;top:62px;bottom:0;box-sizing:border-box;background:#FFFFFF;padding:2px 10px;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);opacity:{{ menuOp }};transform:{{ menuTf }}">
+        <div style="font-size:7px;letter-spacing:1px;color:#8A8D9A;margin:4px 0 4px 6px">PRINCIPAL</div>
+        <sc-for list="{{ pmenu }}" as="m" hint-placeholder-count="6"><div style="height:26px;border-radius:7px;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:10px;transition:background .25s,color .25s;background:{{ m.bg }};color:{{ m.c }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ m.ic }}"></path></svg>{{ m.t }}</div></sc-for>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;top:62px;bottom:0;box-sizing:border-box;background:#F4F4F8;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);opacity:{{ aiOp }};transform:{{ aiTf }}">
+        <div style="position:absolute;left:10px;right:10px;top:70px;text-align:center;transition:opacity .3s;opacity:{{ aiEmpty }}"><div style="width:30px;height:30px;margin:0 auto;border-radius:10px;background:#7C5CFA;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px">✦</div><div style="margin-top:8px;font-size:11px;font-weight:600">Que veux-tu préparer ?</div><div style="margin-top:3px;font-size:8px;color:#6B6E7B">Programmes, séances, relances…</div></div>
+        <div style="position:absolute;right:10px;top:8px;width:160px;height:44px;box-sizing:border-box;border-radius:10px 10px 3px 10px;background:#7C5CFA;color:#FFFFFF;padding:6px 8px;font-size:8px;line-height:1.35;transition:opacity .3s,transform .3s;opacity:{{ ubOp }};transform:{{ ubTf }}">Crée un programme running de 12 semaines pour Emma, avec repères, mesures et allures.</div>
+        <div style="position:absolute;left:10px;top:60px;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;font-size:8px;color:#6B6E7B;white-space:nowrap;transition:opacity .3s;opacity:{{ thOp }}"><span style="color:#7C5CFA;letter-spacing:1px">{{ dots }}</span>Coory prépare le programme</div>
+        <div style="position:absolute;left:10px;right:10px;top:60px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;border:1px solid #ECECF2;padding:8px;transition:opacity .35s,transform .35s;opacity:{{ cardOp }};transform:{{ cardTf }}">
+          <div style="height:28px"><div style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;white-space:nowrap"><span style="color:#7C5CFA">✦</span>Running · 12 semaines</div><div style="margin-top:2px;font-size:7.5px;color:#6B6E7B;white-space:nowrap">Emma Laurent · objectif 10 km</div></div>
+          <sc-for list="{{ blocs }}" as="b" hint-placeholder-count="3"><div style="height:20px;margin-top:4px;border-radius:6px;background:#F6F6FA;display:flex;align-items:center;gap:6px;padding:0 5px 0 0;overflow:hidden;font-size:8px;white-space:nowrap;transition:opacity .3s,transform .3s;opacity:{{ b.op }};transform:{{ b.tf }}"><span style="width:3px;height:20px;background:{{ b.c }}"></span><b style="font-weight:600">{{ b.s }}</b><span style="color:#6B6E7B">{{ b.t }}</span><span style="margin-left:auto;font-size:7.5px;padding:1px 5px;border-radius:4px;background:#FFFFFF;border:1px solid #ECECF2;color:{{ b.c }}">{{ b.a }}</span></div></sc-for>
+          <div style="height:28px;margin-top:6px;font-size:7.5px;line-height:14px;white-space:nowrap;transition:opacity .3s;opacity:{{ infoOp }}"><div><b style="font-weight:600">Repères</b> <span style="color:#6B6E7B">test 5 km · sem. 4, 8 et 12</span></div><div><b style="font-weight:600">Mesures</b> <span style="color:#6B6E7B">FC repos · VMA · temps au km</span></div></div>
+          <div style="height:24px;margin-top:6px;border-radius:7px;color:#FFFFFF;font-size:8.5px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .3s,opacity .3s,transform .2s;background:{{ cpBg }};opacity:{{ infoOp }};transform:{{ cpTf }}">{{ cpText }}</div>
+        </div>
+        <div style="position:absolute;left:10px;right:10px;bottom:10px;box-sizing:border-box;min-height:32px;border-radius:10px;background:#FFFFFF;padding:6px 34px 6px 9px;font-size:8px;line-height:1.35;display:flex;align-items:center;transition:border-color .3s;border:1px solid {{ cmpB }};color:{{ cmpC }}"><span>{{ cmpText }}<span style="display:inline-block;width:1px;height:9px;margin-left:1px;vertical-align:-1px;background:#7C5CFA;opacity:{{ cmpCaret }}"></span></span><span style="position:absolute;right:5px;bottom:4px;width:22px;height:22px;border-radius:50%;background:#7C5CFA;color:#FFFFFF;font-size:10px;display:flex;align-items:center;justify-content:center">↑</span></div>
+      </div>
+
+      <div style="position:absolute;inset:0;background:#16161F;pointer-events:none;transition:opacity .3s;opacity:{{ pDim }}"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:128px;box-sizing:border-box;border-radius:16px 16px 0 0;background:#FFFFFF;padding:7px 12px 0;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform:{{ s1Tf }}">
+        <div style="width:26px;height:3px;border-radius:2px;background:#DADAE2;margin:0 auto 8px"></div>
+        <div style="font-size:13px;font-weight:700">Ajouter</div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:9px;padding:6px;border-radius:9px;transition:background .25s;background:{{ npBg }}"><span style="width:26px;height:26px;border-radius:8px;background:#EFEAFF;color:#7C5CFA;display:flex;align-items:center;justify-content:center;font-size:13px">+</span><div><div style="font-size:10px;font-weight:600">Nouveau paiement</div><div style="font-size:8px;color:#6B6E7B">Un sportif t’a payé</div></div></div>
+        <div style="margin-top:2px;display:flex;align-items:center;gap:9px;padding:6px"><span style="width:26px;height:26px;border-radius:8px;background:#FFF3D6;color:#C98A12;display:flex;align-items:center;justify-content:center;font-size:13px">−</span><div><div style="font-size:10px;font-weight:600">Nouvelle dépense</div><div style="font-size:8px;color:#6B6E7B">Salle, matériel, abonnement…</div></div></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:318px;box-sizing:border-box;border-radius:16px 16px 0 0;background:#FFFFFF;padding:7px 12px 0;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform:{{ s2Tf }}">
+        <div style="width:26px;height:3px;border-radius:2px;background:#DADAE2;margin:0 auto 8px"></div>
+        <div style="font-size:13px;font-weight:700">Nouveau paiement</div>
+        <div style="margin-top:1px;font-size:8px;color:#6B6E7B">L’argent reçu d’un sportif.</div>
+        <div style="margin-top:9px;font-size:8.5px;font-weight:600">Sportif</div>
+        <div style="margin-top:4px;height:27px;box-sizing:border-box;border-radius:7px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;font-size:9.5px;background:#F4F4F8;border:1px solid #ECECF2">Sophie Lambert<span style="color:#8A8D9A">⌄</span></div>
+        <div style="margin-top:8px;font-size:8.5px;font-weight:600">Montant reçu</div>
+        <div style="margin-top:4px;height:27px;box-sizing:border-box;border-radius:7px;padding:0 9px;display:flex;align-items:center;font-size:9.5px;background:#F4F4F8;transition:border-color .3s;border:1px solid {{ amtB }};color:{{ amtC }}">{{ amt }}<span style="display:inline-block;width:1px;height:11px;margin-left:1px;background:#7C5CFA;opacity:{{ pCaret }}"></span><span style="margin-left:auto;color:#8A8D9A">€</span></div>
+        <div style="margin-top:4px;font-size:7.5px;color:#6B6E7B">ⓘ Le montant que tu as reçu, sans TVA.</div>
+        <div style="margin-top:8px;font-size:8.5px;font-weight:600">Reçu le</div>
+        <div style="margin-top:4px;height:27px;box-sizing:border-box;border-radius:7px;padding:0 9px;display:flex;align-items:center;font-size:9.5px;background:#F4F4F8;border:1px solid #ECECF2">13/11/2026</div>
+        <div style="margin-top:8px;font-size:8.5px;font-weight:600">Libellé <span style="font-weight:400;color:#8A8D9A">(facultatif)</span></div>
+        <div style="margin-top:4px;height:27px;box-sizing:border-box;border-radius:7px;padding:0 9px;display:flex;align-items:center;font-size:9.5px;background:#F4F4F8;border:1px solid #ECECF2">Facture d’octobre</div>
+        <div style="position:absolute;left:12px;right:12px;bottom:14px;height:32px;border-radius:9px;color:#FFFFFF;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;background:{{ saveBg }};transform:{{ saveTf }}">Enregistrer le paiement</div>
+      </div>
+      <div style="position:absolute;left:50%;top:36px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:#16161F;color:#FFFFFF;font-size:9px;white-space:nowrap;box-shadow:0 10px 24px rgba(20,20,40,.25);transition:opacity .35s,margin-top .35s;opacity:{{ toastOp }};margin-top:{{ toastMt }}"><span style="width:12px;height:12px;border-radius:50%;background:#22A45D;font-size:7px;display:flex;align-items:center;justify-content:center">✓</span>Paiement enregistré</div>
+      <div style="position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(124,92,250,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(40,30,90,.25);pointer-events:none;transition:opacity .25s;transform:{{ tapTf }};opacity:{{ tapOp }}"></div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { t: 0, scale: 1 };
+  wrapRef = React.createRef();
+  L = 26;
+  componentDidMount() { this.start(); }
+  start() {
+    if (this.started) return; this.started = true; this.vis = true;
+    const ensure = () => { const el = this.wrapRef.current; if (!el || this.ro) return; const upd = () => { const s = el.clientWidth / 800; if (s && Math.abs(s - this.state.scale) > .001) this.setState({ scale: s }); }; this.ro = new ResizeObserver(upd); this.ro.observe(el); window.addEventListener('resize', upd); upd(); this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; }); this.io.observe(el); };
+    ensure(); this.poll = setInterval(() => { ensure(); if (this.ro) clearInterval(this.poll); }, 100);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ t: 21.5 }); return; }
+    this.clock = 0; this.last = performance.now();
+    const loop = n => { const dt = (n - this.last) / 1000; this.last = n; if (this.vis && n - (this.lastPaint || 0) > 30) { this.lastPaint = n; this.clock = (this.clock + Math.min(dt * 1, .1)) % this.L; this.setState({ t: this.clock }); } else if (this.vis) { this.clock = (this.clock + Math.min(dt, .1)) % this.L; } this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.poll); this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  renderVals() {
+    if (!this.started) setTimeout(() => this.start(), 0);
+    const t = this.state.t, cl = x => Math.max(0, Math.min(1, x)), e = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, seg = (a, b) => e((t - a) / (b - a)), inr = (a, b) => t >= a && t < b;
+    const path = K => { if (t <= K[0][0]) return K[0]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], p = e((t - a[0]) / (b[0] - a[0])); return [0, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p]; } return K[K.length - 1]; };
+    const eur = v => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F') + '\u00A0€';
+    // desktop
+    const agenda = inr(2.15, 9.75), modal = inr(3.6, 6.4), added = inr(6.5, 9.75), glow = inr(6.5, 8.6), tasks = inr(11.55, 25.4);
+    const [, cx, cy] = path([[0, 520, 300], [.8, 520, 300], [1.9, 40, 118], [2.3, 40, 118], [3.3, 400, 190], [3.7, 400, 190], [5.4, 508, 360], [6.5, 508, 360], [7.6, 330, 150], [8.7, 330, 150], [9.4, 40, 98], [10.7, 40, 98], [11.2, 40, 287], [11.6, 40, 287], [12.3, 200, 425], [14.8, 200, 425], [15.2, 360, 243], [17.6, 360, 243], [18.4, 420, 320], [25.3, 420, 320], [26, 520, 300]]);
+    const press = inr(2.0, 2.15) || inr(3.4, 3.58) || inr(6.2, 6.38) || inr(9.55, 9.72) || inr(11.35, 11.52) || inr(12.55, 12.72) || inr(15.25, 15.42) ? .82 : 1;
+    const DT = 'Coaching force', nD = Math.floor(cl((t - 4.0) / 1.1) * DT.length);
+    const NAV = [['Tableau de bord', 'M3 11l9-7 9 7v9H3z'], ['Agenda', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'], ['Sportifs', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6'], ['Programmes', 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'], ['Comptabilité', 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01'], ['Bibliothèque', 'M4 5h7v15H4zM13 5h7v15h-7z'], ['Assistant IA', 'M12 3l2 5.5L19.5 10 14 12l-2 6-2-6-5.5-2L10 8.5z'], ['Tâches', 'M4 7h3M10 7h10M4 12h3M10 12h10M4 17h3M10 17h10']];
+    const on = agenda ? 1 : tasks ? 7 : 0;
+    const nav = NAV.map(([n, ic], i) => ({ t: n, ic, mt: i === 6 ? '14px' : '0', bg: i === on ? '#F1EEFF' : ((i === 1 && inr(1.8, 2.15)) || (i === 0 && inr(9.4, 9.75)) || (i === 7 && inr(11.2, 11.55)) ? '#F6F4FF' : 'transparent'), c: i === on ? '#7C5CFA' : '#4A4D5A' }));
+    const R = '#E0304A', V = '#7B7BFA', Y = '#FDC254', G = '#27C9B5';
+    const EV = [[['Nadia E.', 7, R], ['Yanis K.', 8.25, R], ['Emma L.', 12.25, V], ['Lucas J.', 15.5, G]], [['Inès B.', 7, Y], ['Chloé M.', 8.25, R], ['Thomas P.', 12.25, V], ['Antoine M.', 13.5, R], ['Mehdi O.', 14.75, Y]], [['Thomas P.', 9, R, 1, 1], ['Léa V.', 12.25, Y], ['Manon', 15.5, R]], [['Nadia E.', 7, R], ['Chloé M.', 8.25, R], ['Thomas P.', 12.25, V], ['Maxime L.', 15, G]], [['Mobilité & gainage', 7, R], ['Yanis K.', 8.25, R], ['Emma L.', 12.25, V], ['Lucas J.', 14.5, G]], [['Run club', 8.5, V, 1.5], ['Circuit Hyrox', 10, Y, 1.25]], []];
+    const fmt = h => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.round((h % 1) * 60)).padStart(2, '0');
+    const cols = EV.map((list, d) => ({ bg: d === 4 ? '#F6F3FF' : (d % 2 ? '#FAFAFC' : '#FFFFFF'), slot: d === 2 && inr(3.0, 3.7) ? 1 : 0, ev: list.map(([n, h, c, dur, isNew]) => ({ n, time: fmt(h), c, tc: c === Y ? '#1C1C28' : '#FFFFFF', top: ((h - 7) * 28 + 2) + 'px', h: ((dur || 1) * 28 - 4) + 'px', op: isNew && !added ? 0 : 1, tf: isNew && !added ? 'scale(.9)' : 'scale(1)', sh: isNew && glow ? '0 0 0 2px #FFFFFF,0 0 0 4px #7C5CFA' : 'none' })) }));
+    // phone
+    const menu = inr(1.75, 2.95) || inr(10.8, 11.9), compta = inr(2.95, 11.9), ai = inr(12.8, 25.4), s1 = inr(4.35, 5.5), s2 = inr(5.55, 7.75), saved = inr(7.9, 13.3);
+    const [, px, py] = path([[0, 120, 200], [1.0, 120, 200], [1.5, 22, 47], [1.9, 22, 47], [2.5, 60, 198], [2.9, 60, 198], [3.9, 166, 391], [4.5, 166, 391], [5.1, 80, 333], [5.6, 80, 333], [7.2, 98, 395], [10.2, 98, 395], [10.5, 22, 47], [10.9, 22, 47], [11.4, 60, 94], [11.8, 60, 94], [12.3, 176, 47], [12.8, 176, 47], [13.2, 100, 380], [16.0, 100, 380], [16.3, 170, 392], [16.8, 170, 392], [19.8, 98, 282], [21, 98, 282]]);
+    const tapP = inr(1.55, 1.75) || inr(2.75, 2.95) || inr(4.15, 4.35) || inr(5.3, 5.5) || inr(7.5, 7.7) || inr(10.7, 10.9) || inr(11.6, 11.8) || inr(12.6, 12.8) || inr(16.45, 16.65) || inr(20.55, 20.75) ? .72 : 1;
+    const AM = '120', nA = Math.floor(cl((t - 6.2) / .6) * AM.length);
+    const k = seg(8.0, 9.0) * (t < 11.9 ? 1 : 0);
+    const PM = [['Tableau de bord', NAV[0][1]], ['Agenda', NAV[1][1]], ['Sportifs', NAV[2][1]], ['Programmes', NAV[3][1]], ['Comptabilité', NAV[4][1]], ['Bibliothèque', NAV[5][1]]];
+    const pmOn = inr(2.6, 2.95) || inr(10.8, 11.6) ? 4 : 0;
+    const BH = [[40, 8], [55, 14], [68, 10], [62, 18]];
+    const bars = BH.map(([h, d]) => ({ h: h + '%', d: d + '%', c: '#CDBFFD' })).concat([{ h: (80 + 18 * k) + '%', d: '12%', c: '#7C5CFA' }]);
+    const typ = (s, a, b) => s.slice(0, Math.floor(cl((t - a) / (b - a)) * s.length)), blink = Math.floor(t * 3) % 2 === 0 ? 1 : 0;
+    const LN = 'Préparation course', TN = 'Envoyer le plan de course à Emma', listMade = t >= 14.5, taskMade = t >= 17.5;
+    const nl = typ(LN, 13.0, 14.1), nt = typ(TN, 15.6, 17.1);
+    const UP = 'Crée un programme running de 12 semaines pour Emma, avec repères, mesures et allures.', sent = t >= 16.6, ct = typ(UP, 13.3, 16.1);
+    const xv = {
+      tkOp: seg(11.55, 11.9),
+      tiles: [['Aujourd’hui', 2, '#7C5CFA'], ['À venir', 0, '#16161F'], ['Toutes', taskMade ? 3 : 2, '#16161F', 1], ['Terminées', 0, '#8A8D9A']].map(([tt, n, ic, sel]) => ({ t: tt, n: String(n), ic, bg: sel ? '#F4F1FF' : '#FFFFFF', b: sel ? '#9F8BFB' : '#ECECF2' })),
+      lists: [['Programmes', '1', '#7B7BFA'], ['Facturation', '1', '#FDC254'], ['Fiches sportifs', '0', '#27C9B5'], ['Bibliothèque', '0', '#E0304A']].concat(listMade ? [[LN, taskMade ? '1' : '0', '#A78BFA', 1]] : []).map(([tt, n, c, isNew]) => ({ t: tt, n, c, bg: isNew && (inr(14.5, 16) || inr(17.5, 19)) ? '#F1EEFF' : 'transparent' })),
+      liShow: inr(12.75, 14.5), liText: nl || 'Nom de la liste', liC: nl ? '#1C1C28' : '#9A9DAA', liCaret: blink,
+      tCount: (taskMade ? 3 : 2) + ' tâches',
+      tasks: [['Préparer le bloc 2 du programme de Lucas', 'LJ', 'Lucas Janssens', '#7B7BFA', 'Programmes'], ['Relancer Sophie pour la facture d’octobre', 'SL', 'Sophie Lambert', '#FDC254', 'Facturation']].concat(taskMade ? [[TN, 'EL', 'Emma Laurent', '#A78BFA', LN, 1]] : []).map(([tt, i, p, c, l, isNew]) => ({ t: tt, i, p, c, l, bg: isNew && inr(17.5, 19.5) ? '#F6F3FF' : '#FFFFFF' })),
+      ntText: nt || 'Nouvelle tâche', ntC: nt ? '#1C1C28' : '#9A9DAA', ntCaret: inr(15.4, 17.45) ? blink : 0,
+      aiOp: ai ? 1 : 0, aiTf: ai ? 'translateY(0)' : 'translateY(12px)', aiEmpty: sent ? 0 : 1,
+      ubOp: sent ? 1 : 0, ubTf: sent ? 'translateY(0)' : 'translateY(6px)',
+      thOp: inr(16.8, 17.9) ? 1 : 0, dots: '•••'.slice(0, 1 + Math.floor(t * 4) % 3),
+      cardOp: t >= 17.9 ? 1 : 0, cardTf: t >= 17.9 ? 'translateY(0)' : 'translateY(8px)',
+      blocs: [['Sem. 1–4', 'Base', 'EF 6:00/km', '#27C9B5', 18.2], ['Sem. 5–8', 'Développement', 'Seuil 5:05/km', '#7B7BFA', 18.55], ['Sem. 9–12', 'Affûtage', 'VMA 4:25/km', '#E0304A', 18.9]].map(([s, tt, a, c, at]) => ({ s, t: tt, a, c, op: t >= at ? 1 : 0, tf: t >= at ? 'translateX(0)' : 'translateX(-6px)' })),
+      infoOp: t >= 19.3 ? 1 : 0,
+      cpBg: t >= 20.75 ? '#22A45D' : inr(20.55, 20.75) ? '#3A3A48' : '#16161F', cpText: t >= 20.75 ? '✓ Programme créé' : 'Créer le programme', cpTf: inr(20.55, 20.72) ? 'scale(.97)' : 'scale(1)',
+      cmpText: !sent && ct ? ct : 'Demande à l’assistant…', cmpC: !sent && ct ? '#1C1C28' : '#9A9DAA', cmpB: inr(13.1, 16.6) ? '#C9BCFF' : '#ECECF2', cmpCaret: inr(13.1, 16.5) ? blink : 0,
+    };
+    return {
+      wrapRef: this.wrapRef, scaleTf: `scale(${this.state.scale})`,
+      path: agenda ? 'agenda' : tasks ? 'taches' : '', nav, isDash: !agenda && !tasks, isAgenda: agenda, isTasks: tasks, ...xv, agOp: seg(2.15, 2.5),
+      upcoming: [['07:00', 'Nadia El Amrani · Coaching force', 'Musculation', R], ['08:15', 'Yanis Khelifi · Coaching force', 'Musculation', R], ['12:15', 'Emma Laurent · Renfo coureur', 'Running', V], ['17:30', 'Lucas Janssens · Coaching hybride', 'Hybride', G], ['19:00', 'Small group Hyrox · 2 inscrits', 'Hyrox', '#C98A12']].map(([h, n, tag, c]) => ({ h, n, tag, c })),
+      days: ['Lun|9', 'Mar|10', 'Mer|11', 'Jeu|12', 'Ven|13', 'Sam|14', 'Dim|15'].map((s, i) => { const [l, n] = s.split('|'); return { l, n, c: i === 4 ? '#7C5CFA' : '#4A4D5A' }; }),
+      hours: [...Array(10)].map((_, i) => ({ t: String(8 + i).padStart(2, '0'), top: ((i + 1) * 28 - 4) + 'px' })),
+      cols, nsBg: '#16161F',
+      mDim: modal ? .32 : 0, mOp: modal ? 1 : 0, mTf: modal ? 'translateY(0) scale(1)' : 'translateY(10px) scale(.97)',
+      dTitle: nD ? DT.slice(0, nD) : 'Ex. : Coaching force', dTitleC: nD ? '#1C1C28' : '#9A9DAA', dTitleB: inr(3.8, 5.3) ? '#C9BCFF' : '#ECECF2', dCaret: inr(3.8, 5.3) && Math.floor(t * 3) % 2 === 0 ? 1 : 0,
+      mFields: [{ l: 'Date', v: '11/11/2026' }, { l: 'Heure', v: '09:00' }, { l: 'Durée', v: '60 min' }],
+      dCreateBg: inr(6.2, 6.4) ? '#3A3A48' : '#16161F', dCreateTf: inr(6.2, 6.38) ? 'scale(.96)' : 'scale(1)',
+      curTf: `translate(${cx}px,${cy}px) scale(${press})`,
+      pTitle: ai ? 'Assistant IA' : compta ? 'Comptabilité' : 'Tableau de bord', burgerTf: inr(1.55, 1.75) ? 'scale(.9)' : 'scale(1)',
+      dashOp: compta || ai ? 0 : 1, comptaOp: compta ? 1 : 0,
+      menuOp: menu ? 1 : 0, menuTf: menu ? 'translateX(0)' : 'translateX(-14px)',
+      pmenu: PM.map(([n, ic], i) => ({ t: n, ic, bg: i === pmOn ? '#F1EEFF' : 'transparent', c: i === pmOn ? '#7C5CFA' : '#4A4D5A' })),
+      result: '+' + eur(3220 + 120 * k), resC: inr(8.0, 10) ? '#1F8A4C' : '#1C1C28', gained: eur(3825 + 120 * k), week: eur(3395 + 120 * k), bars,
+      fabTf: inr(4.15, 4.35) ? 'scale(.9)' : 'scale(1)',
+      pDim: s1 || s2 ? .32 : 0, s1Tf: s1 ? 'translateY(0)' : 'translateY(105%)', s2Tf: s2 ? 'translateY(0)' : 'translateY(105%)', npBg: inr(5.3, 5.5) ? '#F1EEFF' : 'transparent',
+      amt: nA ? AM.slice(0, nA) : 'Ex. : 3 000', amtC: nA ? '#1C1C28' : '#9A9DAA', amtB: inr(6.0, 7.2) ? '#C9BCFF' : '#ECECF2', pCaret: inr(6.0, 7.2) && Math.floor(t * 3) % 2 === 0 ? 1 : 0,
+      saveBg: inr(7.5, 7.75) ? '#3A3A48' : '#16161F', saveTf: inr(7.5, 7.7) ? 'scale(.97)' : 'scale(1)',
+      toastOp: inr(8.0, 10.2) ? 1 : 0, toastMt: inr(8.0, 10.2) ? '0px' : '-8px',
+      tapTf: `translate(${px}px,${py}px) scale(${tapP})`, tapOp: inr(1.1, 7.85) || inr(10.25, 13.3) || inr(16.1, 16.75) || inr(19.9, 20.9) ? 1 : 0,
+      saved,
+    };
+  }
+}
+</script>
+</body>
+</html>
