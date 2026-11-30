@@ -56,8 +56,9 @@ export function ContactPage({ locale }: { locale: Locale }) {
         url: `${siteUrl}${homePath(locale)}`,
         logo: `${siteUrl}/logo/synode.png`,
         email: site.email,
+        telephone: site.telephone,
         address: { "@type": "PostalAddress", addressLocality: fr ? "Bruxelles" : "Brussels", addressCountry: "BE" },
-        contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.email, availableLanguage: ["fr", "en"] },
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.email, telephone: site.telephone, availableLanguage: ["fr", "en"] },
         ...sameAsField,
       },
     ],
@@ -109,6 +110,14 @@ export function ContactPage({ locale }: { locale: Locale }) {
             <p className={s.ecrirePhrase}>{sansVeuve(contact.write.text)}</p>
             <a className={s.mail} href={`mailto:${site.email}`}>
               {site.email}{" "}
+              <span className={s.fleche} aria-hidden="true">
+                →
+              </span>
+            </a>
+            {/* Le téléphone d'Antonino, sous l'e-mail et dans le même style
+                (30/11/2026). */}
+            <a className={`${s.mail} ${s.tel}`} href={site.telephoneLien}>
+              {site.telephone}{" "}
               <span className={s.fleche} aria-hidden="true">
                 →
               </span>

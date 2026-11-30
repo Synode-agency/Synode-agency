@@ -589,6 +589,12 @@
 .mail .fleche {
   color: var(--z-accent);
 }
+/* Le téléphone, sous l'e-mail (30/11/2026) : le même style, sur sa
+   propre ligne, plus près. */
+.mail.tel {
+  display: table;
+  margin-top: 10px;
+}
 .rgpd {
   max-width: 420px;
   margin: 48px 0 0;

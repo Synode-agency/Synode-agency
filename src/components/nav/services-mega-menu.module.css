@@ -91,7 +91,9 @@
 }
 .motCastoro {
   font-family: var(--font-accent), Georgia, serif;
-  font-size: 1.1em;
+  /* 18px, comme la page en cours des autres liens (30/11/2026 ; 1,1 fois
+     avant, soit 16px, trop petit). */
+  font-size: 18px;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;

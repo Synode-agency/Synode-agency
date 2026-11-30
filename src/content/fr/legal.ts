@@ -1,4 +1,5 @@
-import { activityFr, SMART_POLICY, type LegalTexts } from "../legal-shared";
+import { SMART_POLICY, type LegalTexts } from "../legal-shared";
+import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 
 /** Titres et descriptions des deux pages légales. */
 export const legal = {
@@ -19,24 +20,24 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "29 novembre 2026",
+  updated: "30 novembre 2026",
 
   /* --------------------------------------------------- Mentions légales */
   notice: [
     {
       title: "1. Éditeur du site et statut juridique",
       blocks: [
-        `**Synode** est le nom commercial d’une activité hébergée au sein de **Productions Associées ASBL** (Smart)${activityFr}. L’activité est portée par **Killian Schoebben** et **Antonino Lo Bianco**.`,
+        `**Synode** est le nom commercial d’une activité hébergée au sein de **Productions Associées ASBL** (Smart). L’activité est portée par **Killian Schoebben** et **Antonino Lo Bianco**.`,
         "Synode n’est pas une société distincte et ne dispose pas d’un numéro d’entreprise propre. Les informations légales sont celles de la structure qui héberge l’activité :",
         "**Productions Associées ASBL (Smart)**\nRue Coenraets 72, 1060 Saint-Gilles, Belgique\nN° d’entreprise : 0896.755.397\nN° de TVA : BE 0896.755.397",
-        "**Contact Synode**\nRue des Alcyons 86, 1082 Bruxelles, Belgique\nE-mail : {email}",
+        `**Contact Synode**\nRue des Alcyons 86, 1082 Bruxelles, Belgique\nE-mail : {email}\nTéléphone : <<${TELEPHONE}|tel:${TELEPHONE_LIEN}>>`,
         "**Responsables du contenu du site :** Killian Schoebben et Antonino Lo Bianco.",
       ],
     },
     {
       title: "2. Activité",
       blocks: [
-        "Synode conçoit des solutions d’intelligence artificielle, intègre des systèmes et développe des logiciels sur mesure pour les entreprises (B2B).",
+        "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
       ],
     },
     {

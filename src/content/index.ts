@@ -56,7 +56,6 @@ export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { ServicePageContent, SectionService } from "./service-page-types";
 export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
 export type { Fondateur, PageAPropos } from "./a-propos-types";
-export { SMART_ACTIVITY_NUMBER } from "./legal-shared";
 
 export const content: Record<Locale, SiteContent> = { fr, en };
 

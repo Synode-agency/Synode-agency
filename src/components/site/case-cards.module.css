@@ -1,129 +1,36 @@
-/* =====================================================================
-   LES CARTES DE RÉALISATIONS DE LA REFONTE (`CaseCards`)
+/* LES RÉALISATIONS DE L'ACCUEIL (`CaseShowcase`). Les anciennes cartes
+   (`CaseCards`) et leurs styles sont supprimés depuis le 30/11/2026 : plus
+   aucune page ne s'en servait. */
 
-   Reprises des cartes de l'accueil d'avant (`home-work-cards.module.css`,
-   qui part à l'étape 11) : même carte blanche, même visuel en 16/10, même
-   pied de lien. Ce qui change : une pastille d'état, une phrase, une
-   mention, et plus d'étiquettes.
-   ===================================================================== */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-  gap: 28px;
+/* LES FONDS DES ILLUSTRATIONS, CEUX DES CARTES DE `/realisations`
+   (30/11/2026, demande d'Antonino : les mêmes illustrations que la page
+   Réalisations ; `realisations.module.css`, `.carteClaire` et
+   `.carteSombre`) : Nexus sur fond clair ; Coory sur le bleu nuit, avec
+   le grain. */
+.fondClair {
+  background:
+    radial-gradient(ellipse 80% 70% at 75% 0%, #ffffff 0%, rgb(255 255 255 / 0%) 70%),
+    linear-gradient(160deg, #eef2f8 0%, #dce4f0 100%);
+}
+.fondNuit {
+  background:
+    var(--grain-nuit),
+    radial-gradient(ellipse 70% 60% at 20% 0%, #4a597775 0%, #26324e4d 45%, transparent 75%),
+    #090f1f;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #dde3eb;
-  border-radius: 16px;
-  background: #ffffff;
-  /* La carte reste blanche quelle que soit la bande qui la porte : ses
-     couleurs de texte sont donc celles d'un fond clair. */
-  --foreground: #464444;
-  --muted-foreground: #605d5d;
+/* L'illustration se regarde comme une vidéo : ni souris, ni molette (le
+   lien posé dessus mène au projet). */
+.inerte {
+  pointer-events: none;
 }
 
-.visual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid #eceef1;
-  /* Même valeur que `.root` dans `nexus-visual.module.css` : les deux
-     cartes partagent ce fond. */
-  background: #eef2f8;
-}
-
-/* L'illustration de Coory porte son propre fond pointillé ; ce bloc le
-   prolonge si la zone est plus haute qu'elle (voir l'ancienne feuille). */
-.visualStage {
-  container-type: size;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background-color: #f2f5f9;
-}
-.visualStage::before {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#dde3eb 1px, transparent 1px);
-  background-position: 0 calc(50cqh - 31.25cqw);
-  background-size: 22px 22px;
-  content: "";
-}
-
-/* Toute l'illustration mène au projet. Doublon du lien du pied : caché des
+/* Toute l'illustration mène au projet. Doublon du lien du nom : caché des
    lecteurs d'écran et hors tabulation, un seul lien est annoncé. */
 .visualLink {
   position: absolute;
   inset: 0;
   z-index: 1;
-}
-
-.content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 28px 32px;
-}
-
-.title {
-  margin: 0;
-  color: #1f3a5f;
-  font-size: var(--fs-h3);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-.summary {
-  margin: 0;
-  max-width: 46ch;
-  color: #5a5a5a;
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.note {
-  margin: 0;
-  color: #6b6868;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-}
-
-.linkFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding: 16px 32px;
-  border-top: 1px solid #eceef1;
-  color: #4a78c8;
-  font-size: var(--fs-body);
-}
-.linkFooter:focus-visible {
-  outline: 2px solid #4a78c8;
-  outline-offset: -3px;
-}
-.linkFooter svg {
-  flex: none;
-  width: 17px;
-  height: 17px;
-}
-
-@media (max-width: 430px) {
-  .content,
-  .linkFooter {
-    padding-inline: 24px;
-  }
 }
 
 /* =====================================================================
@@ -145,15 +52,24 @@
   min-width: 0;
 }
 
-/* Le visuel, arrondi, sans le filet du bas de la carte. Sur fond clair
-   (25/11/2026). */
+/* Le visuel : LA CARTE DE `/realisations` (30/11/2026, demande
+   d'Antonino) : 10/7, les mêmes marges autour de l'illustration, centrée
+   en hauteur, les coins à 20px, sans filet (avant : 16/10, coins à 16px,
+   filet #E3E8F0). */
 .showVisual {
-  border: 1px solid #e3e8f0;
-  border-radius: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 10 / 7;
+  padding: clamp(24px, 2.78vw, 40px) clamp(20px, 2.36vw, 34px);
+  overflow: hidden;
+  border-radius: 20px;
   /* Un contexte à part, pour que les coins arrondis découpent bien
-     l'illustration animée pendant l'agrandissement (Safari compris). */
+     l'illustration animée pendant le passe-partout (Safari compris). */
   isolation: isolate;
-  clip-path: inset(0 round 16px);
+  clip-path: inset(0 round 20px);
   transition: clip-path 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 

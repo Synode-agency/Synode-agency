@@ -1,15 +1,16 @@
 import type { SiteContent } from "../types";
 
 export const home = {
-  metaTitle: "Synode · Software development & AI agency in Brussels",
+  metaTitle: "Software development & AI agency in Brussels · Synode",
   metaDescription: "We connect your tools, add AI and build custom software, from freelancers to large companies. Free 30-min call.",
 
   hero: {
     /* « | » : a line break on phones only, a space on desktop (see
        fr/home.ts). */
     eyebrow: "Software development|& AI agency · Brussels",
-    title: "We build your|software.\nAI makes|it smart.",
-    accents: ["software", "AI"],
+    /* The 30/11/2026 title (see the French file). */
+    title: "We build your|digital ecosystem.\nConnected, automated,|smart.",
+    accents: ["ecosystem", "smart"],
     subtitle:
       "Synode, a software development & AI agency in Brussels, designs and builds software, websites and mobile apps. We integrate artificial intelligence, connect your systems and automate your processes to support your company’s growth.",
     emphasis: "software development & AI agency in Brussels",

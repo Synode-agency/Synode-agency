@@ -15,8 +15,8 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/jpeg";
 
 const ALT = {
-  fr: "Synode, agence de développement logiciel et d’IA à Bruxelles : on développe vos logiciels, l’IA les rend intelligents.",
-  en: "Synode, software development and AI agency in Brussels: we build your software, AI makes it intelligent.",
+  fr: "Synode, agence de développement logiciel et d’IA à Bruxelles : on construit votre écosystème numérique, connecté, automatisé, intelligent.",
+  en: "Synode, software development and AI agency in Brussels: we build your digital ecosystem, connected, automated, smart.",
 } as const;
 
 export const ogAlt = (locale: "fr" | "en") => ALT[locale];

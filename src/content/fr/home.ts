@@ -8,7 +8,7 @@ export const home = {
   /* Titre et description pour Google (brief, section 10, avec les
      décisions du 24/11/2026 : « agence de développement logiciel & IA »,
      et pour toutes les tailles d'entreprise). */
-  metaTitle: "Synode · Agence de développement logiciel & IA à Bruxelles",
+  metaTitle: "Agence de développement logiciel & IA à Bruxelles · Synode",
   metaDescription: "Nous connectons vos outils, intégrons l’IA et construisons vos logiciels sur mesure, des indépendants aux grandes entreprises. Appel gratuit de 30 min.",
 
   /* Le hero : un surtitre (le métier et la ville), le titre, la
@@ -19,16 +19,15 @@ export const home = {
        lignes équilibrées (« Agence de développement / logiciel & IA ·
        Bruxelles ») plutôt que « Bruxelles » seul (demande d'Antonino). */
     eyebrow: "Agence de développement|logiciel & IA · Bruxelles",
-    /* Le titre du 27/11/2026 (Antonino ; « Développement logiciel, IA &
-       systèmes connectés. » avant). Une ligne par `\n` ; « logiciels » et
-       « IA » dans la police des mots en couleur. Chaque « | » : une espace
-       sur ordinateur, un retour à la ligne sur téléphone, où le titre tient
-       en trois lignes alignées à gauche, la seconde phrase à la suite de la
-       première, sans mot seul en dernière ligne (« On développe vos /
-       logiciels. L’IA les / rend intelligents. », demande d'Antonino du
-       27/11/2026 ; quatre lignes avant). */
-    title: "On développe vos|logiciels.\nL’IA les|rend intelligents.",
-    accents: ["logiciels", "IA"],
+    /* LE TITRE DU 30/11/2026 (choix d'Antonino : « on est trop centré sur
+       les logiciels », il faut parler de tous les services ; avant : « On
+       développe vos logiciels. L’ IA les rend intelligents. »). Une ligne par
+       `\n` sur ordinateur ; chaque « | » : une espace sur ordinateur, un
+       retour à la ligne sur téléphone. « écosystème » et « intelligent »
+       dans la police des mots en couleur ; « numérique » en Manrope (demande
+       d'Antonino). */
+    title: "On construit votre|écosystème numérique.\nConnecté, automatisé,|intelligent.",
+    accents: ["écosystème", "intelligent"],
     /* Le titre parle du bénéfice ; la description dit ce qu'est Synode, avec
        les mots du référencement (demande d'Antonino, 24/11/2026). */
     subtitle:

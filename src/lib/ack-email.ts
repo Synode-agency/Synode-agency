@@ -12,18 +12,17 @@
  * navigateurs : mise en page en tableaux, styles en ligne, polices système,
  * images en adresse complète.
  *
- * PAS DE SIGNATURE POUR L'INSTANT (décision d'Antonino du 23/11/2026). Elle
- * a été retirée, avec la page à copier-coller dans Gmail qui en était tirée,
- * et sera refaite EN TOUT DERNIER, une fois le site terminé. L'email se
- * termine donc par « Cordialement, L'équipe Synode ». L'ancienne signature
- * (texte, avec le symbole `/synode-mark.png`) reste dans l'historique Git :
- * `git show df67a8c:src/lib/ack-email.ts`.
+ * LA SIGNATURE (30/11/2026) : celle de `signature-email.ts`, la même que
+ * dans Gmail, sous « Cordialement, ». Elle commence par « L'équipe
+ * Synode ». (Retirée du 23/11 au 30/11/2026 ; l'ancienne reste dans
+ * l'historique Git : `git show df67a8c:src/lib/ack-email.ts`.)
  *
  * ⚠ Toute retouche de ce fichier coûte un déploiement, soit 15 crédits
  * Netlify.
  */
 
 import { ctaLabel } from "@/content/cta";
+import { signatureHtml, signatureTexte } from "./signature-email";
 
 const SITE = "https://synode-agency.com";
 
@@ -41,7 +40,6 @@ type Copy = {
   bookingUrl: string;
   reply: string;
   closing: string;
-  team: string;
 };
 
 const COPY: Record<"fr" | "en", Copy> = {
@@ -55,7 +53,6 @@ const COPY: Record<"fr" | "en", Copy> = {
     bookingUrl: `${SITE}/contact#reserver`,
     reply: "Pour compléter votre demande, répondez simplement à cet e-mail.",
     closing: "Cordialement,",
-    team: "L’équipe Synode",
   },
   en: {
     lang: "en",
@@ -67,7 +64,6 @@ const COPY: Record<"fr" | "en", Copy> = {
     bookingUrl: `${SITE}/en/contact#book`,
     reply: "To add anything to your request, simply reply to this email.",
     closing: "Best regards,",
-    team: "The Synode team",
   },
 };
 
@@ -83,7 +79,8 @@ function text(c: Copy): string {
     c.reply,
     "",
     c.closing,
-    c.team,
+    "",
+    signatureTexte(c.lang),
   ].join("\n");
 }
 
@@ -122,7 +119,8 @@ function html(c: Copy): string {
             ${paragraph(c.urgent, 14)}
             ${button}
             ${paragraph(c.reply, 24)}
-            ${paragraph(`${c.closing}<br>${c.team}`, 0)}
+            ${paragraph(c.closing, 16)}
+            ${signatureHtml(c.lang)}
           </td>
         </tr>
       </table>

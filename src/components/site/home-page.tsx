@@ -132,6 +132,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         logo: `${siteUrl}/logo/synode.png`,
         image: `${siteUrl}/logo/synode.png`,
         email: site.email,
+        telephone: site.telephone,
         ...sameAsField,
         description: home.metaDescription,
         address: {

@@ -18,13 +18,15 @@ import { join } from "node:path";
  * ou Contact sortaient sans aperçu. Un fichier image dans le dossier de la
  * page passe, lui, AVANT ses métadonnées : il rétablit l'image.
  *
- * L'IMAGE ELLE-MÊME (27/11/2026, écart du design system) : le titre du
- * hero, sur son fond bleu nuit texturé, avec le logo recomposé, en Manrope
- * et Instrument Serif (`public/og/synode-fr.jpg`, `synode-en.jpg`). Le
- * moteur de dessin de Next (`next/og`) ne sait ni lire ces polices ni
- * faire le grain : elle est dessinée par le navigateur, à partir de la page
- * du site (`docs/design-system/generer-apercus.mjs`, à relancer quand le
- * titre change), et servie telle quelle.
+ * L'IMAGE ELLE-MÊME (30/11/2026, proposition « B » choisie par Antonino) :
+ * le logo recomposé, le surtitre et le titre du hero sur deux lignes à
+ * gauche, en Manrope et Instrument Serif ; à droite, la photo de l'IA
+ * fondue dans le bleu nuit, avec les lueurs et le grain du hero de
+ * l'accueil (`public/og/synode-fr.jpg`, `synode-en.jpg`). Le moteur de
+ * dessin de Next (`next/og`) ne sait ni lire ces polices ni faire le
+ * grain : elle est dessinée par le navigateur
+ * (`docs/design-system/generer-carte-partage.mjs`, local, à relancer quand
+ * le titre change) et servie telle quelle.
  */
 
 const images: Partial<Record<"fr" | "en", Buffer>> = {};

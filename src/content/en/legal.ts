@@ -1,4 +1,5 @@
-import { activityEn, SMART_POLICY, type LegalTexts } from "../legal-shared";
+import { SMART_POLICY, type LegalTexts } from "../legal-shared";
+import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 import type { SiteContent } from "../types";
 
 /** Titres et descriptions des deux pages légales. */
@@ -18,24 +19,24 @@ export const legal = {
  * Voir `../legal-shared.ts` pour les règles d'écriture.
  */
 export const legalTexts: LegalTexts = {
-  updated: "29 November 2026",
+  updated: "30 November 2026",
 
   /* ------------------------------------------------------- Legal notice */
   notice: [
     {
       title: "1. Website publisher and legal status",
       blocks: [
-        `**Synode** is the trading name of an activity hosted within **Productions Associées ASBL** (Smart)${activityEn}. The activity is run by **Killian Schoebben** and **Antonino Lo Bianco**.`,
+        `**Synode** is the trading name of an activity hosted within **Productions Associées ASBL** (Smart). The activity is run by **Killian Schoebben** and **Antonino Lo Bianco**.`,
         "Synode is not a separate company and does not have its own company number. The legal details are those of the organisation that hosts the activity:",
         "**Productions Associées ASBL (Smart)**\nRue Coenraets 72, 1060 Saint-Gilles, Belgium\nCompany number: 0896.755.397\nVAT number: BE 0896.755.397",
-        "**Synode contact details**\nRue des Alcyons 86, 1082 Bruxelles, Belgium\nEmail: {email}",
+        `**Synode contact details**\nRue des Alcyons 86, 1082 Bruxelles, Belgium\nEmail: {email}\nPhone: <<${TELEPHONE}|tel:${TELEPHONE_LIEN}>>`,
         "**People responsible for the website content:** Killian Schoebben and Antonino Lo Bianco.",
       ],
     },
     {
       title: "2. Activity",
       blocks: [
-        "Synode designs artificial intelligence solutions, integrates systems and develops custom software for businesses (B2B).",
+        "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
       ],
     },
     {

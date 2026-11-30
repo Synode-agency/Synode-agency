@@ -17,8 +17,8 @@ import s from "./legal.module.css";
  *   ordinateur) ; à droite, les sections, chacune sous un fin filet.
  *
  * Texte validé le 23/11/2026 (cadre Smart : Productions Associées ASBL). Il
- * vit dans `src/content/{fr,en}/legal.ts`, avec le numéro d'activité Smart
- * (`SMART_ACTIVITY_NUMBER`), affiché seulement une fois connu.
+ * vit dans `src/content/{fr,en}/legal.ts`. Pas de numéro d'activité Smart :
+ * la loi ne l'exige pas, Antonino l'a retiré (29/11/2026).
  */
 export function LegalPage({ locale, kind }: { locale: Locale; kind: "notice" | "privacy" }) {
   const { legal, site } = getContent(locale);

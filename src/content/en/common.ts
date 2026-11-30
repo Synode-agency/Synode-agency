@@ -1,5 +1,6 @@
 import { ROUTES } from "@/lib/routes";
 import { ctaLabel } from "../cta";
+import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 import { services } from "./services";
 import type { SiteContent } from "../types";
 
@@ -20,7 +21,9 @@ const phraseDe = (key: string) => services.items.find((item) => item.key === key
 
 export const site = {
   name: "Synode",
-  email: "contact@synode-agency.com",
+  email: EMAIL,
+  telephone: TELEPHONE,
+  telephoneLien: `tel:${TELEPHONE_LIEN}`,
   agency: "Software development & AI agency in Brussels",
   nav,
   footerNav,

@@ -1,5 +1,6 @@
 import { ROUTES } from "@/lib/routes";
 import { ctaLabel } from "../cta";
+import { EMAIL, TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 import { services } from "./services";
 
 /* Le menu du haut : l'accueil et trois pages, le bouton mène à Contact
@@ -24,7 +25,10 @@ const phraseDe = (key: string) => services.items.find((item) => item.key === key
 
 export const site = {
   name: "Synode",
-  email: "contact@synode-agency.com",
+  email: EMAIL,
+  /* Le téléphone d'Antonino (30/11/2026, `../coordonnees.ts`). */
+  telephone: TELEPHONE,
+  telephoneLien: `tel:${TELEPHONE_LIEN}`,
   /* Comment Synode se présente (décision d'Antonino du 24/11/2026). */
   agency: "Agence de développement logiciel & IA à Bruxelles",
   nav,

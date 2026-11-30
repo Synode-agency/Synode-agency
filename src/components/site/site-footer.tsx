@@ -62,6 +62,10 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
             <a href={`mailto:${site.email}`} className={`${s.link} ${s.mail}`}>
               {site.email}
             </a>
+            {/* Le téléphone d'Antonino, sous l'e-mail (30/11/2026). */}
+            <a href={site.telephoneLien} className={s.link}>
+              {site.telephone}
+            </a>
             {linkedin && (
               <a href={linkedin} className={s.link} target="_blank" rel="noopener noreferrer">
                 LinkedIn

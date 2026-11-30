@@ -39,10 +39,11 @@
    d'Antonino) : la police des mots en couleur, un peu plus grande pour
    tenir face à Manrope ; les autres liens restent en Manrope. (Les liens
    directs de la barre ; « Services » a sa propre règle, dans
-   `services-mega-menu.module.css`.) */
+   `services-mega-menu.module.css`.) 18px depuis le 30/11/2026 (1,1 fois
+   les 14,5px des liens avant, soit 16px, trop petit : demande d'Antonino). */
 .site-header .site-nav > .site-nav-link.is-current {
   font-family: var(--font-accent), Georgia, serif;
-  font-size: calc(14.5px * 1.1);
+  font-size: 18px;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -100,7 +101,7 @@
 }
 
 /* ---- LE LOGO DE SYNODE, RECOMPOSÉ (26/11/2026, demande d'Antonino,
-   `LogoSynode`) : son N (`public/logo/synode-blanc.png`, `synode.png`) entre « SY » et
+   `LogoSynode`) : son N (`public/logo/synode-blanc.png`, `synode-nuit.png`) entre « SY » et
    « ODE » en Manrope 500. Les proportions de son logo d'origine (mesurées
    sur `synode-blanc-blanc.png`), en fonction de la hauteur du N
    (`--logo-h`) :
@@ -116,8 +117,9 @@
      large ; le blanc, un peu plus étroit, y est centré).
    Les marges retirent les blancs de la police à gauche du S et à droite
    du E (et l'espacement après la dernière lettre) : la boîte du logo
-   s'arrête à ses traits. Les lettres prennent la couleur du texte (noir,
-   comme le fichier « bleu-noir », par défaut). ---- */
+   s'arrête à ses traits. Les lettres prennent la couleur du texte (bleu
+   nuit #090F1F par défaut, comme le N `synode-nuit.png` ; en noir avant
+   le 30/11/2026). ---- */
 .logo-mot {
   --logo-h: 32px;
   --logo-ls: 0.3em;
@@ -137,7 +139,7 @@
   line-height: 1;
   letter-spacing: var(--logo-ls);
   white-space: nowrap;
-  color: #000000;
+  color: #090f1f;
 }
 .logo-mot-lettres {
   display: block;
@@ -174,7 +176,7 @@
 }
 /* LES N D'ANTONINO (26/11/2026, `public/logo/`, 1448 × 1086) : le blanc,
    `synode-blanc.png` (remplacé le 27/11/2026), tracé de 200 à 1254 en
-   largeur et de 117 à 1002 en hauteur ; le bleu, `synode.png`, de 179 à 1268 et de 128 à 989. Chaque
+   largeur et de 117 à 1002 en hauteur ; le bleu, `synode.png` (et sa copie en bleu nuit, `synode-nuit.png`), de 179 à 1268 et de 128 à 989. Chaque
    image est placée pour que son tracé prenne toute la hauteur de la boîte
    du N, centré en largeur. */
 .logo-mot-n-blanc {
@@ -188,22 +190,22 @@
   left: -16.44%;
   width: 132.97%;
   height: 126.13%;
-  /* EN NOIR (26/11/2026, demande d'Antonino : plus de bleu foncé sur fond
-     blanc) : le fichier bleu, assombri jusqu'au noir ; sa transparence
-     reste. Partout : la barre sur fond clair et le pied de page. */
-  filter: brightness(0);
+  /* EN BLEU NUIT (30/11/2026, demande d'Antonino ; en noir du 26/11 au
+     30/11) : `synode-nuit.png`, le fichier bleu repeint en #090F1F, le
+     bleu nuit du design system. Partout : la barre sur fond clair et le
+     pied de page. */
 }
 
 /* ---- LE LOGO DE LA BARRE (`LogoEntete`) :
    - En haut de page : tout en blanc, lettres et N.
    - Au défilement : « SY » et « ODE » s'effacent ; le N glisse à la place
      du S en FAISANT UN TOUR SUR LUI-MÊME, puis reste seul : blanc sur un
-     fond sombre, noir sur un fond clair (`data-fond-logo`, mesuré sous le
-     N par `SiteHeader`).
+     fond sombre, bleu nuit #090F1F sur un fond clair (`data-fond-logo`,
+     mesuré sous le N par `SiteHeader` ; noir avant le 30/11/2026).
    - Tout en haut, après un défilement (`.a-defile`) : le N refait son tour
      en regagnant sa place, puis les lettres reviennent.
    - Barre claire (menu « Services ») ou fond clair : lettres et N en
-     noir.
+     bleu nuit #090F1F.
    - Sur téléphone : le N seul, tout le temps (plus bas). ---- */
 .site-header-brand {
   position: relative;
@@ -218,7 +220,7 @@
 }
 .site-header[data-fond-logo="clair"] .logo-entete,
 .site-page .site-header[data-mega] .logo-entete {
-  color: #000000;
+  color: #090f1f;
 }
 .site-header[data-fond-logo="clair"] .logo-entete .logo-mot-n-bleu,
 .site-page .site-header[data-mega] .logo-entete .logo-mot-n-bleu {
@@ -2247,18 +2249,23 @@ main > section.home-hero .studio-hero-copy > p {
   }
   /* LE HERO SUR TÉLÉPHONE, CHOIX D (25/11/2026, sur maquettes) : le titre
      en lignes choisies (les « | » du texte ; depuis le 27/11/2026, trois
-     lignes : « On développe vos / logiciels. L’IA les / rend
-     intelligents. »), et tout le hero aligné à gauche. Un peu plus petit depuis le 27/11/2026 (demande
+     lignes ; depuis le 30/11/2026, quatre : « On construit votre /
+     écosystème numérique. / Connecté, automatisé, / intelligent. »), et
+     tout le hero aligné à gauche. Un peu plus petit depuis le 27/11/2026 (demande
      d'Antonino) : la plus longue ligne remplit 89 % de la colonne (97 %
      avant), 39px sur un iPhone de 390px (42 avant), 66px au plus. (Avant
      le choix D : trois lignes coupées par le navigateur, en 32px.) */
   main > section.home-hero .studio-hero-grid {
     --hero-title-size: min(11cqi, 3.6rem);
   }
-  /* En anglais, la plus longue ligne est « development, AI » (7,3 fois la
-     taille, contre 7 pour « Développement ») : un peu plus petit. */
+  /* LE TITRE DU 30/11/2026, sur quatre lignes : la plus longue,
+     « Connecté, automatisé, » (10 fois la taille) ou « Connected,
+     automated, » (10,6 fois), remplit 93 % de la colonne. */
   main > section.home-hero .studio-hero-grid:lang(en) {
-    --hero-title-size: min(10.5cqi, 3.45rem);
+    --hero-title-size: min(8.8cqi, 2.9rem);
+  }
+  main > section.home-hero .studio-hero-grid:lang(fr) {
+    --hero-title-size: min(9.3cqi, 3rem);
   }
   /* Sur téléphone, le titre et la description ALIGNÉS À GAUCHE
      (27/11/2026, demande d'Antonino ; centrés sur ordinateur). */
@@ -2301,6 +2308,13 @@ main > section.home-hero .studio-hero-copy > p {
 @media (min-width: 768px) {
   main > section.home-hero .studio-hero-grid {
     --hero-title-size: max(2.5rem, min(70px, 5.6cqi, 10vh));
+  }
+  /* LE TITRE FRANÇAIS DU 30/11/2026, plus long (« On construit votre
+     écosystème numérique. », 17,1 fois sa taille) : un peu plus petit, pour
+     que chaque ligne tienne dans la colonne du titre (la largeur moins les
+     deux colonnes de 80px et leurs écarts), 64px au plus. */
+  main > section.home-hero .studio-hero-grid:lang(fr) {
+    --hero-title-size: max(1.9rem, min(64px, calc((100cqi - 160px - 2 * clamp(24px, 3vw, 56px)) / 17.6), 10vh));
   }
   main > section.home-hero .studio-hero-copy {
     grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);

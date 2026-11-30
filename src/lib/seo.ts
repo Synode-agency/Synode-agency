@@ -35,9 +35,10 @@ export const ogBase = (locale: Locale) => ({
  * partage. `route` est l'adresse française de la page (`ROUTES`).
  */
 /**
- * LE FAVICON (27/11/2026, demande d'Antonino) : le N du logo, NOIR quand le
- * navigateur est en thème clair, BLANC en thème sombre (`public/icon.svg`,
- * qui suit `prefers-color-scheme`). Le PNG (le N noir) sert aux navigateurs
+ * LE FAVICON (27/11/2026, demande d'Antonino) : le N du logo, BLEU NUIT
+ * #090F1F quand le navigateur est en thème clair (30/11/2026, comme le
+ * logo ; noir avant), BLANC en thème sombre (`public/icon.svg`, qui suit
+ * `prefers-color-scheme`). Le PNG (le N bleu nuit) sert aux navigateurs
  * sans favicon SVG ; déclaré avant le SVG, avec sa taille, pour que Chrome
  * prenne le SVG. Remplace l'ancien « S » bleu (`app/favicon.ico`,
  * `app/icon.png`).

@@ -10,7 +10,7 @@ import { useEffect, useState, type RefObject } from "react";
  * exactement comme l'horloge d'origine.
  *
  * Deux moteurs, parce que les deux originaux n'avancent pas de la même façon :
- *  - `raf` (CooryDesktopMobile) : requestAnimationFrame, pas borné à 0,1 s,
+ *  - `raf` (l'ancienne CooryDesktopMobile, supprimée le 30/11/2026 ; plus utilisé) : requestAnimationFrame, pas borné à 0,1 s,
  *    nouvel état peint au plus toutes les `paintMs` (30 ms, ≈ 33 images/s) ;
  *  - `interval` (les planches Coory, `planche-frame`) : setInterval toutes
  *    les `everyMs`, pas borné à `maxDt`. Les déplacements fluides viennent des

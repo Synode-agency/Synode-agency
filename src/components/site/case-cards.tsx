@@ -1,75 +1,33 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { NexusVisual } from "@/components/nexus-visual";
-import { CooryDesktopMobile } from "@/components/illustrations";
-import { CASES, ROUTES, getContent, path, type CaseCard, type CaseStatus, type Locale } from "@/content";
+import { NexusShowcase } from "@/components/site/realisations/nexus-showcase";
+import { CooryVisuel } from "@/components/site/realisations/coory-visuel";
+import { CASES, ROUTES, findEtude, path, type CaseCard, type Locale } from "@/content";
 import styles from "./case-cards.module.css";
-
-/* La pastille de chaque état, dans les couleurs du design system. */
-const BADGE: Record<CaseStatus, string> = {
-  live: "badge badge--live",
-  beta: "badge badge--wip",
-  demo: "badge badge--demo",
-};
 
 /* Le visuel de chaque réalisation : ses vrais écrans, animés, avec des
    données d'exemple. Une réalisation sans visuel garde une carte sans
-   image plutôt qu'une image inventée. */
-function visualFor(slug: string, locale: Locale): { node: ReactNode; stage: boolean } | null {
-  if (slug === "nexus") return { node: <NexusVisual locale={locale} />, stage: false };
-  if (slug === "coory") return { node: <CooryDesktopMobile />, stage: true };
+   image plutôt qu'une image inventée.
+   LES MÊMES ILLUSTRATIONS QUE LA PAGE RÉALISATIONS (30/11/2026, demande
+   d'Antonino) : Nexus (`NexusShowcase`, l'ordinateur et le téléphone
+   ensemble, toujours en disposition ordinateur) sur son fond clair, Coory
+   (`CooryVisuel`) sur le bleu nuit, avec le même nom lu par les lecteurs
+   d'écran que dans les cartes de `/realisations`. */
+function visualFor({ slug, name }: CaseCard, locale: Locale): { node: ReactNode; fond: "clair" | "nuit" } | null {
+  const label = findEtude(locale, slug)?.hero.illustration ?? name;
+  if (slug === "nexus") return { node: <NexusShowcase label={label} disposition="ordinateur" />, fond: "clair" };
+  if (slug === "coory") return { node: <CooryVisuel label={label} className={styles.inerte} />, fond: "nuit" };
   return null;
 }
-
-/**
- * LES CARTES DE RÉALISATIONS (brief, 5 : `CaseCard`).
- *
- * Une carte : le visuel, la pastille d'état (En production, Bêta, Démo), le
- * nom, une phrase, la mention éventuelle (« données fictives » pour Nexus)
- * et le lien vers la fiche. Les textes viennent de
- * `src/content/{fr,en}/cases/`.
- */
-export function CaseCards({ locale, heading: Heading = "h3" }: { locale: Locale; heading?: "h2" | "h3" }) {
-  const { site } = getContent(locale);
-  return (
-    <div className={styles.grid}>
-      {CASES[locale].map((item: CaseCard) => {
-        const href = `${path(locale, ROUTES.work)}/${item.slug}`;
-        const visual = visualFor(item.slug, locale);
-        const id = `case-${item.slug}`;
-        return (
-          <article key={item.slug} className={styles.card} aria-labelledby={id}>
-            {visual && (
-              <div className={visual.stage ? `${styles.visual} ${styles.visualStage}` : styles.visual}>
-                {visual.node}
-                <Link className={styles.visualLink} href={href} tabIndex={-1} aria-hidden="true" />
-              </div>
-            )}
-            <div className={styles.content}>
-              <span className={BADGE[item.status]}>{site.caseStatus[item.status]}</span>
-              <Heading id={id} className={styles.title}>{item.name}</Heading>
-              <p className={styles.summary}>{item.summary}</p>
-              {item.note && <p className={styles.note}>{item.note}</p>}
-            </div>
-            <Link className={styles.linkFooter} href={href}>
-              <span>{site.caseLink}</span>
-              <ArrowUpRight aria-hidden />
-            </Link>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
+const FOND = { clair: styles.fondClair, nuit: styles.fondNuit };
 
 /**
  * LES RÉALISATIONS DE L'ACCUEIL (25/11/2026, demande d'Antonino), à la
  * place des cartes : le visuel de chaque produit à gauche, l'un sous
  * l'autre, et à droite son nom (en capitales très espacées) et sa phrase.
  * Ni pastille d'état, ni mention, ni « Découvrir le projet » : le nom et
- * le visuel mènent à la fiche. La page Réalisations garde les cartes
- * (`CaseCards`).
+ * le visuel mènent à la fiche. (Les anciennes cartes, `CaseCards`, sont
+ * supprimées depuis le 30/11/2026 : plus aucune page ne s'en servait.)
  */
 export function CaseShowcase({ locale }: { locale: Locale }) {
   return (
@@ -79,16 +37,12 @@ export function CaseShowcase({ locale }: { locale: Locale }) {
     <div className={styles.showcase} data-rv-groupe="">
       {CASES[locale].map((item: CaseCard) => {
         const href = `${path(locale, ROUTES.work)}/${item.slug}`;
-        const visual = visualFor(item.slug, locale);
+        const visual = visualFor(item, locale);
         const id = `vitrine-${item.slug}`;
         return (
           <article key={item.slug} className={styles.showRow} aria-labelledby={id}>
             {visual && (
-              <div
-                className={[styles.visual, visual.stage ? styles.visualStage : null, styles.showVisual]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
+              <div className={`${styles.showVisual} ${FOND[visual.fond]}`}>
                 {visual.node}
                 <Link className={styles.visualLink} href={href} tabIndex={-1} aria-hidden="true" />
               </div>
