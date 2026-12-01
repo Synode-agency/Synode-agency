@@ -20,6 +20,10 @@ export const organizationAlternateName = "Synode agency";
  */
 export const organizationProfiles: string[] = [
   "https://www.linkedin.com/company/synode-agency/",
+  /* La fiche Google Business Profile « Synode agency » (01/12/2026). Adresse
+     stable par son numéro (cid), qui ne change pas quand la fiche est
+     modifiée, contrairement aux liens courts de partage. */
+  "https://www.google.com/maps?cid=9917984170006258060",
 ];
 
 /** `sameAs` prêt à étaler dans un objet schema.org, ou rien si la liste est vide. */

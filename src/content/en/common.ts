@@ -49,7 +49,7 @@ export const site = {
   footerNavLabel: "Navigation",
   legalLabel: "Legal",
   legalLinks: { notice: "Legal notice", privacy: "Privacy" },
-  copyright: "Synode",
+  copyright: "Synode Agency",
   steps: {
     items: [
       { title: "A 30-min call.", text: "Tell us about one task that wastes your time." },

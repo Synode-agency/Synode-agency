@@ -72,7 +72,10 @@ export const site = {
   footerNavLabel: "Navigation",
   legalLabel: "Informations légales",
   legalLinks: { notice: "Mentions légales", privacy: "Confidentialité" },
-  copyright: "Synode",
+  /* « Synode Agency » en toutes lettres dans le pied de page (01/12/2026) :
+     c'est ce que les gens tapent dans Google, et le seul endroit visible
+     où les deux mots apparaissent ensemble. */
+  copyright: "Synode Agency",
   /* LES TROIS ÉTAPES, les mêmes partout (brief, 6.1 et 6.4) : courtes sur
      l'accueil, détaillées sur À propos. « Gratuit » n'est pas répété ici :
      il est sous le bouton du hero (décision du 24/11/2026). */
