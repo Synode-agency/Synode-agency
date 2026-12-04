@@ -79,7 +79,7 @@ export const home = {
     accents: ["logiciels", "intelligence", "artificielle"],
     /* Les trois photos de l'équipe, de haut en bas de l'escalier
        (décoratives : pas de texte alternatif). */
-    photos: ["/images/approche-equipe.png", "/images/approche-tableau.png", "/images/approche-ecran.png"],
+    photos: ["/images/approche-equipe-ecrans.jpg", "/images/approche-equipe-debout.jpg", "/images/approche-tableau-blanc.jpg"],
   },
 
   services: {

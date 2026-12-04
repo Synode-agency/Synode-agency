@@ -713,11 +713,16 @@ main > section.home-hero > .col:not(.studio-hero-inner) {
    CHAQUE CARTE A LES PROPORTIONS EXACTES DE SA PHOTO (demande d'Antonino :
    recadrées, les photos étaient agrandies et perdaient en qualité) : rien
    n'est rogné ni zoomé. Le bloc garde lui aussi des proportions fixes, pour
-   que l'escalier soit le même à toutes les largeurs. */
+   que l'escalier soit le même à toutes les largeurs.
+   NOUVELLES PHOTOS (04/12/2026, fournies par Antonino) : les deux
+   fondateurs assis devant leurs écrans, debout devant un écran, puis au
+   tableau blanc. Plus hautes que les anciennes : cartes un peu moins
+   larges et bloc un peu plus haut (1 / 0.86 au lieu de 1 / 0.81), pour
+   garder l'escalier sans rien rogner. */
 .approach-trio {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.81;
+  aspect-ratio: 1 / 0.86;
 }
 .approach-ph {
   position: absolute;
@@ -733,22 +738,24 @@ main > section.home-hero > .col:not(.studio-hero-inner) {
   top: 0;
   left: 0;
   z-index: 1;
-  width: 80%;
-  aspect-ratio: 1144 / 444;
+  width: 76%;
+  aspect-ratio: 1600 / 826;
 }
 .approach-ph--2 {
-  top: 27%;
+  /* Assez bas pour laisser voir les deux fondateurs de la première photo
+     (celui de droite était caché). */
+  top: 34%;
   right: 0;
   z-index: 2;
-  width: 62%;
-  aspect-ratio: 536 / 336;
+  width: 52%;
+  aspect-ratio: 796 / 672;
 }
 .approach-ph--3 {
-  top: 58%;
-  left: 4%;
+  top: 55.5%;
+  left: 2%;
   z-index: 3;
-  width: 70%;
-  aspect-ratio: 1132 / 546;
+  width: 50%;
+  aspect-ratio: 798 / 608;
 }
 /* Téléphone : le texte, puis les photos, sans épinglage. */
 @media (max-width: 799px) {
