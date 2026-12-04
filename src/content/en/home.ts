@@ -35,7 +35,7 @@ export const home = {
     label: "Our approach",
     text: "Every company has its own ambitions, needs and way of working. From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your growth.",
     accents: ["software", "artificial", "intelligence"],
-    photos: ["/images/approche-equipe-ecrans.jpg", "/images/approche-equipe-debout.jpg", "/images/approche-tableau-blanc.jpg"],
+    photos: ["/images/approche-equipe-bureau.jpg", "/images/approche-equipe-debout.jpg", "/images/approche-tableau-blanc.jpg"],
   },
 
   services: {

@@ -716,7 +716,8 @@ main > section.home-hero > .col:not(.studio-hero-inner) {
    que l'escalier soit le même à toutes les largeurs.
    NOUVELLES PHOTOS (04/12/2026, fournies par Antonino) : les deux
    fondateurs assis devant leurs écrans, debout devant un écran, puis au
-   tableau blanc. Plus hautes que les anciennes : cartes un peu moins
+   tableau blanc ; la première remplacée le même jour par une prise dans
+   la même pièce que la deuxième (même fond). Plus hautes que les anciennes : cartes un peu moins
    larges et bloc un peu plus haut (1 / 0.86 au lieu de 1 / 0.81), pour
    garder l'escalier sans rien rogner. */
 .approach-trio {
@@ -739,7 +740,7 @@ main > section.home-hero > .col:not(.studio-hero-inner) {
   left: 0;
   z-index: 1;
   width: 76%;
-  aspect-ratio: 1600 / 826;
+  aspect-ratio: 1600 / 809;
 }
 .approach-ph--2 {
   /* Assez bas pour laisser voir les deux fondateurs de la première photo
