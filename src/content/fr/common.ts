@@ -39,6 +39,11 @@ export const site = {
      production. */
   footerTagline: "Logiciel · IA · Systèmes · Web",
   location: "Bruxelles, Belgique",
+  /* LES MENTIONS DEMANDÉES PAR SMART (mail du 04/12/2026, accord
+     d'Antonino le 05/12) : « sur rendez-vous », sous la ville, et la phrase
+     de la structure qui porte l'activité, sous le copyright. */
+  rendezVous: "Sur rendez-vous",
+  entite: "Un projet administré par Productions Associées asbl, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896 755 397. TVA BE 0896 755 397.",
   cta: ctaLabel.fr,
   /* Le bouton de la barre (maquette du 24/11/2026) : « Contact », vers la
      page Contact. Le bouton principal reste dans les pages. */

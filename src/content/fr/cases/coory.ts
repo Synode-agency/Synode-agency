@@ -8,7 +8,7 @@ export const coory = {
   status: "beta",
   summary: "Une plateforme de coaching avec un assistant IA dont le coach valide chaque action.",
   note: "",
-  metaTitle: "Coory · Réalisations · Synode",
+  metaTitle: "Coory · Réalisations · Synode Agency",
   metaDescription: "Coory, conçu par Synode, réunit les sportifs, les programmes, l’agenda et les paiements d’un coach sportif, avec un assistant IA validé par le coach.",
   sector: "Coaching sportif",
   year: "2026",

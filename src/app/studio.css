@@ -134,7 +134,17 @@ body {
   min-width: 0;
   padding-inline: clamp(1.5rem, 4.3vw, 4rem) clamp(0.5rem, 1.5vw, 1.5rem);
 }
-.studio-hero h1 {
+/* ---- LE TITRE DU HERO (04/12/2026, audit SEO) ----
+   Partout, c'est le `h1`. Sur l'accueil seul, le `h1` est le SURTITRE
+   (« Agence de développement logiciel & IA · Bruxelles », qui dit le
+   métier) et le slogan devient un `div.studio-hero-titre` (`kickerIsH1`
+   dans `PageHero`). Les règles du titre écrivent donc :
+     :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre))
+   le surtitre exclu, le slogan de l'accueil inclus, et la MÊME
+   spécificité qu'un simple `h1` (les `:where` ne comptent pas) : l'ordre
+   des règles entre elles ne bouge pas. Pour un enfant du titre, la forme
+   courte suffit : :is(h1, div:where(.studio-hero-titre)). ---- */
+.studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
   width: 100%;
   max-width: 30ch;
   margin-inline: auto;
@@ -170,7 +180,7 @@ main > .band#top .lede-title {
    place, sinon le titre remonterait et passerait à son tour sous la
    barre. ---- */
 
-.studio-hero h1 > span {
+.studio-hero :is(h1, div:where(.studio-hero-titre)) > span {
   display: inline;
   color: var(--brand);
 }
@@ -180,7 +190,7 @@ main > .band#top .lede-title {
    du titre, et ce sont les `.title-accent` à l'intérieur qui portent le
    bleu. Elles sont atteintes par un sélecteur de descendance, qui traverse
    l'enveloppe. ---- */
-.studio-hero h1 > :is(.only-mobile, .only-desktop) {
+.studio-hero :is(h1, div:where(.studio-hero-titre)) > :is(.only-mobile, .only-desktop) {
   color: inherit;
 }
 /* ⚠ ET LEUR AFFICHAGE, ici aussi, pour une raison de spécificité.
@@ -192,24 +202,24 @@ main > .band#top .lede-title {
    C'est le même piège que la grille des heros et que les CTA, et c'est
    toujours le même remède : quand une règle de composant vise déjà un
    élément, une classe utilitaire seule ne la déloge pas. */
-.studio-hero h1 > .only-desktop {
+.studio-hero :is(h1, div:where(.studio-hero-titre)) > .only-desktop {
   display: none;
 }
-.studio-hero h1 > .only-mobile {
+.studio-hero :is(h1, div:where(.studio-hero-titre)) > .only-mobile {
   display: inline;
 }
 @media (min-width: 768px) {
-  .studio-hero h1 > .only-desktop {
+  .studio-hero :is(h1, div:where(.studio-hero-titre)) > .only-desktop {
     display: inline;
   }
-  .studio-hero h1 > .only-mobile {
+  .studio-hero :is(h1, div:where(.studio-hero-titre)) > .only-mobile {
     display: none;
   }
 }
-.studio-hero h1 .title-accent {
+.studio-hero :is(h1, div:where(.studio-hero-titre)) .title-accent {
   color: var(--brand);
 }
-.home-hero-dark h1 .title-accent {
+.home-hero-dark :is(h1, div:where(.studio-hero-titre)) .title-accent {
   color: var(--dark-accent);
 }
 .studio-hero-copy > p {
@@ -321,7 +331,7 @@ main > .band#top .lede-title {
   .studio-hero-grid {
     gap: 2rem;
   }
-  .studio-hero h1,
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
   main > .band#top .lede-title {
     font-size: clamp(2.8rem, 6vw, 4rem);
   }
@@ -345,7 +355,7 @@ main > .band#top .lede-title {
   .studio-hero-copy {
     padding-inline: 0;
   }
-  .studio-hero h1,
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
   main > .band#top .lede-title {
     font-size: clamp(2.5rem, 8.5vw, 3.5rem);
     max-width: none;
@@ -645,7 +655,7 @@ footer.band--white .wordmark-type {
   }
 }
 @media (min-width: 960px) and (max-width: 1700px) {
-  .studio-hero h1,
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
   main > .band#top .lede-title {
     font-size: clamp(2.75rem, 4.3vw, 3.75rem);
     line-height: 1.04;
@@ -725,7 +735,7 @@ footer.band--white .wordmark-type {
 .home-hero-dark {
   background: var(--surface-dark);
 }
-.home-hero-dark h1 > span {
+.home-hero-dark :is(h1, div:where(.studio-hero-titre)) > span {
   color: var(--dark-accent);
 }
 /* Le bouton principal des heros sombres reprend le bleu des mots peints.
@@ -1128,7 +1138,7 @@ footer.band--white .wordmark-type {
   grid-template-columns: minmax(0, 1fr);
 }
 /* Le titre tient dans sa colonne : ni centré, ni débordant sur la droite. */
-.page-hero--inner h1 {
+.page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
   max-width: 100%;
   margin-inline: 0;
   font-size: clamp(2.1rem, 3.2vw, 3rem);
@@ -1171,7 +1181,7 @@ footer.band--white .wordmark-type {
   .page-hero--inner .studio-hero-grid {
     gap: 2.75rem;
   }
-  .page-hero--inner h1 {
+  .page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     font-size: clamp(2rem, 7.5vw, 2.6rem);
   }
 }
@@ -1192,7 +1202,7 @@ footer.band--white .wordmark-type {
    tient aussi bien sur un fond clair que sur un fond sombre.
    La règle ne vise pas `.lede-title` : tous les titres ne passent pas par
    `Lede`, et celui des résultats recherchés est un `h2` nu. */
-:is(h1, h2, h3) .title-accent {
+:is(h1, h2, h3, div:where(.studio-hero-titre)) .title-accent {
   color: var(--brand);
 }
 
@@ -1241,7 +1251,7 @@ footer.band--white .wordmark-type {
    redéfini et y tomberait à 1,6:1 : on reprend le bleu clair déjà utilisé
    pour les mots peints du hero. Les boutons gardent `--brand`, donc leur
    fond ne bouge pas. */
-.home-dark-band :is(h1, h2, h3) .title-accent {
+.home-dark-band :is(h1, h2, h3, div:where(.studio-hero-titre)) .title-accent {
   color: var(--dark-accent);
 }
 
@@ -3042,7 +3052,7 @@ main > .band:is(
    ===================================================================== */
 @media (max-width: 760px) {
   /* Hero : le visuel animé reste intact dans la seconde colonne. */
-  .home-page-hero h1,
+  .home-page-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
   .home-page-hero .studio-hero-copy,
   .home-page-hero .studio-hero-copy > p,
   .home-page-hero .hero-reassurance {
@@ -3317,8 +3327,8 @@ main > .band#tarification > .col > .lede {
     margin-inline: 0;
     text-align: left;
   }
-  .page-hero--inner h1,
-  .studio-hero h1 {
+  .page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     text-align: left;
   }
   /* ⚠ `align-items` autant que `justify-content` : sous 400px, une règle
@@ -3450,7 +3460,7 @@ main > .band#tarification > .col > .lede {
   /* ---- Les titres éditoriaux. Les titres INTERNES aux composants — cadres
      animés, maquettes, cards de projet — gardent les leurs : ils sont
      dimensionnés avec leur dessin, pas avec la page. ---- */
-  .studio-hero h1,
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)),
   main > .band h1 {
     font-size: 36px;
     font-weight: 500;
@@ -3843,7 +3853,7 @@ main > .band#tarification > .col > .lede {
     display: block;
     margin-bottom: 25px;
   }
-  .studio-hero h1 {
+  .studio-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     margin-bottom: 25px;
   }
   .studio-hero .studio-hero-copy > p {
@@ -4395,7 +4405,7 @@ main > section.page-hero--centre .studio-hero-kicker {
   align-self: center;
   text-align: center;
 }
-main > section.page-hero--centre h1 {
+main > section.page-hero--centre :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
   max-width: 30ch;
   margin-inline: auto;
   text-align: center;
@@ -4461,25 +4471,25 @@ main > .band#top.work-detail-hero--centre > .col > [class*="demoAccess"] {
    même chaîne que le titre de l'accueil, dans le même ordre :
    au-delà de 1700px, puis 960-1700, 901-959, et 36px sous 900px
    (voir `.studio-hero h1` et ses quatre reprises plus haut). */
-main > section.page-hero--inner h1 {
+main > section.page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
   font-size: clamp(2.85rem, 4.6vw, 4.4rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.055em;
 }
 @media (max-width: 1023px) {
-  main > section.page-hero--inner h1 {
+  main > section.page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     font-size: clamp(2.8rem, 6vw, 4rem);
   }
 }
 @media (min-width: 960px) and (max-width: 1700px) {
-  main > section.page-hero--inner h1 {
+  main > section.page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     font-size: clamp(2.75rem, 4.3vw, 3.75rem);
     line-height: 1.04;
   }
 }
 @media (max-width: 900px) {
-  main > section.page-hero--inner h1 {
+  main > section.page-hero--inner :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     font-size: 36px;
     line-height: 1.14;
     letter-spacing: -0.8px;
@@ -4491,7 +4501,7 @@ main > section.page-hero--inner h1 {
    le plus long du site : à 36px il prenait 4 lignes, à 32px il en prend 3,
    comme les titres des autres pages (demande d'Antonino du 23/11/2026). */
 @media (max-width: 900px) {
-  main > section.home-page-hero h1 {
+  main > section.home-page-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     font-size: 32px;
     letter-spacing: -0.7px;
   }
@@ -4557,7 +4567,7 @@ main > .band#top.work-detail-hero--centre .lede-text {
     gap: 1.4rem;
     padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(3rem, 5vw, 4.5rem);
   }
-  main > section.home-page-hero h1 {
+  main > section.home-page-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     margin-block: 0;
   }
 

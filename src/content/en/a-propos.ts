@@ -6,7 +6,7 @@ import type { PageAPropos } from "../a-propos-types";
  */
 export const aPropos: PageAPropos = {
   meta: {
-    title: "About · Software development & AI in Brussels · Synode",
+    title: "About · Software development & AI in Brussels · Synode Agency",
     description:
       "Synode is a software development and AI agency founded in Brussels in 2026 by two developers. We design, build and maintain every solution ourselves.",
   },

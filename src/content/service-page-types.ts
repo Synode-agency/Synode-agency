@@ -47,6 +47,23 @@ export type SectionListe = {
   }[];
   /** Une ligne sous la liste (« Toujours inclus… »). */
   note?: string;
+  /** LES EXEMPLES SOUS LA LISTE (04/12/2026, audit SEO, choix « A »
+   *  d'Antonino) : un petit titre, le lien vers toutes les réalisations,
+   *  puis une ligne par exemple, qui mène à son étude de cas (`nexus`,
+   *  `coory`) ou aux sites clients de la page Réalisations (`sites`).
+   *  Aucun sur la page Intégration tant qu'aucune étude de cas ne montre
+   *  une intégration. */
+  exemples?: {
+    titre: string;
+    tout: string;
+    items: readonly {
+      nom: string;
+      categorie: string;
+      texte: string;
+      lien: string;
+      cible: "nexus" | "coory" | "sites";
+    }[];
+  };
 };
 
 /** Un texte qui s'éclaire mot par mot au défilement. */
@@ -193,8 +210,11 @@ export type ServicePageContent = {
   hero: {
     /** Le fil d'Ariane : « Services », puis le nom du service. */
     ariane: { libelle: string; services: string; nom: string };
-    /** Le titre, sur deux lignes. */
-    lignes: readonly [Accentue, Accentue];
+    /** LE TITRE (05/12/2026, demande d'Antonino) : DEUX lignes sur
+     *  ordinateur (les deux tableaux), aussi larges que le hero ; chacune
+     *  découpée en lignes de téléphone et de tablette (leurs éléments),
+     *  celles du 04/12/2026 (audit SEO : il nomme le service). */
+    lignes: readonly [readonly Accentue[], readonly Accentue[]];
     texte: string;
     photo: string;
     /** Le point de la photo gardé au recadrage. */

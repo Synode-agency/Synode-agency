@@ -19,6 +19,7 @@ import type { Locale } from "@/lib/routes";
 export function Hero({
   locale,
   eyebrow,
+  eyebrowIsH1 = false,
   title,
   subtitle,
   primaryCta = false,
@@ -34,6 +35,8 @@ export function Hero({
 }: {
   locale: Locale;
   eyebrow?: ReactNode;
+  /** Le surtitre devient le `h1` de la page (l'accueil, voir `PageHero`). */
+  eyebrowIsH1?: boolean;
   title: ReactNode;
   subtitle?: ReactNode;
   primaryCta?: boolean;
@@ -51,7 +54,7 @@ export function Hero({
   children?: ReactNode;
 }) {
   return (
-    <PageHero layout={layout} kicker={eyebrow} title={title} aside={aside} strip={strip} fond={fond} className={className}>
+    <PageHero layout={layout} kicker={eyebrow} kickerIsH1={eyebrowIsH1} title={title} aside={aside} strip={strip} fond={fond} className={className}>
       {subtitle ? <p>{subtitle}</p> : null}
       {primaryCta || secondaryLink ? (
         <div className="btn-row hero-actions">

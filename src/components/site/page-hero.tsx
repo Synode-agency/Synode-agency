@@ -65,6 +65,13 @@ function estTexteDuHero(node: ReactNode) {
  * comme pour un moteur de recherche. Sur ordinateur, il est masqué partout,
  * comme sur Cas d'usage.
  *
+ * `kickerIsH1` (l'accueil seul, 04/12/2026, audit SEO) fait du surtitre
+ * le `h1` : « Agence de développement logiciel & IA · Bruxelles » dit le
+ * métier, le slogan ne le dit pas. Le slogan passe alors dans un
+ * `div.studio-hero-titre`, que les feuilles de style traitent comme le
+ * titre (voir « LE TITRE DU HERO » dans `studio.css`) : à l'écran,
+ * rien ne change.
+ *
  * `kickerMobileOnly` le réserve au téléphone dès 761px. Cinq pages s'en
  * servent (l'accueil, Solutions, Cas d'usage, Réalisations et Contact) pour
  * situer la page au-dessus du titre là où il n'y a plus de barre de
@@ -80,6 +87,7 @@ export function PageHero({
   id = "top",
   layout = "inner",
   kicker,
+  kickerIsH1 = false,
   kickerMobileOnly = false,
   title,
   aside,
@@ -93,6 +101,8 @@ export function PageHero({
   /* Un `ReactNode` et non une chaîne : les surtitres des pages services
      passent par `renderLines`, qui y pose les coupes de téléphone. */
   kicker?: ReactNode;
+  /** Le surtitre devient le `h1`, le titre un `div` (l'accueil seul). */
+  kickerIsH1?: boolean;
   kickerMobileOnly?: boolean;
   title: ReactNode;
   aside?: ReactNode;
@@ -107,7 +117,10 @@ export function PageHero({
   const kickerClass = ["studio-hero-kicker", kickerMobileOnly ? "studio-hero-kicker--mobile" : null]
     .filter(Boolean)
     .join(" ");
-  const kickerNode = kicker ? <span className={kickerClass}>{kicker}</span> : null;
+  const enTitre = kickerIsH1 && Boolean(kicker);
+  const KickerTag = enTitre ? "h1" : "span";
+  const kickerNode = kicker ? <KickerTag className={kickerClass}>{kicker}</KickerTag> : null;
+  const titleNode = enTitre ? <div className="studio-hero-titre">{title}</div> : <h1>{title}</h1>;
   const shell = ["studio-hero", "home-dark-band", "home-hero-dark", layout === "inner" ? "page-hero--inner" : null, avecAside ? null : "page-hero--centre", className]
     .filter(Boolean)
     .join(" ");
@@ -120,7 +133,7 @@ export function PageHero({
         {layout === "feature" ? (
           <>
             {kickerNode}
-            <h1>{title}</h1>
+            {titleNode}
             <div className={grid}>
               <div className="studio-hero-copy">{texte}</div>
               {aside}
@@ -130,7 +143,7 @@ export function PageHero({
           <div className={grid}>
             <div className="studio-hero-copy">
               {kickerNode}
-              <h1>{title}</h1>
+              {titleNode}
               {texte}
             </div>
             {aside}

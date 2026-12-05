@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState, type RefObject } from "react";
 import { jakartaFont } from "@/lib/polices";
+import { ApercuVisuel, signalerPret, usePremierGeste } from "./apercu-visuel";
 import s from "./coory-visuel.module.css";
 
 /**
@@ -32,6 +33,11 @@ import s from "./coory-visuel.module.css";
  * Rendu côté serveur à t = 21,5 s (programme créé, tâche ajoutée) : c'est
  * l'image qu'on voit sans JavaScript, et celle qui reste sous
  * `prefers-reduced-motion`.
+ *
+ * AVEC `apercu` (l'accueil et `/realisations`, 05/12/2026, audit SEO) : le
+ * serveur ne rend que la racine et l'image fixe de cet instant ; la scène
+ * ne se monte qu'au premier geste du visiteur (voir `apercu-visuel.tsx`),
+ * et Google ne lit plus son texte comme celui de la page.
  */
 
 const L = 26;
@@ -830,6 +836,7 @@ export function CooryVisuel({
   label,
   className,
   adaptable = false,
+  apercu,
 }: {
   label: string;
   className?: string;
@@ -837,13 +844,32 @@ export function CooryVisuel({
    *  l'étude de cas, 29/11/2026) ; sans, la scène reste telle quelle (les
    *  cartes de `/realisations`). */
   adaptable?: boolean;
+  /** La description de l'image fixe montrée avant l'animation (la
+   *  façade) ; sans, la scène est rendue tout de suite, dès le serveur. */
+  apercu?: string;
 }) {
   const racine = useRef<HTMLDivElement>(null);
+  const geste = usePremierGeste();
+  const anime = !apercu || geste;
+  const [pret, setPret] = useState(false);
+  return (
+    <div ref={racine} role="img" aria-label={label} className={[s.racine, adaptable ? s.adaptable : null, jakartaFont.variable, className].filter(Boolean).join(" ")}>
+      {anime ? <Scene racine={racine} onPret={apercu ? setPret : undefined} /> : null}
+      {apercu ? <ApercuVisuel visuel="coory" alt={apercu} pret={pret} /> : null}
+    </div>
+  );
+}
+
+/** La scène animée, dans la racine de `CooryVisuel`. */
+function Scene({ racine, onPret }: { racine: RefObject<HTMLDivElement | null>; onPret?: (v: boolean) => void }) {
   const scene = useRef<HTMLDivElement>(null);
   const pointeur = useRef<HTMLDivElement>(null);
   const doigt = useRef<HTMLDivElement>(null);
   /* Le premier rendu du navigateur doit être celui du serveur : 21,5 s. */
   const [v, setV] = useState<Dessin>(DESSIN_FIGE);
+
+  /* Avec une image fixe : elle s'efface une fois la scène peinte. */
+  useEffect(() => (onPret ? signalerPret(onPret) : undefined), [onPret]);
 
   /* L'ÉCHELLE : la feuille de style la donne déjà (voir `.scene`) ; on
      pose ici la même valeur, mesurée, pour les navigateurs qui ne
@@ -859,7 +885,7 @@ export function CooryVisuel({
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [racine]);
 
   /* L'HORLOGE, comme celle de l'original : requestAnimationFrame, pas
      borné à 0,1 s (un onglet repris ne fait pas sauter l'histoire), un
@@ -958,102 +984,100 @@ export function CooryVisuel({
       io.disconnect();
       reduit.removeEventListener("change", surPreference);
     };
-  }, []);
+  }, [racine]);
 
   return (
-    <div ref={racine} role="img" aria-label={label} className={[s.racine, adaptable ? s.adaptable : null, jakartaFont.variable, className].filter(Boolean).join(" ")}>
-      <div ref={scene} className={s.scene} aria-hidden="true">
-        <div className={s.bureau}>
-          <div className={s.ecran}>
-            <div className={s.barre}>
-              <span className={s.feu} />
-              <span className={s.feu} />
-              <span className={s.feu} />
-              <span className={s.adresse}>app.coory.be/coach/{v.path}</span>
-            </div>
-            <Menu nav={v.nav} />
-            <div className={s.contenu}>
-              {v.isDash && <TableauDeBord upcoming={v.upcoming} />}
-              {v.isAgenda && <Agenda nsBg={v.nsBg} agOp={v.agOp} days={v.days} hours={v.hours} cols={v.cols} />}
-              {v.isTasks && (
-                <Taches
-                  tkOp={v.tkOp}
-                  tiles={v.tiles}
-                  lists={v.lists}
-                  liShow={v.liShow}
-                  liText={v.liText}
-                  liC={v.liC}
-                  liCaret={v.liCaret}
-                  tCount={v.tCount}
-                  tasks={v.tasks}
-                  ntText={v.ntText}
-                  ntC={v.ntC}
-                  ntCaret={v.ntCaret}
-                />
-              )}
-            </div>
-            <div className={s.voile} style={{ opacity: v.mDim }} />
-            <Modale
-              mOp={v.mOp}
-              mTf={v.mTf}
-              dTitle={v.dTitle}
-              dTitleC={v.dTitleC}
-              dTitleB={v.dTitleB}
-              dCaret={v.dCaret}
-              mFields={v.mFields}
-              dCreateBg={v.dCreateBg}
-              dCreateTf={v.dCreateTf}
-            />
-            {/* Rendu par React une seule fois, à 21,5 s : ensuite, c'est
-                l'horloge qui le déplace (`afficher`). */}
-            <div ref={pointeur} className={s.pointeur} style={{ transform: POINTEUR_FIGE }}>
-              <svg width="18" height="22" viewBox="0 0 18 22" className={s.pointeurDessin}>
-                <path d="M1 1l15 9.5-6.6 1.4 3.9 7.4-2.8 1.5-3.9-7.5L1 18z" fill="#16161F" stroke="#FFFFFF" strokeWidth="1.4" strokeLinejoin="round" />
-              </svg>
-            </div>
+    <div ref={scene} className={s.scene} aria-hidden="true">
+      <div className={s.bureau}>
+        <div className={s.ecran}>
+          <div className={s.barre}>
+            <span className={s.feu} />
+            <span className={s.feu} />
+            <span className={s.feu} />
+            <span className={s.adresse}>app.coory.be/coach/{v.path}</span>
+          </div>
+          <Menu nav={v.nav} />
+          <div className={s.contenu}>
+            {v.isDash && <TableauDeBord upcoming={v.upcoming} />}
+            {v.isAgenda && <Agenda nsBg={v.nsBg} agOp={v.agOp} days={v.days} hours={v.hours} cols={v.cols} />}
+            {v.isTasks && (
+              <Taches
+                tkOp={v.tkOp}
+                tiles={v.tiles}
+                lists={v.lists}
+                liShow={v.liShow}
+                liText={v.liText}
+                liC={v.liC}
+                liCaret={v.liCaret}
+                tCount={v.tCount}
+                tasks={v.tasks}
+                ntText={v.ntText}
+                ntC={v.ntC}
+                ntCaret={v.ntCaret}
+              />
+            )}
+          </div>
+          <div className={s.voile} style={{ opacity: v.mDim }} />
+          <Modale
+            mOp={v.mOp}
+            mTf={v.mTf}
+            dTitle={v.dTitle}
+            dTitleC={v.dTitleC}
+            dTitleB={v.dTitleB}
+            dCaret={v.dCaret}
+            mFields={v.mFields}
+            dCreateBg={v.dCreateBg}
+            dCreateTf={v.dCreateTf}
+          />
+          {/* Rendu par React une seule fois, à 21,5 s : ensuite, c'est
+              l'horloge qui le déplace (`afficher`). */}
+          <div ref={pointeur} className={s.pointeur} style={{ transform: POINTEUR_FIGE }}>
+            <svg width="18" height="22" viewBox="0 0 18 22" className={s.pointeurDessin}>
+              <path d="M1 1l15 9.5-6.6 1.4 3.9 7.4-2.8 1.5-3.9-7.5L1 18z" fill="#16161F" stroke="#FFFFFF" strokeWidth="1.4" strokeLinejoin="round" />
+            </svg>
           </div>
         </div>
+      </div>
 
-        <div className={s.telephone}>
-          <EnTeteTel burgerTf={v.burgerTf} pTitle={v.pTitle} />
-          <AccueilTel dashOp={v.dashOp} />
-          <ComptaTel comptaOp={v.comptaOp} result={v.result} resC={v.resC} gained={v.gained} week={v.week} bars={v.bars} />
-          <div className={s.plus} style={{ transform: v.fabTf }}>
-            +
-          </div>
-          <MenuTel menuOp={v.menuOp} menuTf={v.menuTf} pmenu={v.pmenu} />
-          <div className={s.assistant} style={{ opacity: v.aiOp, transform: v.aiTf }}>
-            <div className={s.assistantVide} style={{ opacity: v.aiEmpty }}>
-              <div className={s.assistantIcone}>✦</div>
-              <div className={s.assistantQuestion}>Que veux-tu préparer ?</div>
-              <div className={s.assistantAide}>Programmes, séances, relances…</div>
-            </div>
-            <div className={s.bulle} style={{ opacity: v.ubOp, transform: v.ubTf }}>
-              {UP}
-            </div>
-            <div className={s.reflexion} style={{ opacity: v.thOp }}>
-              <span className={s.points}>{v.dots}</span>
-              Coory prépare le programme
-            </div>
-            <CarteProgramme cardOp={v.cardOp} cardTf={v.cardTf} blocs={v.blocs} infoOp={v.infoOp} cpBg={v.cpBg} cpText={v.cpText} cpTf={v.cpTf} />
-            <div className={s.composeur} style={{ border: `1px solid ${v.cmpB}`, color: v.cmpC }}>
-              <span>
-                {v.cmpText}
-                <span className={s.caretComposeur} style={{ opacity: v.cmpCaret }} />
-              </span>
-              <span className={s.envoyer}>↑</span>
-            </div>
-          </div>
-          <div className={s.voile} style={{ opacity: v.pDim }} />
-          <FeuilleAjouter s1Tf={v.s1Tf} npBg={v.npBg} />
-          <FeuillePaiement s2Tf={v.s2Tf} amt={v.amt} amtC={v.amtC} amtB={v.amtB} pCaret={v.pCaret} saveBg={v.saveBg} saveTf={v.saveTf} />
-          <div className={s.toast} style={{ opacity: v.toastOp, marginTop: v.toastMt }}>
-            <span className={s.toastCoche}>✓</span>
-            Paiement enregistré
-          </div>
-          {/* Comme le pointeur : position par l'horloge, opacité par React. */}
-          <div ref={doigt} className={s.doigt} style={{ transform: DOIGT_FIGE, opacity: v.tapOp }} />
+      <div className={s.telephone}>
+        <EnTeteTel burgerTf={v.burgerTf} pTitle={v.pTitle} />
+        <AccueilTel dashOp={v.dashOp} />
+        <ComptaTel comptaOp={v.comptaOp} result={v.result} resC={v.resC} gained={v.gained} week={v.week} bars={v.bars} />
+        <div className={s.plus} style={{ transform: v.fabTf }}>
+          +
         </div>
+        <MenuTel menuOp={v.menuOp} menuTf={v.menuTf} pmenu={v.pmenu} />
+        <div className={s.assistant} style={{ opacity: v.aiOp, transform: v.aiTf }}>
+          <div className={s.assistantVide} style={{ opacity: v.aiEmpty }}>
+            <div className={s.assistantIcone}>✦</div>
+            <div className={s.assistantQuestion}>Que veux-tu préparer ?</div>
+            <div className={s.assistantAide}>Programmes, séances, relances…</div>
+          </div>
+          <div className={s.bulle} style={{ opacity: v.ubOp, transform: v.ubTf }}>
+            {UP}
+          </div>
+          <div className={s.reflexion} style={{ opacity: v.thOp }}>
+            <span className={s.points}>{v.dots}</span>
+            Coory prépare le programme
+          </div>
+          <CarteProgramme cardOp={v.cardOp} cardTf={v.cardTf} blocs={v.blocs} infoOp={v.infoOp} cpBg={v.cpBg} cpText={v.cpText} cpTf={v.cpTf} />
+          <div className={s.composeur} style={{ border: `1px solid ${v.cmpB}`, color: v.cmpC }}>
+            <span>
+              {v.cmpText}
+              <span className={s.caretComposeur} style={{ opacity: v.cmpCaret }} />
+            </span>
+            <span className={s.envoyer}>↑</span>
+          </div>
+        </div>
+        <div className={s.voile} style={{ opacity: v.pDim }} />
+        <FeuilleAjouter s1Tf={v.s1Tf} npBg={v.npBg} />
+        <FeuillePaiement s2Tf={v.s2Tf} amt={v.amt} amtC={v.amtC} amtB={v.amtB} pCaret={v.pCaret} saveBg={v.saveBg} saveTf={v.saveTf} />
+        <div className={s.toast} style={{ opacity: v.toastOp, marginTop: v.toastMt }}>
+          <span className={s.toastCoche}>✓</span>
+          Paiement enregistré
+        </div>
+        {/* Comme le pointeur : position par l'horloge, opacité par React. */}
+        <div ref={doigt} className={s.doigt} style={{ transform: DOIGT_FIGE, opacity: v.tapOp }} />
       </div>
     </div>
   );

@@ -9,7 +9,7 @@
  * deviennent nos données ? »).
  */
 export const services = {
-  metaTitle: "Services · Logiciels, IA, intégrations, sites web · Synode",
+  metaTitle: "Services · Logiciels, IA, intégrations, sites web · Synode Agency",
   metaDescription:
     "Logiciels sur mesure, IA et automatisation, intégrations, sites web et applications mobiles : quatre services, des indépendants aux grandes entreprises.",
 

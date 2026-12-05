@@ -8,12 +8,12 @@ import type { ServicePageContent } from "../../service-page-types";
  */
 export const ia = {
   key: "ai",
-  metaTitle: "Intelligence artificielle et automatisation · Synode",
+  metaTitle: "Agents IA et automatisation à Bruxelles · Synode Agency",
   metaDescription:
     "Des agents IA branchés sur vos outils et vos documents, testés sur vos vrais dossiers. Vous décidez de ce qu’ils font seuls. Appel gratuit de 30 min.",
   hero: {
     ariane: { libelle: "Fil d’Ariane", services: "Services", nom: "Intelligence artificielle & automatisation" },
-    lignes: ["L’IA au travail", "sur *vos vrais dossiers.*"],
+    lignes: [["Agents IA", "et automatisation :"], ["l’IA au travail", "sur *vos vrais dossiers.*"]],
     texte:
       "Des agents IA branchés sur vos outils et vos documents. Ils préparent, trient et répondent, et c’est vous qui décidez de ce qu’ils peuvent faire seuls.",
     photo: "/images/services/service-ia.webp",
@@ -64,6 +64,26 @@ export const ia = {
           pour: ["Pour", "toutes les équipes qui veulent s’y mettre"],
         },
       ],
+      exemples: {
+        titre: "Exemples",
+        tout: "Toutes nos réalisations",
+        items: [
+          {
+            nom: "Nexus",
+            categorie: "Notre outil interne · Prospection B2B",
+            texte: "L’IA repère et qualifie les entreprises, puis prépare un premier message. Chaque envoi est validé par une personne.",
+            lien: "Voir l’étude de cas Nexus",
+            cible: "nexus",
+          },
+          {
+            nom: "Coory",
+            categorie: "Plateforme · Espace coach",
+            texte: "L’assistant IA prépare séances, programmes et tâches à partir d’une simple demande, et le coach valide.",
+            lien: "Voir l’étude de cas Coory",
+            cible: "coory",
+          },
+        ],
+      },
     },
     {
       type: "onglets",

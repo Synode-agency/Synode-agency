@@ -8,7 +8,7 @@ export const coory = {
   /* Coory n'existe qu'en français : le lecteur anglophone doit le savoir
      avant de cliquer (lot 8 de l'audit du 23/11/2026). */
   note: "Available in French only",
-  metaTitle: "Coory · Work · Synode",
+  metaTitle: "Coory · Work · Synode Agency",
   metaDescription: "Coory, built by Synode, brings together a sports coach’s athletes, programmes, calendar and payments, with an AI assistant whose actions the coach approves.",
   sector: "Sports coaching",
   year: "2026",

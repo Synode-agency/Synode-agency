@@ -3,12 +3,12 @@ import type { ServicePageContent } from "../../service-page-types";
 /** THE “SOFTWARE DEVELOPMENT” PAGE (`/en/services/software`), the English version of `fr/service-pages/logiciel.ts`. */
 export const software = {
   key: "software",
-  metaTitle: "Custom software development · Synode",
+  metaTitle: "Software development in Brussels · Synode Agency",
   metaDescription:
     "Whether it’s an internal tool, a client portal or a SaaS platform, Synode builds the software you have in mind: robust, secure and made to last. Free 30-min call.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Software development" },
-    lignes: ["Software designed", "for *the people who use it.*"],
+    lignes: [["Software designed"], ["for *the people who use it.*"]],
     texte:
       "Internal tools, portals and SaaS platforms for your team, your clients or a whole market. We build the software you have in mind: robust, secure and made to last.",
     photo: "/images/services/service-logiciel.webp",
@@ -66,6 +66,26 @@ export const software = {
           pour: ["For", "those who don’t want to start from scratch"],
         },
       ],
+      exemples: {
+        titre: "Examples",
+        tout: "All our work",
+        items: [
+          {
+            nom: "Coory",
+            categorie: "Platform · Coach workspace",
+            texte: "The platform we’re building for GLB Coaching: athletes, programmes, calendar and payments, in one place.",
+            lien: "Read the Coory case study",
+            cible: "coory",
+          },
+          {
+            nom: "Nexus",
+            categorie: "Our in-house tool · B2B prospecting",
+            texte: "Our own prospecting software, built around the way we work, from finding companies to the first contact.",
+            lien: "Read the Nexus case study",
+            cible: "nexus",
+          },
+        ],
+      },
     },
     {
       type: "conseil",

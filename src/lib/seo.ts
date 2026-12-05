@@ -6,14 +6,18 @@ import { path, type Locale } from "@/lib/routes";
  * liens entre langues et cartes de partage (l'aperçu qui s'affiche quand on
  * envoie un lien par WhatsApp, par message, sur LinkedIn…).
  *
- * Décision du 24/11/2026 : le nom de l'agence est « Synode ».
- * `synode-agency.com` n'est que le domaine. « Synode agency » reste comme
- * autre nom dans les données structurées (`organization.ts`), et « Synode
- * Agency » est écrit dans le pied de page depuis le 01/12/2026.
+ * « SYNODE AGENCY » PARTOUT (05/12/2026, décision d'Antonino) : c'est ce
+ * que les gens tapent, le nom de la fiche Google et de la page LinkedIn.
+ * Avec « Synode » seul, Google ne trouvait pas le site pour « Synode Agency »
+ * (Synode.AI, au Canada, prend la place) et affichait « synode-agency.com »
+ * comme nom de site. Les titres deviennent « Sujet · Synode Agency »,
+ * l'accueil commence par le nom. Le logo reste « Synode » ; « Synode » seul
+ * devient l'autre nom (`organization.ts`). Remplace la décision du
+ * 24/11/2026 (« Synode » seul).
  */
-export const SITE_NAME = "Synode";
+export const SITE_NAME = "Synode Agency";
 
-/** Le titre d'une page : son sujet, puis le nom (« Contact · Synode »). */
+/** Le titre d'une page : son sujet, puis le nom (« Contact · Synode Agency »). */
 export const withBrand = (title: string) => `${title} · ${SITE_NAME}`;
 
 /**

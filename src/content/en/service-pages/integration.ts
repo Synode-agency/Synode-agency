@@ -9,12 +9,12 @@ import type { ServicePageContent } from "../../service-page-types";
  */
 export const integration = {
   key: "connect",
-  metaTitle: "Integration and connected systems · Synode",
+  metaTitle: "Software integration, APIs and Peppol in Brussels · Synode Agency",
   metaDescription:
-    "CRM, accounting, online shop, calendar: Synode connects your software so information entered once is right everywhere, and links your invoicing to Peppol.",
+    "Synode connects HubSpot, Teamleader, Odoo, Exact, Yuki or Shopify so information entered once is right everywhere, and links your invoicing to Peppol.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Integration & connected systems" },
-    lignes: ["Tools that", "*finally talk to each other.*"],
+    lignes: [["Software integration:"], ["tools that *finally talk*", "*to each other.*"]],
     texte:
       "CRM, accounting, online shop, calendar: we connect your software so that information entered once is correct everywhere, with no re-keying or exports.",
     photo: "/images/services/service-integration.webp",

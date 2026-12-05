@@ -1,14 +1,16 @@
 /**
  * L'identité de Synode pour les moteurs de recherche.
  *
+ * 05/12/2026 : le nom devient « Synode Agency » et « Synode » l'autre nom
+ * (voir `SITE_NAME`, `seo.ts`). Avant :
  * Décision du 24/11/2026 : le nom de l'agence est « Synode », comme on dit
  * « Iterates ». « Synode agency » est gardé comme AUTRE nom : c'est celui du
  * domaine, de la page LinkedIn et de la fiche Google, et ce que certains
  * tapent. Il aide Google à relier ces recherches au site, d'autant que
  * « synode » désigne d'abord une assemblée d'Église et d'autres sociétés.
  */
-export const organizationName = "Synode";
-export const organizationAlternateName = "Synode agency";
+export const organizationName = "Synode Agency";
+export const organizationAlternateName = "Synode";
 
 /**
  * Les profils officiels de Synode ailleurs sur le Web (`sameAs`).

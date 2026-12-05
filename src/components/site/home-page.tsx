@@ -168,6 +168,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         /* Ses lueurs se posent à l'arrivée (28/11/2026). */
         fond={<FondVoile voile="accueil" />}
         eyebrow={surtitreHero(home.hero.eyebrow)}
+        /* LE SURTITRE EST LE H1 (04/12/2026, audit SEO) : il dit le métier
+           et la ville, le slogan en dessous ne les dit pas. À l'écran,
+           rien ne change. */
+        eyebrowIsH1
         title={home.hero.title.split("\n").map((line, i) => (
           /* Une ligne par `\n`, décalées l'une de l'autre dès 768px ; sur
              téléphone, elles se suivent (l'espace les sépare) et chaque

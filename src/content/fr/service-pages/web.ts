@@ -8,12 +8,12 @@ import type { ServicePageContent } from "../../service-page-types";
  */
 export const web = {
   key: "web",
-  metaTitle: "Sites web et applications mobiles · Synode",
+  metaTitle: "Création de sites web et d’applications mobiles · Synode Agency",
   metaDescription:
-    "Des sites et des applications iPhone et Android soignés, pensés pour vos clients et construits pour durer. Appel gratuit de 30 min.",
+    "Création de sites web et d’applications iPhone et Android à Bruxelles : soignés, rapides et reliés à vos outils. Appel gratuit de 30 min.",
   hero: {
     ariane: { libelle: "Fil d’Ariane", services: "Services", nom: "Sites web & applications mobiles" },
-    lignes: ["Une présence en ligne", "*à votre image.*"],
+    lignes: [["Sites web et", "applications mobiles"], ["*à votre image.*"]],
     texte: "Des sites et des applications iPhone et Android soignés, pensés pour vos clients et construits pour durer.",
     photo: "/images/services/service-web.webp",
     focus: "64% 45%",
@@ -63,6 +63,19 @@ export const web = {
         },
       ],
       note: "Toujours inclus : plusieurs langues (FR, NL, EN), vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les stores.",
+      exemples: {
+        titre: "Exemples",
+        tout: "Toutes nos réalisations",
+        items: [
+          {
+            nom: "Nos sites clients",
+            categorie: "Sites web",
+            texte: "Bâtisseurs d’Espoir, BEHYBRID Run Club, Baert Antiquités et Group Cleaning & Services : une association, une communauté, un commerce et une entreprise.",
+            lien: "Voir nos sites clients",
+            cible: "sites",
+          },
+        ],
+      },
     },
     {
       type: "revele",

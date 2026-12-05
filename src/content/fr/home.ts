@@ -8,8 +8,8 @@ export const home = {
   /* Titre et description pour Google (brief, section 10, avec les
      décisions du 24/11/2026 : « agence de développement logiciel & IA »,
      et pour toutes les tailles d'entreprise). */
-  metaTitle: "Agence de développement logiciel & IA à Bruxelles · Synode",
-  metaDescription: "Nous connectons vos outils, intégrons l’IA et construisons vos logiciels sur mesure, des indépendants aux grandes entreprises. Appel gratuit de 30 min.",
+  metaTitle: "Synode Agency · Agence de développement logiciel & IA à Bruxelles",
+  metaDescription: "Logiciels sur mesure, agents IA, intégrations et sites web à Bruxelles, des indépendants aux grandes entreprises. Appel gratuit de 30 min.",
 
   /* Le hero : un surtitre (le métier et la ville), le titre, la
      description ; sans photo. */
@@ -77,9 +77,15 @@ export const home = {
        texte d'avant). Dans « l’intelligence », seul « intelligence » change
        de style. */
     accents: ["logiciels", "intelligence", "artificielle"],
-    /* Les trois photos de l'équipe, de haut en bas de l'escalier
-       (décoratives : pas de texte alternatif). */
-    photos: ["/images/approche-equipe-bureau.jpg", "/images/approche-equipe-debout.jpg", "/images/approche-tableau-blanc.jpg"],
+    /* Les trois photos de l'équipe, de haut en bas de l'escalier. Avec
+       leur description depuis le 04/12/2026 (audit SEO : décoratives
+       avant, Google ne savait pas qui elles montrent). Ce qu'on y voit,
+       sans dire qui est qui. */
+    photos: [
+      { src: "/images/approche-equipe-bureau.jpg", alt: "Antonino et Killian, les deux fondateurs de Synode, au travail côte à côte devant leurs écrans" },
+      { src: "/images/approche-equipe-debout.jpg", alt: "L’un des fondateurs de Synode explique à l’autre un schéma affiché à l’écran" },
+      { src: "/images/approche-tableau-blanc.jpg", alt: "Les deux fondateurs de Synode devant un tableau blanc où est dessinée l’architecture d’un projet" },
+    ],
   },
 
   services: {

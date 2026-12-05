@@ -326,7 +326,7 @@ export async function notifyByEmail(req: ContactRequest): Promise<boolean> {
   ].filter(Boolean);
 
   return sendEmail(config.apiKey, {
-    sender: { name: "Site Synode", email: config.from },
+    sender: { name: "Site Synode Agency", email: config.from },
     to: [{ email: config.to }],
     /* L'adresse du visiteur en réponse : répondre depuis la boîte suffit,
        sans avoir à recopier son email. */
@@ -356,9 +356,9 @@ export async function sendAcknowledgement(req: ContactRequest): Promise<boolean>
   const ack = ACK[req.locale === "en" ? "en" : "fr"];
 
   return sendEmail(config.apiKey, {
-    sender: { name: "Synode", email: config.from },
+    sender: { name: "Synode Agency", email: config.from },
     to: [{ email: req.email }],
-    replyTo: { email: config.to, name: "Synode" },
+    replyTo: { email: config.to, name: "Synode Agency" },
     subject: ack.subject,
     htmlContent: ack.html,
     textContent: ack.text,

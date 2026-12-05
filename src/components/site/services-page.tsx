@@ -16,10 +16,12 @@ import { ServicesSplit } from "@/components/site/services-split";
 import { InclusCartes } from "@/components/site/inclus-carte";
 import { TitreAnime } from "@/components/site/titre-anime";
 import { FondVoile } from "@/components/site/fond-voile";
-import { getContent, includedAnchor, serviceAnchor, type Locale } from "@/content";
+import { ROUTES, getContent, homePath, includedAnchor, path, serviceAnchor, type Locale } from "@/content";
 import { ctaLabel } from "@/content/cta";
 import { bookingHref, servicePageHref } from "@/lib/routes";
+import { organizationName } from "@/lib/organization";
 import { sansVeuve } from "@/lib/sans-veuve";
+import { siteUrl } from "@/lib/site-url";
 import m from "./services-page.module.css";
 
 /* Une ligne du titre du hero, avec son mot en couleur (`.title-accent`). */
@@ -75,12 +77,53 @@ function deuxLignes(lignes: readonly string[]): ReactNode {
  * final, de l'accueil (les mêmes textes).
  */
 export function ServicesPage({ locale }: { locale: Locale }) {
-  const { services: s, home } = getContent(locale);
+  const { services: s, home, site: { nav } } = getContent(locale);
   const faq = s.faq.items.filter((item) => item.a.trim() !== "");
   const items = s.items.map((item) => ({ ...item, anchor: serviceAnchor(locale, item.key), href: servicePageHref(locale, item.key) }));
 
+  /* LES DONNÉES STRUCTURÉES (04/12/2026, audit SEO) : la page, une
+     collection (`CollectionPage`) des quatre services dans l'ordre de la
+     page, chacun vers sa page, rattachée au site et à l'agence de l'accueil
+     (mêmes `@id`) ; et le fil d'Ariane, Synode puis Services. */
+  const adresse = `${siteUrl}${path(locale, ROUTES.services)}`;
+  const libelle = nav.find((n) => n.href === ROUTES.services)?.label ?? "Services";
+  const donnees = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${adresse}#page`,
+        url: adresse,
+        name: s.metaTitle,
+        description: s.metaDescription,
+        inLanguage: locale === "fr" ? "fr-BE" : "en",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        breadcrumb: { "@id": `${adresse}#fil` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: items.map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: item.name.join(" "),
+            url: `${siteUrl}${item.href}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${adresse}#fil`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
+          { "@type": "ListItem", position: 2, name: libelle, item: adresse },
+        ],
+      },
+    ],
+  };
+
   return (
     <Shell locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
       {/* 1. LE HERO : le fond et le titre de celui de l'accueil, aligné à
           gauche, la lueur en haut à gauche ; ses lignes arrivent comme
           celles de l'accueil, la phrase et la barre en fondu ensuite

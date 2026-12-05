@@ -7,7 +7,7 @@
 const N = " ";
 
 export const contact = {
-  metaTitle: "Contact · Réserver un appel gratuit de 30 min · Synode",
+  metaTitle: "Contact · Réserver un appel gratuit de 30 min · Synode Agency",
   metaDescription:
     "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
 
@@ -16,7 +16,7 @@ export const contact = {
     lignes: ["Parlons de", "*votre projet.*"],
     text: "30 minutes en visio pour comprendre votre besoin et voir si nous pouvons vous aider. Gratuit et sans engagement.",
     faits: [
-      { titre: "30 minutes en visio", detail: "Au moment qui vous arrange." },
+      { titre: "30 minutes en visio", detail: "Sur rendez-vous." },
       { titre: "Gratuit, sans engagement", detail: "Vous ne nous devez rien." },
       { titre: "En français ou en anglais", detail: "Avec les deux fondateurs." },
     ],
@@ -29,28 +29,33 @@ export const contact = {
     /* L'outil de visio de l'événement Cal.com (Google Meet, lu sur sa page
        de réservation le 29/11/2026). */
     visio: "Visio · Google Meet",
-    openLabel: "Afficher les créneaux",
+    openLabel: "Prendre rendez-vous",
     loading: "Chargement de l’agenda…",
     /** Sur ordinateur, l'agenda ouvert prend tout le hero : de quoi revenir au texte. */
     reduire: "Réduire",
     agrandir: "Agrandir",
     /* Notre calendrier (29/11/2026) : le mois, les heures, puis le
-       formulaire de Cal.com pour le créneau choisi. */
-    chargementCreneaux: "Recherche des créneaux libres…",
+       formulaire de Cal.com pour le créneau choisi.
+       LE VOCABULAIRE DU RENDEZ-VOUS (05/12/2026, mail de Smart, accord
+       d'Antonino) : ni « créneaux libres » ni « disponibilités » à l'écran.
+       Smart craint qu'un planning de disponibilités affiché ne serve à
+       requalifier l'activité en indépendant : l'agenda fixe un appel, sur
+       rendez-vous, et le travail ne commence qu'après un cadrage accepté. */
+    chargementCreneaux: "Recherche des heures de rendez-vous…",
     moisPrecedent: "Mois précédent",
     moisSuivant: "Mois suivant",
-    aucunJour: "Aucun créneau ce mois-ci",
+    aucunJour: "Aucun rendez-vous possible ce mois-ci",
     voirMoisSuivant: "Voir le mois suivant",
     fuseau: "Fuseau horaire",
     /** « Mardi 1 décembre à 08:00 ». */
     a: "à",
-    changer: "Changer de créneau",
-    votreCreneau: "Votre créneau",
+    changer: "Choisir une autre heure",
+    votreCreneau: "Votre rendez-vous",
     chargementFormulaire: "Chargement du formulaire…",
-    closedTitle: "Choisissez votre créneau",
-    closedText: "Les disponibilités s’affichent dès que vous ouvrez l’agenda.",
+    closedTitle: "Choisissez votre rendez-vous",
+    closedText: "Un premier échange gratuit, sur rendez-vous. Un projet ne démarre qu’après un cadrage écrit et accepté.",
     /* La phrase qui fait du clic un choix éclairé : voir `Booking`. */
-    closedNote: "Les créneaux et la réservation sont gérés par Cal.com. Son formulaire n’est chargé qu’à votre demande et peut alors utiliser ses propres cookies.",
+    closedNote: "L’agenda et la réservation sont gérés par Cal.com. Son formulaire n’est chargé qu’à votre demande et peut alors utiliser ses propres cookies.",
     closedNoteLink: "En savoir plus",
     direct: "Ouvrir sur Cal.com",
     /* La phrase écrite dans l'appel final de l'accueil, rappelée ici et

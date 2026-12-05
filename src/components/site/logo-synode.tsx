@@ -17,6 +17,13 @@ import Image from "next/image";
  * même placement (`.logo-mot-n-bleu`, `refonte.css`).
  * - `decoratif` : caché aux lecteurs d'écran, quand le lien qui l'entoure
  *   porte déjà le nom. Sinon, une image nommée « Synode ».
+ *
+ * LE NOM DANS LE TEXTE DE LA PAGE (04/12/2026, audit SEO) : « SY » et
+ * « ODE » ne sont plus du texte, la feuille de style les dessine depuis
+ * `data-texte` (`.logo-mot-lettres::before`, `refonte.css`). Le N étant une
+ * image, Google lisait « SY ODE » comme texte du lien vers l'accueil. Le
+ * seul texte du logo est désormais son nom, « Synode » (`.logo-mot-nom`),
+ * invisible à l'écran. Rien ne change à l'affichage.
  */
 export function LogoSynode({
   className,
@@ -30,9 +37,10 @@ export function LogoSynode({
   const nom = decoratif ? { "aria-hidden": true } : { role: "img", "aria-label": "Synode" };
   return (
     <span className={className ? `logo-mot ${className}` : "logo-mot"} {...nom}>
-      <span className="logo-mot-lettres logo-mot-sy" aria-hidden="true">
-        SY
-      </span>
+      {/* Le nom, seul texte du logo, invisible à l'écran. */}
+      <span className="logo-mot-nom">Synode</span>
+      {/* Les lettres, dessinées par la feuille de style. */}
+      <span className="logo-mot-lettres logo-mot-sy" aria-hidden="true" data-texte="SY" />
       <span className="logo-mot-n" aria-hidden="true">
         <span className="logo-mot-tourne">
           {deuxN ? (
@@ -57,9 +65,7 @@ export function LogoSynode({
           />
         </span>
       </span>
-      <span className="logo-mot-lettres logo-mot-ode" aria-hidden="true">
-        ODE
-      </span>
+      <span className="logo-mot-lettres logo-mot-ode" aria-hidden="true" data-texte="ODE" />
     </span>
   );
 }

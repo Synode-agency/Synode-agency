@@ -6,8 +6,10 @@ import { SectionNuit } from "@/components/site/section-nuit";
 import { TitreAnime } from "@/components/site/titre-anime";
 import { TexteRevele } from "@/components/site/service-detail/texte-revele";
 import { accentue } from "@/components/site/service-detail/accentue";
-import { ROUTES, findEtude, getContent, path, type Locale, type PageRealisations, type ProjetPhare, type SiteClient } from "@/content";
+import { ROUTES, findEtude, getContent, homePath, path, type Locale, type PageRealisations, type ProjetPhare, type SiteClient } from "@/content";
+import { organizationName } from "@/lib/organization";
 import { sansVeuve } from "@/lib/sans-veuve";
+import { siteUrl } from "@/lib/site-url";
 import { NexusShowcase } from "./nexus-showcase";
 import { CooryVisuel } from "./coory-visuel";
 import s from "./realisations.module.css";
@@ -22,11 +24,15 @@ function ProjectFeature({
   projet,
   libelles,
   illustration,
+  apercu,
 }: {
   locale: Locale;
   projet: ProjetPhare;
   libelles: PageRealisations["libelles"];
   illustration: string;
+  /** La description de l'image fixe qui précède l'animation (la façade,
+   *  05/12/2026, audit SEO : voir `apercu-visuel.tsx`). */
+  apercu?: string;
 }) {
   const inverse = projet.slug === "coory";
   const href = path(locale, `${ROUTES.work}/${projet.slug}`);
@@ -59,7 +65,11 @@ function ProjectFeature({
         aria-label={projet.lienCarte}
         data-rv-bloc={inverse ? "left" : "right"}
       >
-        {inverse ? <CooryVisuel label={illustration} className={s.fixe} /> : <NexusShowcase label={illustration} disposition="ordinateur" />}
+        {inverse ? (
+          <CooryVisuel label={illustration} className={s.fixe} apercu={apercu} />
+        ) : (
+          <NexusShowcase label={illustration} disposition="ordinateur" apercu={apercu} />
+        )}
       </Link>
     </article>
   );
@@ -123,10 +133,53 @@ function ClientSiteCard({ site, libelles }: { site: SiteClient; libelles: PageRe
  * Tous les textes viennent de `src/content/{fr,en}/realisations.ts`.
  */
 export function RealisationsPage({ locale, page }: { locale: Locale; page: PageRealisations }) {
-  const { home } = getContent(locale);
+  const { home, site: { nav } } = getContent(locale);
+
+  /* LES DONNÉES STRUCTURÉES (04/12/2026, audit SEO) : la page, une
+     collection (`CollectionPage`) de nos réalisations dans l'ordre de la
+     page (les deux études de cas, puis les sites clients, à leur
+     adresse), rattachée au site et à l'agence de l'accueil (mêmes `@id`) ;
+     et le fil d'Ariane, Synode puis Réalisations. */
+  const adresse = `${siteUrl}${path(locale, ROUTES.work)}`;
+  const libelle = nav.find((n) => n.href === ROUTES.work)?.label ?? page.meta.title;
+  const donnees = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${adresse}#page`,
+        url: adresse,
+        name: page.meta.title,
+        description: page.meta.description,
+        inLanguage: locale === "fr" ? "fr-BE" : "en",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        breadcrumb: { "@id": `${adresse}#fil` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: [
+            ...page.projets.map((projet) => ({
+              name: projet.nom,
+              url: `${siteUrl}${path(locale, `${ROUTES.work}/${projet.slug}`)}`,
+            })),
+            ...page.sites.items.map((client) => ({ name: client.nom, url: client.url })),
+          ].map((element, i) => ({ "@type": "ListItem", position: i + 1, ...element })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${adresse}#fil`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
+          { "@type": "ListItem", position: 2, name: libelle, item: adresse },
+        ],
+      },
+    ],
+  };
 
   return (
     <Shell locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(donnees) }} />
       {/* 1. LE HERO. */}
       <section id="top" className={`${s.hero} ${s.heroListe}`}>
         <div className="col">
@@ -151,6 +204,7 @@ export function RealisationsPage({ locale, page }: { locale: Locale; page: PageR
             projet={projet}
             libelles={page.libelles}
             illustration={findEtude(locale, projet.slug)?.hero.illustration ?? projet.nom}
+            apercu={findEtude(locale, projet.slug)?.hero.apercu}
           />
         ))}
       </Band>

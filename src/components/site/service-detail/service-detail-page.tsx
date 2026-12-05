@@ -47,8 +47,47 @@ function Titre({ texte, className }: { texte: string; className?: string }) {
   return <h2 className={className ? `${s.h2} ${className}` : s.h2}>{accentue(texte, s.accent)}</h2>;
 }
 
+type Exemples = NonNullable<Extract<SectionService, { type: "liste" }>["exemples"]>;
+
+/** LES EXEMPLES SOUS LA LISTE (04/12/2026, audit SEO, choix « A »
+ *  d'Antonino) : un petit titre et, à sa droite, le lien vers toutes les
+ *  réalisations ; puis une ligne par exemple, dans la grille de la liste
+ *  (le nom et sa catégorie, la phrase, le lien), avec le même fond gris au
+ *  survol. Toute la ligne mène à l'étude de cas (ou aux sites clients de la
+ *  page Réalisations), mais le texte du lien reste celui du lien seul
+ *  (« Voir l'étude de cas Coory ») : c'est lui que Google lit. Sur
+ *  téléphone, le lien vers toutes les réalisations passe sous les lignes. */
+function ListeExemples({ exemples, locale }: { exemples: Exemples; locale: Locale }) {
+  return (
+    <div className={s.exemples}>
+      <h3 className={s.exemplesTitre}>{exemples.titre}</h3>
+      <ul className={s.liste} data-rv-groupe="left" data-rv-pas="70">
+        {exemples.items.map((e) => (
+          <li key={e.nom} className={`${s.ligne} ${s.exemple}`}>
+            <p className={s.ligneTitre}>
+              {e.nom}
+              <span className={s.exempleCategorie}>{e.categorie}</span>
+            </p>
+            <p className={s.ligneTexte}>{e.texte}</p>
+            <p className={s.lignePour}>
+              <Link className={s.exempleLien} href={path(locale, e.cible === "sites" ? `${ROUTES.work}#sites` : `${ROUTES.work}/${e.cible}`)}>
+                {e.lien}
+                <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
+              </Link>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <Link className={s.exemplesTout} href={path(locale, ROUTES.work)}>
+        {exemples.tout}
+        <ArrowRight aria-hidden="true" size={15} strokeWidth={2} />
+      </Link>
+    </div>
+  );
+}
+
 /** Le contenu d'une section, selon son type. */
-function Contenu({ section }: { section: SectionService }): ReactNode {
+function Contenu({ section, locale }: { section: SectionService; locale: Locale }): ReactNode {
   switch (section.type) {
     /* LA LISTE (2e section des quatre pages) : l'en-tête animé de l'accueil,
        puis une ligne par élément, qui glisse depuis la gauche. */
@@ -71,6 +110,7 @@ function Contenu({ section }: { section: SectionService }): ReactNode {
             ))}
           </ul>
           {section.note ? <p className={s.listeNote}>{section.note}</p> : null}
+          {section.exemples ? <ListeExemples exemples={section.exemples} locale={locale} /> : null}
         </>
       );
 
@@ -375,10 +415,25 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
                 </ol>
               </nav>
               <h1 className={s.heroTitre}>
-                {hero.lignes.map((ligne, i) => (
-                  <span key={ligne} className={`${s.heroLigne} ${i === 1 ? s.heroLigne2 : ""}`}>
-                    {accentue(ligne, s.heroAccent)}
-                    {i === 0 ? " " : null}
+                {/* DEUX LIGNES SUR ORDINATEUR (05/12/2026, demande
+                    d'Antonino), chacune faite de morceaux : les lignes du
+                    téléphone et de la tablette, qui y passent à la ligne
+                    l'un après l'autre. `--rang` : la place du morceau dans
+                    tout le titre, pour son arrivée. Une espace après chaque
+                    morceau sauf le dernier, pour que les mots restent
+                    séparés dans le texte de la page. */}
+                {hero.lignes.map((groupe, g) => (
+                  <span key={g} className={s.heroLigne}>
+                    {groupe.map((morceau, k) => {
+                      const rang = hero.lignes.slice(0, g).reduce((n, l) => n + l.length, 0) + k;
+                      const dernier = g === hero.lignes.length - 1 && k === groupe.length - 1;
+                      return (
+                        <span key={morceau} className={s.heroMorceau} style={{ "--rang": rang } as CSSProperties}>
+                          {accentue(morceau, s.heroAccent)}
+                          {dernier ? null : " "}
+                        </span>
+                      );
+                    })}
                   </span>
                 ))}
               </h1>
@@ -394,7 +449,7 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
       {/* 2. LES SECTIONS SUR BLANC. */}
       {page.sections.map((section) => (
         <Band key={section.id} id={section.id} className={`svp-clair ${s.zone} ${MARGES[section.type] ?? ""}`}>
-          {section.type === "flux" ? <Flux section={section} photo={hero.photo} focus={hero.focus} /> : <Contenu section={section} />}
+          {section.type === "flux" ? <Flux section={section} photo={hero.photo} focus={hero.focus} /> : <Contenu section={section} locale={locale} />}
         </Band>
       ))}
 
@@ -404,7 +459,7 @@ export function ServiceDetailPage({ locale, page }: { locale: Locale; page: Serv
       {page.nuit.map((section, i) => (
         <Band key={section.id} id={section.id} className={`svp-clair ${s.zone} ${i === 0 ? s.mNuitPremiere : s.mNuit}`}>
           {i === 0 ? <SectionNuit aussi={bascule} /> : null}
-          <Contenu section={section} />
+          <Contenu section={section} locale={locale} />
         </Band>
       ))}
 

@@ -23,7 +23,7 @@ import { NotFoundPage } from "@/components/site/simple-pages";
  * (maquette « A », demande d'Antonino).
  */
 export const metadata: Metadata = {
-  title: "Page introuvable · Synode",
+  title: "Page introuvable · Synode Agency",
   robots: { index: false, follow: false },
 };
 

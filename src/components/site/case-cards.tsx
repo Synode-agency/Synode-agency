@@ -12,11 +12,15 @@ import styles from "./case-cards.module.css";
    d'Antonino) : Nexus (`NexusShowcase`, l'ordinateur et le téléphone
    ensemble, toujours en disposition ordinateur) sur son fond clair, Coory
    (`CooryVisuel`) sur le bleu nuit, avec le même nom lu par les lecteurs
-   d'écran que dans les cartes de `/realisations`. */
+   d'écran que dans les cartes de `/realisations`.
+   D'ABORD UNE IMAGE FIXE (`apercu`, 05/12/2026, audit SEO) : l'animation
+   ne se monte qu'au premier geste du visiteur (voir `apercu-visuel.tsx`). */
 function visualFor({ slug, name }: CaseCard, locale: Locale): { node: ReactNode; fond: "clair" | "nuit" } | null {
-  const label = findEtude(locale, slug)?.hero.illustration ?? name;
-  if (slug === "nexus") return { node: <NexusShowcase label={label} disposition="ordinateur" />, fond: "clair" };
-  if (slug === "coory") return { node: <CooryVisuel label={label} className={styles.inerte} />, fond: "nuit" };
+  const etude = findEtude(locale, slug);
+  const label = etude?.hero.illustration ?? name;
+  const apercu = etude?.hero.apercu;
+  if (slug === "nexus") return { node: <NexusShowcase label={label} disposition="ordinateur" apercu={apercu} />, fond: "clair" };
+  if (slug === "coory") return { node: <CooryVisuel label={label} className={styles.inerte} apercu={apercu} />, fond: "nuit" };
   return null;
 }
 const FOND = { clair: styles.fondClair, nuit: styles.fondNuit };

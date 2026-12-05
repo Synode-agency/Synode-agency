@@ -77,7 +77,7 @@ function decoupe(mot: string, accents: readonly string[]): ReactNode {
  *
  * Rendu côté serveur dans son état final (lisible sans script). Sans
  * mouvement (`prefers-reduced-motion`), il reste ainsi. Le texte reste du
- * vrai texte ; les photos sont décoratives.
+ * vrai texte ; les photos ont leur description (`alt`, 04/12/2026).
  *
  * `centre` (page Services, 27/11/2026) : le paragraphe seul, centré et
  * plus étroit, sans photos, sous trois petits traits ; même remplissage au
@@ -94,7 +94,8 @@ export function ApproachScroll({
   label: string;
   text: string;
   accents: readonly string[];
-  photos?: readonly string[];
+  /** Les photos et leur description (`alt`), de haut en bas. */
+  photos?: readonly { src: string; alt: string }[];
   centre?: boolean;
   className?: string;
 }) {
@@ -298,10 +299,10 @@ export function ApproachScroll({
             ))}
           </p>
           {photos.length > 0 ? (
-            <div ref={trioRef} className="approach-trio" aria-hidden="true">
-              {photos.map((src, i) => (
+            <div ref={trioRef} className="approach-trio">
+              {photos.map(({ src, alt }, i) => (
                 <div key={src} className={`approach-ph approach-ph--${i + 1}`} data-photo="">
-                  <Image src={src} alt="" fill sizes="(max-width: 799px) 70vw, 420px" />
+                  <Image src={src} alt={alt} fill sizes="(max-width: 799px) 70vw, 420px" />
                 </div>
               ))}
             </div>

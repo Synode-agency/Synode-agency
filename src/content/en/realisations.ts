@@ -7,7 +7,7 @@ import type { EtudeDeCas, PageRealisations } from "../realisations-types";
  */
 export const pageRealisations: PageRealisations = {
   meta: {
-    title: "Work · Software, AI and websites · Synode",
+    title: "Work · Software, AI and websites · Synode Agency",
     description:
       "Software, artificial intelligence and websites: Nexus, Coory and the sites Synode has built for its clients in Brussels.",
   },
@@ -114,7 +114,7 @@ export const nexus: EtudeDeCas = {
   slug: "nexus",
   nom: "Nexus",
   meta: {
-    title: "Nexus · Case study · Synode",
+    title: "Nexus, AI-powered sales prospecting software · Synode Agency",
     description:
       "Nexus, Synode’s prospecting software: company research, AI qualification and a drafted first message, with every message approved by a person.",
   },
@@ -124,6 +124,7 @@ export const nexus: EtudeDeCas = {
     texte:
       "Nexus is the software we use every day to find new clients. It handles the research and qualification, and prepares a relevant first approach.",
     illustration: "Animated demo of Nexus on desktop and mobile",
+    apercu: "Nexus on desktop and mobile: the prospecting overview, with the number of companies found, qualified and contacted, and their breakdown by status.",
   },
   contexte: {
     etiquette: "The context",
@@ -230,7 +231,7 @@ export const coory: EtudeDeCas = {
   slug: "coory",
   nom: "Coory",
   meta: {
-    title: "Coory · Case study · Synode",
+    title: "Coory, a coaching platform with an AI assistant · Synode Agency",
     description:
       "Coory, GLB Coaching’s coach workspace built by Synode: athletes, programmes, calendar and payments in one place, with an AI assistant the coach approves.",
   },
@@ -240,6 +241,7 @@ export const coory: EtudeDeCas = {
     texte:
       "The idea came from GLB Coaching, a sports coach in Brussels, and we are building it for him. The coach workspace brings together his athletes, programmes, calendar and payments, with an AI assistant to help him every day. It is currently in beta.",
     illustration: "Animated demo of Coory on desktop and mobile",
+    apercu: "Coory on desktop and mobile: the coach’s task list and the AI assistant that has just created a 12-week running programme.",
   },
   contexte: {
     etiquette: "The context",

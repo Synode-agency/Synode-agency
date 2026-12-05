@@ -1,8 +1,8 @@
 import type { SiteContent } from "../types";
 
 export const home = {
-  metaTitle: "Software development & AI agency in Brussels · Synode",
-  metaDescription: "We connect your tools, add AI and build custom software, from freelancers to large companies. Free 30-min call.",
+  metaTitle: "Synode Agency · Software development & AI in Brussels",
+  metaDescription: "Custom software, AI agents, integrations and websites in Brussels, from freelancers to large companies. Free 30-min call.",
 
   hero: {
     /* « | » : a line break on phones only, a space on desktop (see
@@ -35,7 +35,11 @@ export const home = {
     label: "Our approach",
     text: "Every company has its own ambitions, needs and way of working. From custom software development to websites and mobile apps, we design tools suited to your business, integrate artificial intelligence and connect your systems to simplify your processes and support your growth.",
     accents: ["software", "artificial", "intelligence"],
-    photos: ["/images/approche-equipe-bureau.jpg", "/images/approche-equipe-debout.jpg", "/images/approche-tableau-blanc.jpg"],
+    photos: [
+      { src: "/images/approche-equipe-bureau.jpg", alt: "Antonino and Killian, Synode’s two founders, working side by side at their screens" },
+      { src: "/images/approche-equipe-debout.jpg", alt: "One of Synode’s founders walks the other through a diagram on screen" },
+      { src: "/images/approche-tableau-blanc.jpg", alt: "Synode’s two founders at a whiteboard sketching out a project’s architecture" },
+    ],
   },
 
   services: {

@@ -145,6 +145,22 @@
   display: block;
   transform: scaleY(var(--logo-ecrase));
 }
+/* LES LETTRES DESSINÉES PAR LA FEUILLE DE STYLE (04/12/2026, audit SEO) :
+   « SY » et « ODE » viennent de `data-texte` et ne sont plus du texte de
+   la page (Google lisait « SY ODE », le N étant une image). Le seul texte
+   du logo est son nom, « Synode » (`.logo-mot-nom`) : invisible à l'écran,
+   mais lu par Google (`logo-synode.tsx`). */
+.logo-mot-lettres::before {
+  content: attr(data-texte);
+}
+.logo-mot-nom {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 /* À droite du Y (sans blanc dans la police) : l'écart, moins
    l'interlettrage déjà posé après lui. À gauche du O : l'écart, moins son
    blanc (0,03em) ; à droite du E, on retire l'interlettrage et son blanc
@@ -1003,8 +1019,26 @@ main > #etapes .titre-anime-traits {
   opacity: 0;
   transform: translateY(-110%);
 }
-.titre-anime-statique {
-  display: none;
+/* LES MOTS DE LA BOUCLE, DESSINÉS ICI (04/12/2026, audit SEO) : ils ne
+   sont plus du texte de la page (`data-texte`, voir `titre-anime.tsx`). */
+.titre-anime-fixe::before,
+.titre-anime-reserve::before,
+.titre-anime-mot::before {
+  content: attr(data-texte);
+}
+/* La phrase entière, seul texte du titre : invisible tant que la boucle
+   tourne, mais présente pour Google et les lecteurs d'écran (et non
+   `display: none`, qui la leur retirerait). Sans mouvement, elle s'affiche
+   (plus bas). */
+@media (prefers-reduced-motion: no-preference) {
+  .titre-anime-statique {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 /* Les trois traits, 14px sous le titre. */
 .titre-anime-traits {
@@ -2110,10 +2144,10 @@ main > section.home-hero .studio-hero-copy {
 /* Le titre et la description du hero en MANROPE (27/11/2026, demande
    d'Antonino, après un essai en Inter) : « logiciel » et « IA » restent en
    Instrument Serif, comme le nom de l'agence (leurs propres règles). */
-main > section.home-hero :is(h1, .studio-hero-copy > p) {
+main > section.home-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre), .studio-hero-copy > p) {
   font-family: var(--font-manrope), var(--font-sans), sans-serif;
 }
-main > section.home-hero h1 {
+main > section.home-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
   grid-row: 3;
   max-width: none;
   margin: 0;
@@ -2129,7 +2163,7 @@ main > section.home-hero h1 {
    différence entre développement et logiciel » ; Castoro puis Playfair
    avant), le trait fin face au Manrope plein du reste du titre. Un peu plus grande pour tenir face à Manrope ; un léger
    retrait à droite pour que l'italique ne touche pas le mot suivant. */
-main > section.home-hero h1 .title-accent {
+main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .title-accent {
   padding-right: 0.04em;
   font-family: var(--font-accent), Georgia, serif;
   font-size: 1.08em;
@@ -2151,20 +2185,20 @@ main > section.home-hero h1 .title-accent {
    768px, une ligne chacune, centrées puis décalées : la première vers la
    gauche, la seconde vers la droite (`left`, pour ne pas gêner le
    glissement d'arrivée, qui passe par `translate`). */
-main > section.home-hero h1 .hero-title-line {
+main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line {
   color: inherit;
 }
 @media (min-width: 768px) {
-  main > section.home-hero h1 .hero-title-line {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line {
     position: relative;
     display: block;
     width: fit-content;
     margin-inline: auto;
   }
-  main > section.home-hero h1 .hero-title-line--1 {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line--1 {
     left: calc(var(--hero-indent) * -0.5em);
   }
-  main > section.home-hero h1 .hero-title-line--2 {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line--2 {
     left: calc(var(--hero-indent) * 0.5em);
   }
 }
@@ -2198,18 +2232,18 @@ main > section.home-hero .studio-hero-copy > p {
    texte en ligne ne se déplace pas), elles apparaissent en fondu, l'une
    après l'autre ; de même si le visiteur demande moins de mouvement. CSS
    seul : l'animation tourne même pendant le chargement de la page. */
-main > section.home-hero h1 .hero-title-line {
+main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line {
   animation: hero-line-fade 1000ms var(--anim-ease) both;
 }
-main > section.home-hero h1 .hero-title-line--2 {
+main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line--2 {
   animation-delay: 200ms;
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  main > section.home-hero h1 .hero-title-line--1 {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line--1 {
     animation-name: hero-line-from-left;
     animation-duration: 1600ms;
   }
-  main > section.home-hero h1 .hero-title-line--2 {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line--2 {
     animation-name: hero-line-from-right;
     animation-duration: 1600ms;
   }
@@ -2277,7 +2311,7 @@ main > section.home-hero .studio-hero-copy > p {
   }
   /* Sur téléphone, le titre et la description ALIGNÉS À GAUCHE
      (27/11/2026, demande d'Antonino ; centrés sur ordinateur). */
-  main > section.home-hero h1 {
+  main > section.home-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     line-height: 1.06;
     text-align: left;
   }
@@ -2295,7 +2329,7 @@ main > section.home-hero .studio-hero-copy > p {
 /* Les retours à la ligne du titre sur téléphone : rien dès 768px, où le
    titre tient en ses deux lignes. */
 @media (min-width: 768px) {
-  main > section.home-hero h1 .hero-title-br {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-br {
     display: none;
   }
 }
@@ -2343,16 +2377,16 @@ main > section.home-hero .studio-hero-copy > p {
   main > section.home-hero .studio-hero-kicker {
     grid-column: 2;
   }
-  main > section.home-hero h1 {
+  main > section.home-hero :is(h1:not(:where(.studio-hero-kicker)), div:where(.studio-hero-titre)) {
     grid-column: 2;
     grid-row: 3;
     line-height: 1.04;
     text-align: center;
   }
-  main > section.home-hero h1 .hero-title-line {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) .hero-title-line {
     margin-inline: auto;
   }
-  main > section.home-hero h1 :is(.hero-title-line--1, .hero-title-line--2) {
+  main > section.home-hero :is(h1, div:where(.studio-hero-titre)) :is(.hero-title-line--1, .hero-title-line--2) {
     left: 0;
   }
   /* La description : centrée, de la largeur du titre (`width: 0` et

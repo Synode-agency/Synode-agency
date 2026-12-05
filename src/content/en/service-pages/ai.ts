@@ -3,12 +3,12 @@ import type { ServicePageContent } from "../../service-page-types";
 /** THE “ARTIFICIAL INTELLIGENCE & AUTOMATION” PAGE (`/en/services/ai`), the English version of `fr/service-pages/ia.ts`. */
 export const ai = {
   key: "ai",
-  metaTitle: "Artificial intelligence and automation · Synode",
+  metaTitle: "AI agents and automation in Brussels · Synode Agency",
   metaDescription:
     "AI agents connected to your tools and documents, tested on your real files: you decide what they can do on their own. Free 30-min call.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Artificial intelligence & automation" },
-    lignes: ["AI put to work", "on *your real files.*"],
+    lignes: [["AI agents", "and automation:"], ["AI put to work", "on *your real files.*"]],
     texte:
       "AI agents connected to your tools and your documents. They prepare, sort and reply, and you decide what they can do on their own.",
     photo: "/images/services/service-ia.webp",
@@ -59,6 +59,26 @@ export const ai = {
           pour: ["For", "every team that wants to get started"],
         },
       ],
+      exemples: {
+        titre: "Examples",
+        tout: "All our work",
+        items: [
+          {
+            nom: "Nexus",
+            categorie: "Our in-house tool · B2B prospecting",
+            texte: "AI finds and qualifies companies, then drafts a first message. Every message is approved by a person.",
+            lien: "Read the Nexus case study",
+            cible: "nexus",
+          },
+          {
+            nom: "Coory",
+            categorie: "Platform · Coach workspace",
+            texte: "The AI assistant prepares sessions, programmes and tasks from a simple request, and the coach approves.",
+            lien: "Read the Coory case study",
+            cible: "coory",
+          },
+        ],
+      },
     },
     {
       type: "onglets",

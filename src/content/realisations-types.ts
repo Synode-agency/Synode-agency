@@ -85,6 +85,10 @@ export type EtudeDeCas = {
     texte: string;
     /** Le nom de l'illustration animée pour les lecteurs d'écran. */
     illustration: string;
+    /** La description de son image fixe, montrée avant l'animation sur
+     *  l'accueil et `/realisations` (la façade, 05/12/2026) : le texte
+     *  alternatif que lit Google. */
+    apercu: string;
   };
   contexte: { etiquette: string; texte: string };
   enBref: { etiquette: string; lignes: readonly { libelle: string; valeur: string }[] };

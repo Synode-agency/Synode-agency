@@ -1,0 +1,31 @@
+/* LA FAÇADE DES VISUELS ANIMÉS (05/12/2026) : voir `apercu-visuel.tsx`. */
+
+/* La racine d'un visuel qui porte une image fixe (Nexus ; celle de Coory
+   est déjà positionnée). */
+.avecApercu {
+  position: relative;
+}
+
+/* Ce que dessine l'animation reste sous l'image (son propre empilement). */
+.dessous {
+  isolation: isolate;
+}
+
+/* L'image, au-dessus de l'animation tant qu'elle n'est pas prête ; sa
+   taille et ses marges sont posées par la page (en % de la largeur). */
+.apercu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* L'animation est prête : l'image s'efface, l'animation déjà dessous. */
+.efface {
+  opacity: 0;
+}

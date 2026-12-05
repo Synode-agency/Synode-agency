@@ -3,7 +3,7 @@
  * de chaque réalisation est dans `cases/`.
  */
 export const work = {
-  metaTitle: "Réalisations · Synode",
+  metaTitle: "Réalisations · Synode Agency",
   metaDescription: "Des outils en production construits par Synode : prospection B2B, coaching avec IA…",
   hero: {
     eyebrow: "Réalisations",

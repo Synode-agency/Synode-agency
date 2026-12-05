@@ -33,7 +33,7 @@ export function ErreurPage({ locale, retry }: { locale: Locale; retry: () => voi
 
   return (
     <div className={`site-page site-theme-${SITE_THEME}`}>
-      <title>{`${t.documentTitle} · Synode`}</title>
+      <title>{`${t.documentTitle} · Synode Agency`}</title>
       <a href="#contenu" className="skip">
         {site.skip}
       </a>

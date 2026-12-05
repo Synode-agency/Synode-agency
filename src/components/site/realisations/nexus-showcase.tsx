@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { interFont } from "@/lib/polices";
+import { ApercuVisuel, signalerPret, usePremierGeste } from "./apercu-visuel";
 import "./nexus-showcase.css";
+import a from "./apercu-visuel.module.css";
 import s from "./realisations.module.css";
 
 type Instance = { play(): void; pause(): void; restart(): void; destroy(): void };
@@ -62,8 +64,13 @@ function chargerMoteur() {
  * (`interFont`), jamais chargée depuis Google. La place de l'illustration est réservée avant son
  * montage (`.nexus`), pour que rien ne saute.
  *
- * Servie deux fois : dans le hero de `/realisations/nexus` et dans la
- * carte Nexus de `/realisations`.
+ * Servie trois fois : dans le hero de `/realisations/nexus`, dans la
+ * carte Nexus de `/realisations` et sur l'accueil.
+ *
+ * AVEC `apercu` (l'accueil et `/realisations`, 05/12/2026, audit SEO) :
+ * l'image fixe de la Vue d'ensemble d'abord, et le moteur n'est chargé
+ * qu'au premier geste du visiteur (voir `apercu-visuel.tsx`) : Google ne
+ * lit plus son texte comme celui de la page.
  */
 /* LA DISPOSITION ORDINATEUR À TOUTE LARGEUR (celle du moteur dès 480px) :
    l'ordinateur sur 86 % de la largeur, le téléphone sur 22 %, à droite. */
@@ -73,6 +80,7 @@ export function NexusShowcase({
   label,
   className,
   disposition = "auto",
+  apercu,
 }: {
   label: string;
   className?: string;
@@ -80,34 +88,48 @@ export function NexusShowcase({
    *  cartes de `/realisations`, 29/11/2026 : sur téléphone, la disposition
    *  téléphone, plus haute, débordait de la carte). */
   disposition?: "auto" | "ordinateur";
+  /** La description de l'image fixe montrée avant l'animation (la
+   *  façade) ; sans, le moteur se monte tout de suite. */
+  apercu?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const geste = usePremierGeste();
+  const anime = !apercu || geste;
+  const [pret, setPret] = useState(false);
 
   useEffect(() => {
     const hote = ref.current;
-    if (!hote) return;
+    if (!hote || !anime) return;
     let instance: Instance | undefined;
     let annule = false;
+    let finPret: (() => void) | undefined;
     chargerMoteur()
       .then(() => {
         const m = moteur();
         if (annule || !m) return;
         instance = m.mount(hote, disposition === "ordinateur" ? { logo: LOGO, layout: ORDINATEUR } : { logo: LOGO });
+        if (apercu) finPret = signalerPret(setPret);
       })
       .catch(() => {});
     return () => {
       annule = true;
+      finPret?.();
       instance?.destroy();
     };
-  }, [disposition]);
+  }, [disposition, anime, apercu]);
 
   return (
-    <div className={[s.nexus, s.fixe, disposition === "ordinateur" ? s.nexusOrdinateur : null, interFont.variable, className].filter(Boolean).join(" ")} role="img" aria-label={label}>
+    <div
+      className={[s.nexus, s.fixe, disposition === "ordinateur" ? s.nexusOrdinateur : null, apercu ? a.avecApercu : null, interFont.variable, className].filter(Boolean).join(" ")}
+      role="img"
+      aria-label={label}
+    >
       {/* Le contenu de l'illustration est décoratif : seul son nom est lu.
           Inerte : ses boutons et ses listes ne prennent ni la souris, ni
           la molette, ni le clavier (28/11/2026, demande d'Antonino : on
           faisait défiler l'illustration au lieu de la page). */}
-      <div ref={ref} aria-hidden="true" inert />
+      <div ref={ref} aria-hidden="true" inert className={apercu ? a.dessous : undefined} />
+      {apercu ? <ApercuVisuel visuel="nexus" alt={apercu} pret={pret} /> : null}
     </div>
   );
 }

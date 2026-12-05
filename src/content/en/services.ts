@@ -2,7 +2,7 @@ import type { SiteContent } from "../types";
 
 /* The Services page, redone on 27/11/2026 (see fr/services.ts). */
 export const services = {
-  metaTitle: "Services · Software, AI, integrations, websites · Synode",
+  metaTitle: "Services · Software, AI, integrations, websites · Synode Agency",
   metaDescription:
     "Custom software, AI and automation, integrations, websites and mobile apps: four services, from freelancers to large companies.",
 

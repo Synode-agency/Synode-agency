@@ -8,12 +8,12 @@ import type { ServicePageContent } from "../../service-page-types";
  */
 export const logiciel = {
   key: "software",
-  metaTitle: "Développement logiciel sur mesure · Synode",
+  metaTitle: "Développement de logiciels à Bruxelles · Synode Agency",
   metaDescription:
     "Outil interne, portail client ou plateforme SaaS : Synode développe le logiciel que vous imaginez, solide, sécurisé et fait pour durer. Appel gratuit de 30 min.",
   hero: {
     ariane: { libelle: "Fil d’Ariane", services: "Services", nom: "Développement logiciel" },
-    lignes: ["Des logiciels pensés", "pour *ceux qui les utilisent.*"],
+    lignes: [["Des logiciels pensés"], ["pour *ceux qui les utilisent.*"]],
     texte:
       "Pour votre équipe, vos clients ou tout un marché : outil interne, portail ou plateforme SaaS, on développe le logiciel que vous imaginez, solide, sécurisé et fait pour durer.",
     photo: "/images/services/service-logiciel.webp",
@@ -72,6 +72,26 @@ export const logiciel = {
           pour: ["Pour", "ceux qui ne veulent pas tout recommencer"],
         },
       ],
+      exemples: {
+        titre: "Exemples",
+        tout: "Toutes nos réalisations",
+        items: [
+          {
+            nom: "Coory",
+            categorie: "Plateforme · Espace coach",
+            texte: "La plateforme que nous développons pour GLB Coaching : sportifs, programmes, agenda et paiements, au même endroit.",
+            lien: "Voir l’étude de cas Coory",
+            cible: "coory",
+          },
+          {
+            nom: "Nexus",
+            categorie: "Notre outil interne · Prospection B2B",
+            texte: "Notre propre logiciel de prospection, construit autour de notre façon de travailler, de la recherche d’entreprises au premier contact.",
+            lien: "Voir l’étude de cas Nexus",
+            cible: "nexus",
+          },
+        ],
+      },
     },
     {
       type: "conseil",

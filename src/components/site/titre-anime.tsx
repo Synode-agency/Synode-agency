@@ -32,9 +32,14 @@ const SANS_MOUVEMENT = "(prefers-reduced-motion: reduce)";
  * montant, et la boucle démarre. Elle se met en pause quand la section
  * n'est plus visible.
  *
- * Accessibilité : le titre porte la phrase entière (`aria-label`) ; les
- * mots animés et les traits sont cachés aux lecteurs d'écran. Sans
- * mouvement (`prefers-reduced-motion`), la phrase entière s'affiche, sans
+ * UNE SEULE PHRASE DANS LE TEXTE DE LA PAGE (04/12/2026, audit SEO) : les
+ * mots de la boucle ne sont plus du texte. Chacun est dans `data-texte` et
+ * la feuille de style le dessine (`::before`). Avant, Google lisait tous
+ * les mots à la suite (« Conçus pour lesentreprises.indépendants.… »).
+ * Seule la phrase entière (`.titre-anime-statique`) est du texte : cachée
+ * à l'écran tant que la boucle tourne, mais lue par Google et par les
+ * lecteurs d'écran ; la boucle et les traits leur sont cachés. Sans
+ * mouvement (`prefers-reduced-motion`), c'est elle qui s'affiche, sans
  * boucle (la feuille de style s'en charge).
  */
 export function TitreAnime({
@@ -109,24 +114,22 @@ export function TitreAnime({
   return (
     <div ref={blocRef} className="titre-anime">
       {eyebrow ? <p className="titre-anime-etiquette">{eyebrow}</p> : null}
-      <h2 className="titre-anime-h2" aria-label={full.replace(/\.$/, "")}>
+      <h2 className="titre-anime-h2">
+        {/* La boucle : ses mots sont dessinés par la feuille de style. */}
         <span className="titre-anime-boucle" aria-hidden="true">
-          <span className="titre-anime-fixe">{prefix}</span>
+          <span className="titre-anime-fixe" data-texte={prefix} />
           <span className="titre-anime-fente">
             {rotating.map((mot) => (
-              <span key={mot} className="titre-anime-reserve">
-                {mot}
-              </span>
+              <span key={mot} className="titre-anime-reserve" data-texte={mot} />
             ))}
             {rotating.map((mot, j) => (
-              <span key={mot} className={`titre-anime-mot ${etat(j)}`}>
-                {mot}
-              </span>
+              <span key={mot} className={`titre-anime-mot ${etat(j)}`} data-texte={mot} />
             ))}
           </span>
         </span>
-        {/* Sans mouvement : la phrase entière, la fin en serif italique bleu. */}
-        <span className="titre-anime-statique" aria-hidden="true">
+        {/* La phrase entière, seul texte du titre ; affichée sans mouvement,
+            la fin en serif italique bleu. */}
+        <span className="titre-anime-statique">
           {full.slice(0, full.length - fullEnd.length)}
           <span className="titre-anime-fin">{fullEnd}</span>
         </span>

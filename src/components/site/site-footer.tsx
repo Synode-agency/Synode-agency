@@ -22,9 +22,10 @@ const linkedin = organizationProfiles.find((u) => u.includes("linkedin.com"));
  * Puis le copyright et les deux pages légales. Sur téléphone, une seule
  * colonne, le contact juste sous « Contact ».
  *
- * La mention de l'entité contractante (Productions Associées ASBL) n'y est
- * pas : le brief la laisse « à vérifier », elle reste donc dans les mentions
- * légales tant qu'Antonino n'a pas tranché.
+ * LES MENTIONS DEMANDÉES PAR SMART (mail du 04/12/2026, accord d'Antonino
+ * le 05/12) : « Sur rendez-vous » sous la ville, et la phrase de
+ * Productions Associées asbl, qui porte l'activité, sur sa propre ligne
+ * sous le copyright (`entite`). Le détail reste dans les mentions légales.
  *
  * `site` est passé par la page (`Shell`) au lieu d'être lu ici dans tout le
  * contenu (28/11/2026) : la page d'erreur, un composant client, affiche
@@ -72,6 +73,7 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
               </a>
             )}
             <span className={s.place}>{site.location}</span>
+            <span className={s.place}>{site.rendezVous}</span>
           </div>
         </div>
 
@@ -87,6 +89,7 @@ export function SiteFooter({ locale, site }: { locale: Locale; site: SiteContent
               {site.legalLinks.privacy}
             </Link>
           </nav>
+          <p className={s.entite}>{site.entite}</p>
         </div>
       </div>
     </footer>

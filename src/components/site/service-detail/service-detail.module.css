@@ -249,12 +249,15 @@ main > .appel {
   color: #c9d1de;
 }
 
-/* Le titre, sur deux lignes : la graisse et l'arrivée de celui de la page
-   Services (chaque ligne par la gauche, la seconde 200 ms après), UN PEU
-   PLUS PETIT (62px sur 1440px au lieu de 70, 28/11/2026, demande
-   d'Antonino : « ils sont vraiment grands ») ; la taille baisse encore si
-   une ligne ne tient plus dans sa colonne (la plus longue, « pour ceux
-   qui les utilisent. », fait 10,16 fois la taille du titre). */
+/* Le titre : la graisse et l'arrivée de celui de la page Services (chaque
+   ligne par la gauche, l'une après l'autre), UN PEU PLUS PETIT (62px sur
+   1440px au lieu de 70, 28/11/2026, demande d'Antonino : « ils sont
+   vraiment grands »).
+   SUR TÉLÉPHONE ET TABLETTE, trois ou quatre lignes (les « morceaux »,
+   04/12/2026, audit SEO : il nomme le service) ; la taille baisse si l'une
+   ne tient plus dans la largeur (la plus longue, « pour ceux qui les
+   utilisent. », fait 10,16 fois la taille du titre).
+   SUR ORDINATEUR, DEUX LIGNES (05/12/2026, demande d'Antonino), plus bas. */
 .heroTitre {
   max-width: none;
   margin: 28px 0 0;
@@ -270,8 +273,27 @@ main > .appel {
   display: block;
   animation: sd-par-la-gauche 1600ms var(--anim-ease) both;
 }
-.heroLigne2 {
+/* Sur ordinateur, la seconde ligne 200 ms après la première ; la phrase, à
+   450 ms, arrive après. */
+.heroLigne:nth-child(2) {
   animation-delay: 200ms;
+}
+/* LES DEUX LIGNES SUR ORDINATEUR (05/12/2026, demande d'Antonino : « tu
+   peux aller plus loin dans le bloc », l'image du fond n'est qu'un décor) :
+   le titre prend toute la largeur du hero, chaque ligne y tient d'une
+   traite, et la taille baisse si la plus longue ne tient plus (« Intégration
+   de logiciels : des outils » fait 14,86 fois la taille du titre). La
+   phrase garde sa largeur de lecture (560px). */
+@media (min-width: 1025px) {
+  .heroTexte {
+    grid-column: 1 / -1;
+  }
+  .heroTitre {
+    font-size: min(62px, 100cqi / 15.2);
+  }
+  .heroLigne {
+    white-space: nowrap;
+  }
 }
 .heroAccent {
   padding-right: 0.04em;
@@ -335,6 +357,18 @@ main > .appel {
   .heroTexte {
     grid-column: 1 / -1;
   }
+  /* Les morceaux passent à la ligne et arrivent chacun à leur tour : le
+     deuxième 200 ms après le premier, puis 100 ms de plus par morceau
+     (`--rang`, donné par la page) ; la phrase, à 450 ms, arrive toujours
+     après le dernier. */
+  .heroLigne {
+    animation: none;
+  }
+  .heroMorceau {
+    display: block;
+    animation: sd-par-la-gauche 1600ms var(--anim-ease) both;
+    animation-delay: calc(var(--rang, 0) * 100ms + min(var(--rang, 0), 1) * 100ms);
+  }
 }
 
 @media (max-width: 767px) {
@@ -344,7 +378,7 @@ main > .appel {
   }
   /* Sur téléphone, tout monte en fondu : un glissement latéral s'y lit
      comme une secousse. */
-  .heroLigne,
+  .heroMorceau,
   .heroPhrase {
     animation-name: sd-monte;
     animation-duration: 900ms;
@@ -608,6 +642,92 @@ main > .appel {
     font-size: 16px;
   }
   .lignePour {
+    margin-top: 4px;
+  }
+}
+
+/* LES EXEMPLES SOUS LA LISTE (04/12/2026, audit SEO, choix « A »
+   d'Antonino, `ListeExemples`) : à 96px de la liste, un petit titre et, à
+   sa droite, le lien vers toutes les réalisations ; puis les lignes, dans
+   la grille de la liste (`.ligne`, son fond gris au survol compris). Toute
+   la ligne est cliquable : le lien s'étend sur elle et sur toute la
+   largeur de l'écran, comme le fond gris (`::after`). Sous 1024px, le lien
+   vers toutes les réalisations passe sous les lignes. */
+.exemples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "titre tout"
+    "liste liste";
+  align-items: baseline;
+  row-gap: 22px;
+  column-gap: 2rem;
+  margin-top: clamp(72px, 6.67vw, 96px);
+}
+.exemplesTitre {
+  grid-area: titre;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--z-encre);
+}
+.exemples > .liste {
+  grid-area: liste;
+}
+.exemplesTout,
+.exempleLien {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--z-bleu);
+  text-decoration: none;
+}
+.exemplesTout {
+  grid-area: tout;
+  justify-self: end;
+  font-size: 14px;
+}
+.exempleLien {
+  font-size: 15px;
+}
+.exempleLien::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+}
+.exempleCategorie {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--z-texte);
+}
+.exemplesTout svg,
+.exempleLien svg {
+  flex: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .exemple:hover .exempleLien svg,
+  .exemplesTout:hover svg {
+    transform: translateX(5px);
+  }
+}
+@media (max-width: 1024px) {
+  .exemples {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "titre"
+      "liste"
+      "tout";
+    row-gap: 18px;
+  }
+  .exemplesTout {
+    justify-self: start;
     margin-top: 4px;
   }
 }
@@ -1605,6 +1725,7 @@ main > .appel {
 /* Sans mouvement : tout est là d'emblée. */
 @media (prefers-reduced-motion: reduce) {
   .heroLigne,
+  .heroMorceau,
   .heroPhrase,
   .panneauContenu {
     animation: none;

@@ -6,7 +6,7 @@ export const nexus = {
   status: "live",
   summary: "A B2B prospecting tool that gathers data and ranks leads.",
   note: "Demo shown with fictitious data",
-  metaTitle: "Nexus · Work · Synode",
+  metaTitle: "Nexus · Work · Synode Agency",
   metaDescription: "Nexus, Synode’s B2B prospecting tool: find companies, qualify them with AI and prepare a first approach.",
   sector: "Sales prospecting · internal tool",
   year: "2026",

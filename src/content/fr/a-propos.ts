@@ -9,7 +9,7 @@ const N = " ";
 
 export const aPropos: PageAPropos = {
   meta: {
-    title: "À propos · Développement logiciel & IA à Bruxelles · Synode",
+    title: "À propos · Développement logiciel & IA à Bruxelles · Synode Agency",
     description:
       "Agence de développement logiciel et d’IA fondée à Bruxelles par deux développeurs. Nous concevons, construisons et maintenons nous-mêmes chaque solution.",
   },

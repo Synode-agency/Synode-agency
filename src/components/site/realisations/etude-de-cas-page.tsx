@@ -12,6 +12,7 @@ import { sansVeuve } from "@/lib/sans-veuve";
 import { NexusShowcase } from "./nexus-showcase";
 import { CooryVisuel } from "./coory-visuel";
 import s from "./realisations.module.css";
+import { organizationName } from "@/lib/organization";
 
 /** Un titre de section, ses mots entre astérisques en couleur. */
 function Titre({ texte, className }: { texte: string; className?: string }) {
@@ -90,7 +91,7 @@ export function EtudeDeCasPage({ locale, etude }: { locale: Locale; etude: Etude
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Synode", item: `${siteUrl}${homePath(locale)}` },
+      { "@type": "ListItem", position: 1, name: organizationName, item: `${siteUrl}${homePath(locale)}` },
       { "@type": "ListItem", position: 2, name: hero.ariane.realisations, item: `${siteUrl}${realisations}` },
       { "@type": "ListItem", position: 3, name: etude.nom, item: `${siteUrl}${path(locale, `${ROUTES.work}/${etude.slug}`)}` },
     ],

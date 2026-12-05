@@ -10,7 +10,7 @@ const N = " ";
 
 export const pageRealisations: PageRealisations = {
   meta: {
-    title: "Réalisations · Logiciels, IA et sites web · Synode",
+    title: "Réalisations · Logiciels, IA et sites web · Synode Agency",
     description:
       "Logiciels, intelligence artificielle et sites web : Nexus, Coory et les sites que Synode a conçus pour ses clients, à Bruxelles.",
   },
@@ -113,7 +113,7 @@ export const nexus: EtudeDeCas = {
   slug: "nexus",
   nom: "Nexus",
   meta: {
-    title: "Nexus · Étude de cas · Synode",
+    title: "Nexus, logiciel de prospection commerciale avec IA · Synode Agency",
     description:
       "Nexus, le logiciel de prospection de Synode : veille des entreprises, qualification par l’IA et premier message préparé, chaque envoi validé par une personne.",
   },
@@ -123,6 +123,7 @@ export const nexus: EtudeDeCas = {
     texte:
       "Nexus est le logiciel que nous utilisons chaque jour pour trouver de nouveaux clients. Il fait le travail de veille et de qualification, et prépare un premier contact pertinent.",
     illustration: "Démonstration animée de Nexus sur ordinateur et téléphone",
+    apercu: "Nexus sur ordinateur et téléphone : la vue d’ensemble de la prospection, avec le nombre d’entreprises repérées, qualifiées et contactées, et leur répartition par statut.",
   },
   contexte: {
     etiquette: "Le contexte",
@@ -227,7 +228,7 @@ export const coory: EtudeDeCas = {
   slug: "coory",
   nom: "Coory",
   meta: {
-    title: "Coory · Étude de cas · Synode",
+    title: "Coory, plateforme de coaching sportif avec IA · Synode Agency",
     description:
       "Coory, l’espace coach de GLB Coaching développé par Synode : sportifs, programmes, agenda et paiements réunis, avec un assistant IA validé par le coach.",
   },
@@ -237,6 +238,7 @@ export const coory: EtudeDeCas = {
     texte:
       "Une idée de GLB Coaching, coach sportif à Bruxelles, que nous développons pour lui. L’espace coach réunit ses sportifs, ses programmes, son agenda et ses paiements, avec un assistant IA pour l’aider au quotidien. Il est aujourd’hui en bêta.",
     illustration: "Démonstration animée de Coory sur ordinateur et téléphone",
+    apercu: "Coory sur ordinateur et téléphone : la liste des tâches du coach et l’assistant IA qui vient de créer un programme running de 12 semaines.",
   },
   contexte: {
     etiquette: "Le contexte",

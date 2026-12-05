@@ -3,12 +3,12 @@ import type { ServicePageContent } from "../../service-page-types";
 /** THE “WEBSITES & MOBILE APPS” PAGE (`/en/services/web`), the English version of `fr/service-pages/web.ts`. */
 export const web = {
   key: "web",
-  metaTitle: "Websites and mobile apps · Synode",
+  metaTitle: "Website and mobile app development in Brussels · Synode Agency",
   metaDescription:
-    "Polished websites and iPhone and Android apps, designed for your customers and built to last. Free 30-min call.",
+    "Website and iPhone and Android app development in Brussels: polished, fast and connected to your tools. Free 30-min call.",
   hero: {
     ariane: { libelle: "Breadcrumb", services: "Services", nom: "Websites & mobile apps" },
-    lignes: ["An online presence", "*that reflects you.*"],
+    lignes: [["Websites and", "mobile apps"], ["*that reflect you.*"]],
     texte: "Polished websites and iPhone and Android apps, designed for your customers and built to last.",
     photo: "/images/services/service-web.webp",
     focus: "64% 45%",
@@ -58,6 +58,19 @@ export const web = {
         },
       ],
       note: "Always included: several languages (FR, NL, EN), fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores.",
+      exemples: {
+        titre: "Examples",
+        tout: "All our work",
+        items: [
+          {
+            nom: "Our client websites",
+            categorie: "Websites",
+            texte: "Bâtisseurs d’Espoir, BEHYBRID Run Club, Baert Antiquités and Group Cleaning & Services: a non-profit, a community, a shop and a company.",
+            lien: "See our client websites",
+            cible: "sites",
+          },
+        ],
+      },
     },
     {
       type: "revele",

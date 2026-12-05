@@ -129,6 +129,16 @@
   color: var(--text-mono);
 }
 
+/* La phrase de Smart (Productions Associées asbl) : toute la largeur, sur
+   sa propre ligne sous le copyright et les liens légaux, plus petite que
+   le reste du bas de page (10,5px, demande d'Antonino du 05/12/2026). */
+.entite {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.65625rem;
+  line-height: 1.5;
+}
+
 .legal {
   display: flex;
   flex-wrap: wrap;

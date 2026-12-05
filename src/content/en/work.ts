@@ -1,7 +1,7 @@
 import type { SiteContent } from "../types";
 
 export const work = {
-  metaTitle: "Our work · Synode",
+  metaTitle: "Our work · Synode Agency",
   metaDescription: "Tools built by Synode and running in production: B2B prospecting, AI-assisted coaching…",
   hero: {
     eyebrow: "Work",

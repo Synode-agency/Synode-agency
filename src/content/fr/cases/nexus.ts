@@ -11,7 +11,7 @@ export const nexus = {
   status: "live",
   summary: "Un outil de prospection B2B qui rassemble les données et priorise les prospects.",
   note: "Démo présentée avec des données fictives",
-  metaTitle: "Nexus · Réalisations · Synode",
+  metaTitle: "Nexus · Réalisations · Synode Agency",
   metaDescription: "Nexus, l’outil de prospection B2B de Synode : rechercher des entreprises, les qualifier avec l’IA et préparer un premier contact.",
   sector: "Prospection commerciale · outil interne",
   year: "2026",
