@@ -85,7 +85,7 @@ export const contact = {
       },
       {
         titre: "On vous propose un cadrage.",
-        texte: "Ce qu’on construit, le délai et le prix, fixés par écrit. Vous décidez ensuite, à votre rythme.",
+        texte: "Payant puis déduit du projet, il fixe par écrit ce qu’on construit, le délai et le prix. Vous décidez ensuite, à votre rythme.",
       },
     ],
   },

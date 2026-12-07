@@ -50,6 +50,11 @@ export const logiciel = {
           pour: ["Pour", "les entreprises et les indépendants"],
         },
         {
+          titre: "Logiciels de bureau",
+          texte: "Un logiciel installé sur les ordinateurs de votre équipe, qui fonctionne même sans connexion et se relie à vos autres outils.",
+          pour: ["Pour", "les entreprises qui travaillent sur ordinateur au quotidien"],
+        },
+        {
           titre: "Outils internes et back-office",
           texte:
             "Planning, interventions, stocks, devis, facturation : un seul outil pour votre équipe, avec les bons accès pour chacun.",
@@ -118,7 +123,7 @@ export const logiciel = {
           texte:
             "Un employé, un responsable et un client ne voient pas les mêmes informations. Vous décidez qui peut consulter, modifier ou supprimer quoi.",
         },
-        { titre: "Des sauvegardes automatiques", texte: "Vos données sont copiées chaque jour. En cas de problème, on les restaure." },
+        { titre: "Des sauvegardes automatiques", texte: "Vos données sont copiées chaque jour. En cas de problème, elles peuvent être restaurées." },
         {
           titre: "Un historique des modifications",
           texte: "Vous savez qui a changé quoi, et quand. Une erreur se retrouve et se corrige facilement.",
@@ -134,7 +139,7 @@ export const logiciel = {
         },
       ],
       apres:
-        "Le code vous *appartient.* Si un jour vous changez de prestataire, vous repartez avec tout : le code, les données et la documentation.",
+        "Une fois le projet payé, le code vous *appartient.* Si un jour vous changez de prestataire, vous repartez avec tout : le code, les données et la documentation.",
     },
     {
       type: "etapes",
@@ -144,7 +149,7 @@ export const logiciel = {
       etapes: [
         {
           titre: "Cadrage",
-          texte: "On comprend votre activité et on écrit ensemble ce que le logiciel doit faire, en combien de temps et pour quel prix.",
+          texte: "Payant puis déduit du projet : on comprend votre activité et on écrit ensemble ce que le logiciel doit faire, en combien de temps et pour quel prix.",
         },
         { titre: "Maquettes", texte: "Vous voyez les écrans avant le développement et vous les validez avec votre équipe." },
         {
@@ -155,7 +160,7 @@ export const logiciel = {
           titre: "Mise en ligne",
           texte: "On installe le logiciel, on importe vos données et on forme les personnes qui vont l’utiliser.",
         },
-        { titre: "Évolutions", texte: "Le logiciel grandit avec vous : nouvelles fonctionnalités, maintenance et mises à jour." },
+        { titre: "Évolutions", texte: "Le logiciel grandit avec vous : maintenance et mises à jour par abonnement, nouvelles fonctionnalités sur devis." },
       ],
     },
   ],
@@ -173,11 +178,11 @@ export const logiciel = {
     items: [
       {
         q: "Le code nous appartient-il ?",
-        a: "Oui. Le code, les données et la documentation vous appartiennent. Vous pouvez changer de prestataire sans repartir de zéro.",
+        a: "Oui, une fois le projet payé. Le code, les données et la documentation vous appartiennent. Vous pouvez changer de prestataire sans repartir de zéro.",
       },
       {
         q: "Combien coûte un logiciel sur mesure ?",
-        a: "Cela dépend du périmètre. Le cadrage écrit fixe ce qu’on construit, en combien de temps et pour quel prix, avant le moindre développement.",
+        a: "Cela dépend du périmètre. Le cadrage écrit, payant puis déduit du projet, fixe ce qu’on construit, en combien de temps et pour quel prix, avant le moindre développement.",
       },
       {
         q: "Peut-on commencer petit ?",
@@ -193,7 +198,7 @@ export const logiciel = {
       },
       {
         q: "Que se passe-t-il après la livraison ?",
-        a: "Pour la maintenance, les mises à jour de sécurité et les nouvelles fonctionnalités, un abonnement mensuel est proposé dès le devis.",
+        a: "La maintenance et les mises à jour de sécurité passent par un abonnement mensuel, chiffré dès le devis. Chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
       },
     ],
   },

@@ -45,6 +45,11 @@ export const software = {
           pour: ["For", "companies and freelancers"],
         },
         {
+          titre: "Desktop software",
+          texte: "Software installed on your team’s computers, which works even offline and connects to your other tools.",
+          pour: ["For", "companies that work on computers every day"],
+        },
+        {
           titre: "Internal tools and back office",
           texte:
             "Scheduling, field jobs, stock, quotes, invoicing: one tool for your team, with the right access for everyone.",
@@ -112,14 +117,14 @@ export const software = {
           texte:
             "An employee, a manager and a client don’t see the same information. You decide who can view, edit or delete what.",
         },
-        { titre: "Automatic backups", texte: "Your data is copied every day. If something goes wrong, we restore it." },
+        { titre: "Automatic backups", texte: "Your data is copied every day. If something goes wrong, it can be restored." },
         { titre: "Change history", texte: "You know who changed what, and when. A mistake is easy to find and fix." },
         { titre: "Secure sign-in", texte: "Protected passwords, two-factor authentication if needed and encrypted communications." },
         { titre: "Tests before every update", texte: "A new version doesn’t break what already worked." },
         { titre: "Clear, documented code", texte: "Another developer can take over your software without relearning everything." },
       ],
       apres:
-        "The code *belongs to you.* If you ever change providers, you take everything with you: the code, the data and the documentation.",
+        "Once the project is paid for, the code *belongs to you.* If you ever change providers, you take everything with you: the code, the data and the documentation.",
     },
     {
       type: "etapes",
@@ -129,12 +134,12 @@ export const software = {
       etapes: [
         {
           titre: "Scoping",
-          texte: "We get to know your business and, together, set out in writing what the software must do, how long it will take and what it will cost.",
+          texte: "Paid, then deducted from the project: we get to know your business and, together, set out in writing what the software must do, how long it will take and what it will cost.",
         },
         { titre: "Mockups", texte: "You see the screens before development and approve them with your team." },
         { titre: "Development", texte: "We move forward in stages and you test each part as we go, on your real cases." },
         { titre: "Go-live", texte: "We install the software, import your data and train the people who will use it." },
-        { titre: "Ongoing development", texte: "The software grows with you: new features, maintenance and updates." },
+        { titre: "Ongoing development", texte: "The software grows with you: maintenance and updates by subscription, new features on a quote." },
       ],
     },
   ],
@@ -148,15 +153,15 @@ export const software = {
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
         q: "Does the code belong to us?",
-        a: "Yes. The code, the data and the documentation belong to you. You can change providers without starting from scratch.",
+        a: "Yes, once the project is paid for. The code, the data and the documentation belong to you. You can change providers without starting from scratch.",
       },
       {
         q: "How much does custom software cost?",
-        a: "It depends on the size of the project. Before any development starts, the written scope sets out what we build, how long it takes and what it costs.",
+        a: "It depends on the size of the project. Before any development starts, the written scope, paid and then deducted from the project, sets out what we build, how long it takes and what it costs.",
       },
       {
         q: "Can we start small?",
@@ -172,7 +177,7 @@ export const software = {
       },
       {
         q: "What happens after delivery?",
-        a: "For maintenance, security updates and new features, we offer a monthly subscription, priced upfront in the quote.",
+        a: "Maintenance and security updates are covered by a monthly subscription, priced upfront in the quote. Each new feature gets its own quote.",
       },
     ],
   },

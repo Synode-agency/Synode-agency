@@ -38,7 +38,7 @@ export const legalTexts: LegalTexts = {
       blocks: [
         "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
         "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
-        "Meetings with Synode are by appointment. An assignment only starts once the client has signed a quote.",
+        "Meetings with Synode are by appointment. No assignment, scoping included, starts until the client has signed a quote.",
       ],
     },
     {
@@ -59,7 +59,7 @@ export const legalTexts: LegalTexts = {
       title: "5. Intellectual property",
       blocks: [
         "The text, illustrations, graphic elements and logo on this website are protected by copyright. Any reproduction or reuse, in whole or in part, requires Synode’s prior written permission.",
-        "Rights to the deliverables produced for a client (code, software, documents) and any transfer of those rights are defined in the signed quote.",
+        "Once the project has been paid for, the rights to the deliverables produced for a client (code, software, documents) belong to the client. The terms are set out in the signed quote.",
         "Third-party trademarks, logos and software mentioned on this website belong to their respective owners. Mentioning them does not imply any partnership.",
       ],
     },
@@ -128,7 +128,7 @@ export const legalTexts: LegalTexts = {
             "**Netlify** (United States): hosting the website and receiving form submissions;",
             "**Cal.com** (United States): managing bookings;",
             "**Hostinger** (Cyprus): hosting the mailbox;",
-            "**Google Ireland** (Ireland): the calendar connected to Cal.com and the Gmail contact inbox;",
+            "**Google Ireland** (Ireland): the calendar connected to Cal.com, Google Meet video calls and the Gmail contact inbox;",
             "**Anthropic** (United States): analysing the public information about the companies we prospect, using the Claude AI;",
             "**Supabase** (Singapore): the database for our prospecting tool.",
           ],

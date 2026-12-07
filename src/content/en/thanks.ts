@@ -14,11 +14,11 @@ export const thanks = {
     },
     {
       title: "Our reply",
-      text: "We’ll read your request and get back to you by email.",
+      text: "We’ll read your request and get back to you as soon as possible.",
     },
     {
-      title: "A call, if it’s urgent",
-      text: "Sending this message doesn’t book a meeting. To set one up, book a call directly.",
+      title: "If it’s urgent",
+      text: "Email us at contact@synode-agency.com. You can also book a call directly.",
     },
   ],
   bookCta: ctaLabel.en,

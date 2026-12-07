@@ -66,13 +66,13 @@ export const aPropos: PageAPropos = {
         titre: "Tout est écrit avant de commencer.",
         sousTitre: "Ce qu’on construit, le délai, le prix.",
         texte:
-          "Le cadrage fixe le projet par écrit. Vous le validez avant la première ligne de code, et chaque changement est chiffré à part.",
+          "Le cadrage, payant puis déduit du projet, fixe tout par écrit. Vous le validez avant la première ligne de code, et chaque changement est chiffré à part.",
       },
       {
         titre: "On reste là après.",
         sousTitre: "Mise en ligne, formation et suivi.",
         texte:
-          "Nous installons la solution, formons votre équipe et restons joignables. Les évolutions et le suivi peuvent continuer par contrat.",
+          "Nous installons la solution, formons votre équipe et restons joignables. La maintenance continue par abonnement, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const aPropos: PageAPropos = {
       {
         service: "ai",
         titre: "Intelligence artificielle & automatisation",
-        texte: "Des assistants qui trient, rédigent et répondent, avec un accès limité et une validation humaine.",
+        texte: "Des agents IA qui trient, rédigent et répondent, avec un accès limité et une validation humaine, au niveau que vous choisissez.",
       },
       {
         service: "connect",

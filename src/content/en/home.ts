@@ -1,7 +1,7 @@
 import type { SiteContent } from "../types";
 
 export const home = {
-  metaTitle: "Synode Agency · Software development & AI in Brussels",
+  metaTitle: "Synode Agency · Software development & AI agency in Brussels",
   metaDescription: "Custom software, AI agents, integrations and websites in Brussels, from freelancers to large companies. Free 30-min call.",
 
   hero: {
@@ -20,12 +20,12 @@ export const home = {
     logosLabel: "Clients who trust us",
     logos: [
       { src: "/clients/behybrid.png", alt: "BEHYBRID", width: 900, height: 90, display: 16 },
-      { src: "/clients/betapro.png", alt: "Betapro, construction and renovation", width: 198, height: 160, display: 48 },
+      { src: "/clients/betapro.png", alt: "BetaPro, construction and renovation", width: 198, height: 160, display: 48 },
       { src: "/clients/baert.png", alt: "Baert", width: 434, height: 88, display: 24 },
       { src: "/clients/picarle.png", alt: "Picarle Rénovation", width: 155, height: 160, display: 48 },
       { src: "/clients/group-cleaning.png", alt: "Group Cleaning & Services", width: 133, height: 160, display: 48 },
       { src: "/clients/glb-coaching.png", alt: "GLB Coaching", width: 437, height: 160, display: 32 },
-      { src: "/clients/batisseurs-espoir.png", alt: "Bâtisseurs d’espoir (non-profit)", width: 460, height: 160, display: 36 },
+      { src: "/clients/batisseurs-espoir.png", alt: "Bâtisseurs d’Espoir (non-profit)", width: 460, height: 160, display: 36 },
     ] as readonly { src: string; alt: string; width: number; height: number; display: number }[],
     rating: "",
     quote: { text: "", author: "" },
@@ -61,7 +61,7 @@ export const home = {
       {
         key: "ai",
         title: "Artificial intelligence & automation",
-        text: "Automations, AI assistants",
+        text: "Automations, AI agents",
         image: "/images/services/service-ia.webp",
         focus: "55% 38%",
       },
@@ -100,8 +100,8 @@ export const home = {
     },
     etapes: [
       { debut: "A", cle: "30-min call.", description: "You tell us about your business and what you’d like to improve." },
-      { debut: "A", cle: "written scope.", description: "What we build, how long it takes, what it costs." },
-      { debut: "Delivery and", cle: "support.", description: "We set it up, train your team and stay available." },
+      { debut: "A", cle: "written scope.", description: "Paid, then deducted from the project: what we build, how long it takes, what it costs." },
+      { debut: "Delivery and", cle: "ongoing support.", description: "We set it up, train your team, then maintenance continues by subscription." },
     ],
   },
 
@@ -136,11 +136,11 @@ export const home = {
       },
       {
         texte:
-          "For a non-profit like ours, every hour counts. Synode helped us automate what was eating up our time, without ever making things complicated.",
+          "For a non-profit like ours, every hour counts. Synode built our website in four languages, easy to keep up to date, without ever making things complicated.",
         cle: "every hour counts",
         nom: "Paolo L.",
         poste: "Founder",
-        entreprise: "Bâtisseurs d’espoir",
+        entreprise: "Bâtisseurs d’Espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
         valide: true,
       },
@@ -171,12 +171,12 @@ export const home = {
     more: "Any other questions?",
     items: [
       {
-        q: "Do we need new software?",
+        q: "Do we have to replace the software we already use?",
         a: "No. We start with the tools you already use and connect them. We only replace what truly gets in the way.",
       },
       {
         q: "How much does it cost?",
-        a: "The first call is free. Scoping is billed, then deducted from the project price. The quote lists development, running costs and future changes separately.",
+        a: "The first call is free. Scoping is billed, then deducted from the project price. The quote sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately, and each new feature gets its own quote.",
       },
       {
         q: "How long does it take?",

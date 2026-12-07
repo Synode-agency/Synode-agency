@@ -13,7 +13,7 @@ export const pageRealisations: PageRealisations = {
   },
   hero: {
     lignes: ["Tools in production,", "built for *real use.*"],
-    texte: "Software, artificial intelligence and websites: here is what we have built for our clients.",
+    texte: "Software, artificial intelligence and websites: here is what we have built for our clients, starting with ourselves.",
   },
   libelles: {
     fait: "What we did:",
@@ -73,7 +73,7 @@ export const pageRealisations: PageRealisations = {
         url: "https://www.behybridrunclub.com/",
         description:
           "A Brussels run club that brings runners of every level together each week. A site that captures the club’s energy, with its calendar of runs.",
-        fait: "web identity, club website, events calendar",
+        fait: "web identity, club website, events calendar, newsletter",
       },
       {
         nom: "Baert Antiquités",
@@ -90,7 +90,7 @@ export const pageRealisations: PageRealisations = {
         image: { src: "/images/realisations/groupservices.png", largeur: 1425, hauteur: 891, alt: "Home page of Group Cleaning & Services" },
         categorie: "Company · Services website",
         domaine: "groupservices.be",
-        url: "https://www.groupservices.be/fr/services/desinfection/",
+        url: "https://www.groupservices.be/fr/",
         description:
           "A professional cleaning company. Each service has its own page and a detailed quote form: surface area, frequency and timing.",
         fait: "the whole website, from design to development, copywriting included: service pages, quote forms, multilingual site",
@@ -104,7 +104,7 @@ export const pageRealisations: PageRealisations = {
     accent: "the next one",
     titreApres: "?",
     texte:
-      "Software, a website, an app, an AI agent or tools to connect: describe your project in one sentence and we’ll talk it through in 30 minutes.",
+      "Software, a website, an app, an AI agent or tools to connect: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
 };
 
@@ -194,7 +194,7 @@ export const nexus: EtudeDeCas = {
     ],
   },
   demo: {
-    etiquette: "A demo, not a product",
+    etiquette: "A demo preview",
     titre: "A tool we *keep for ourselves.*",
     texte:
       "Nexus is our own prospecting software: we use it for our business and it is not for sale. The demo shows it with fictitious companies and people, and nothing in it is ever actually sent. We can, however, design a similar custom solution for your sales team.",
@@ -222,7 +222,7 @@ export const nexus: EtudeDeCas = {
     accent: "your\u00a0team",
     titreApres: "?",
     texte:
-      "Your criteria, your sources, your CRM: describe how you prospect in one sentence and in 30 minutes we’ll tell you what a custom tool could do.",
+      "Your criteria, your sources, your CRM: describe how you prospect in one sentence and on a 30-minute call we’ll tell you what a custom tool could do.",
   },
   suivant: { libelle: "Next project", slug: "coory", nom: "Coory" },
 };
@@ -314,7 +314,7 @@ export const coory: EtudeDeCas = {
   demo: {
     etiquette: "Live demo",
     titre: "Try Coory *for yourself.*",
-    texte: "A shared demo account, AI assistant included. Don’t enter any real data: everything is reset every night.",
+    texte: "A shared demo account, AI assistant included. Coory is currently available in French only. Don’t enter any real data: everything is reset every night.",
     bouton: "Open the demo",
     nouvelOnglet: "(new tab)",
     lien: "coory",
@@ -340,7 +340,7 @@ export const coory: EtudeDeCas = {
     accent: "your\u00a0business",
     titreApres: "?",
     texte:
-      "A gym, a club or a coaching business that wants to run everything from one place: describe what you need in one sentence and we’ll talk it through in 30 minutes.",
+      "A gym, a club or a coaching business that wants to run everything from one place: describe what you need in one sentence and we’ll talk it through on a 30-minute call.",
   },
   suivant: { libelle: "Previous project", slug: "nexus", nom: "Nexus" },
 };

@@ -16,7 +16,7 @@ export const pageRealisations: PageRealisations = {
   },
   hero: {
     lignes: ["Des outils en production,", "construits pour *un vrai usage.*"],
-    texte: `Logiciels, intelligence artificielle et sites web${N}: voici ce que nous avons conçu pour nos clients.`,
+    texte: `Logiciels, intelligence artificielle et sites web${N}: voici ce que nous avons conçu pour nos clients, à commencer par nous-mêmes.`,
   },
   libelles: {
     fait: `Ce qu’on a fait${N}:`,
@@ -75,7 +75,7 @@ export const pageRealisations: PageRealisations = {
         url: "https://www.behybridrunclub.com/",
         description:
           "Un run club bruxellois qui réunit des coureurs de tous niveaux chaque semaine. Un site à l’énergie du club, avec le calendrier des sorties.",
-        fait: "identité web, site du club, calendrier des événements",
+        fait: "identité web, site du club, calendrier des événements, newsletter",
       },
       {
         nom: "Baert Antiquités",
@@ -92,7 +92,7 @@ export const pageRealisations: PageRealisations = {
         image: { src: "/images/realisations/groupservices.png", largeur: 1425, hauteur: 891, alt: "Page d’accueil de Group Cleaning & Services" },
         categorie: "Entreprise · Site de services",
         domaine: "groupservices.be",
-        url: "https://www.groupservices.be/fr/services/desinfection/",
+        url: "https://www.groupservices.be/fr/",
         description: `Une entreprise de nettoyage professionnel. Chaque service a sa page et son formulaire de devis détaillé${N}: surface, fréquence et délai.`,
         fait: `tout le site, du design au développement, textes compris${N}: pages de services, formulaires de devis, site multilingue`,
       },
@@ -193,7 +193,7 @@ export const nexus: EtudeDeCas = {
     ],
   },
   demo: {
-    etiquette: "Une démo, pas un produit",
+    etiquette: "Un aperçu en démo",
     titre: "Un outil que nous *gardons pour nous.*",
     texte: `Nexus est notre propre logiciel de prospection${N}: nous l’utilisons pour notre activité et il n’est pas à vendre. La démo le présente avec des entreprises et des personnes fictives, et aucune action n’y est réellement envoyée. Une solution similaire peut en revanche être conçue sur mesure pour votre équipe commerciale.`,
     bouton: "Ouvrir la démo",

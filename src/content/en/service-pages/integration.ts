@@ -106,8 +106,8 @@ export const integration = {
         },
         {
           titre: "Invoices chased at the right time",
-          chaine: "Invoice issued → reminder with a payment link → alert if a call is needed",
-          texte: "Reminders go out on their own, and your team only steps in when it’s really needed.",
+          chaine: "Invoice issued → follow-up with a payment link → alert if a call is needed",
+          texte: "Follow-ups go out on their own, and your team only steps in when it’s really needed.",
         },
       ],
     },
@@ -134,7 +134,7 @@ export const integration = {
       titre: "How we run *an integration.*",
       phrase: "Before we connect anything, we work out what flows through your business, and why.",
       etapes: [
-        { titre: "Tool audit", texte: "We list your software, what each one holds and what your team copies over by hand." },
+        { titre: "Scoping", texte: "Paid, then deducted from the project: we list your software, what each one holds and what your team copies over by hand." },
         { titre: "Flow mapping", texte: "For each piece of data, we decide which tool is the source of truth and the path the data must follow." },
         {
           titre: "Connection and testing",
@@ -154,7 +154,7 @@ export const integration = {
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
         q: "Is our invoicing software ready for Peppol?",
@@ -166,7 +166,7 @@ export const integration = {
       },
       {
         q: "How long does an integration take?",
-        a: "It depends on the number of tools and the quality of the data. The timeline is set in writing after the audit.",
+        a: "It depends on the number of tools and the quality of the data. The timeline is set in writing at the end of scoping.",
       },
       {
         q: "Who looks after the connections over time?",

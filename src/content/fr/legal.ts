@@ -39,7 +39,7 @@ export const legalTexts: LegalTexts = {
       blocks: [
         "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
         "Ces activités ne relèvent d’aucune profession réglementée : elles ne sont soumises à aucun agrément, ordre professionnel, code de déontologie ni organisme de régulation particulier.",
-        "Les échanges avec Synode se font sur rendez-vous. Une mission ne commence qu’après la signature d’un devis par le client.",
+        "Les échanges avec Synode se font sur rendez-vous. Toute mission, cadrage compris, ne commence qu’après la signature d’un devis par le client.",
       ],
     },
     {
@@ -60,7 +60,7 @@ export const legalTexts: LegalTexts = {
       title: "5. Propriété intellectuelle",
       blocks: [
         "Les textes, illustrations, éléments graphiques et le logo présents sur ce site sont protégés par le droit d’auteur. Toute reproduction ou réutilisation, totale ou partielle, nécessite l’autorisation écrite préalable de Synode.",
-        "Les droits sur les livrables réalisés pour un client (code, logiciels, documents) et leur éventuelle cession sont définis dans le devis signé.",
+        "Une fois le projet payé, les droits sur les livrables réalisés pour un client (code, logiciels, documents) lui appartiennent. Les modalités figurent dans le devis signé.",
         "Les marques, logos et logiciels de tiers cités sur le site appartiennent à leurs titulaires respectifs. Leur mention n’implique aucun partenariat.",
       ],
     },
@@ -129,7 +129,7 @@ export const legalTexts: LegalTexts = {
             "**Netlify** (États-Unis) : hébergement du site et réception du formulaire ;",
             "**Cal.com** (États-Unis) : gestion des réservations ;",
             "**Hostinger** (Chypre) : hébergement de la boîte e-mail ;",
-            "**Google Ireland** (Irlande) : agenda relié à Cal.com et boîte Gmail de contact ;",
+            "**Google Ireland** (Irlande) : agenda relié à Cal.com, visioconférence Google Meet et boîte Gmail de contact ;",
             "**Anthropic** (États-Unis) : analyse, par l’IA Claude, des informations publiques des entreprises que nous prospectons ;",
             "**Supabase** (Singapour) : base de données de notre outil de prospection.",
           ],

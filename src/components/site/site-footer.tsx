@@ -24,7 +24,7 @@ const linkedin = organizationProfiles.find((u) => u.includes("linkedin.com"));
  *
  * LES MENTIONS DEMANDÉES PAR SMART (mail du 04/12/2026, accord d'Antonino
  * le 05/12) : « Sur rendez-vous » sous la ville, et la phrase de
- * Productions Associées asbl, qui porte l'activité, sur sa propre ligne
+ * Productions Associées ASBL, qui porte l'activité, sur sa propre ligne
  * sous le copyright (`entite`). Le détail reste dans les mentions légales.
  *
  * `site` est passé par la page (`Shell`) au lieu d'être lu ici dans tout le

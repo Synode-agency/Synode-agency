@@ -37,6 +37,11 @@ export const web = {
           pour: ["For", "freelancers and service companies"],
         },
         {
+          titre: "Online shops",
+          texte: "Your products online, with payment, stock and delivery.",
+          pour: ["For", "shops and brands that sell online"],
+        },
+        {
           titre: "Online booking and payment",
           texte: "Appointments, bookings or sales, without back-and-forth emails.",
           pour: ["For", "shops, practices and service providers"],
@@ -57,7 +62,7 @@ export const web = {
           pour: ["For", "teams that work away from the office"],
         },
       ],
-      note: "Always included: several languages (FR, NL, EN), fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores.",
+      note: "Always included: French and English, fast loading, accessibility, GDPR, visitor analytics and, for iPhone and Android apps, publishing on the app stores.",
       exemples: {
         titre: "Examples",
         tout: "All our work",
@@ -104,7 +109,7 @@ export const web = {
         },
         {
           titre: "A *first-rate* image.",
-          texte: "A polished website or app builds trust before the very first conversation.",
+          texte: "A polished website or app builds trust before the very first call.",
         },
       ],
     },
@@ -132,11 +137,11 @@ export const web = {
       titre: "From idea *to launch.*",
       phrase: "You approve each step before we move on to the next.",
       etapes: [
-        { titre: "Scoping", texte: "Your goals, your users and the pages or screens, set out in writing along with the price." },
+        { titre: "Scoping", texte: "Paid, then deducted from the project: your goals, your users and the pages or screens, set out in writing along with the price." },
         { titre: "Mockups", texte: "You see each screen before development and approve it." },
         { titre: "Development", texte: "The website or app takes shape, and you test it as we go." },
         { titre: "Launch", texte: "Website go-live or publishing on the app stores, redirects and handover." },
-        { titre: "Ongoing support", texte: "Updates, new pages or features, improvements based on real use." },
+        { titre: "Ongoing support", texte: "Updates through a maintenance subscription; each new page or feature gets its own quote." },
       ],
     },
   ],
@@ -150,7 +155,7 @@ export const web = {
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
         q: "How long does it take to build a website or an app?",
@@ -170,7 +175,7 @@ export const web = {
       },
       {
         q: "Who takes care of hosting and updates?",
-        a: "We can handle both as part of a monthly subscription, priced upfront in the quote, or work with your current host.",
+        a: "Updates are covered by a monthly maintenance subscription, priced upfront in the quote. Hosting is a separate subscription: we manage it for you, or work with your current host.",
       },
     ],
   },

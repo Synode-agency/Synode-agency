@@ -63,12 +63,12 @@ export const aPropos: PageAPropos = {
       {
         titre: "Everything is in writing before we start.",
         sousTitre: "What we build, the timeline, the price.",
-        texte: "Scoping sets out the project in writing. You approve it before the first line of code is written, and every change is quoted separately.",
+        texte: "Scoping, paid and then deducted from the project, sets everything out in writing. You approve it before the first line of code is written, and every change is quoted separately.",
       },
       {
         titre: "We stick around.",
         sousTitre: "Launch, training and ongoing support.",
-        texte: "We install the solution, train your team and stay easy to reach. Improvements and ongoing support can continue under contract.",
+        texte: "We install the solution, train your team and stay easy to reach. Maintenance continues by subscription, and each new feature gets its own quote.",
       },
     ],
   },
@@ -86,7 +86,7 @@ export const aPropos: PageAPropos = {
       {
         service: "ai",
         titre: "Artificial intelligence & automation",
-        texte: "Assistants that sort, draft and reply, with limited access and human approval.",
+        texte: "AI agents that sort, draft and reply, with limited access and human approval at the level you choose.",
       },
       {
         service: "connect",
@@ -107,6 +107,6 @@ export const aPropos: PageAPropos = {
     titreAvant: "What if we built",
     accent: "your next project",
     titreApres: "?",
-    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through in 30 minutes.",
+    texte: "Software, an app, a website or AI: describe your project in one sentence and we’ll talk it through on a 30-minute call.",
   },
 };

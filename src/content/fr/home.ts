@@ -48,12 +48,12 @@ export const home = {
        aient le même poids visuel. */
     logos: [
       { src: "/clients/behybrid.png", alt: "BEHYBRID", width: 900, height: 90, display: 16 },
-      { src: "/clients/betapro.png", alt: "Betapro, construction et rénovation", width: 198, height: 160, display: 48 },
+      { src: "/clients/betapro.png", alt: "BetaPro, construction et rénovation", width: 198, height: 160, display: 48 },
       { src: "/clients/baert.png", alt: "Baert", width: 434, height: 88, display: 24 },
       { src: "/clients/picarle.png", alt: "Picarle Rénovation", width: 155, height: 160, display: 48 },
       { src: "/clients/group-cleaning.png", alt: "Group Cleaning & Services", width: 133, height: 160, display: 48 },
       { src: "/clients/glb-coaching.png", alt: "GLB Coaching", width: 437, height: 160, display: 32 },
-      { src: "/clients/batisseurs-espoir.png", alt: "Bâtisseurs d’espoir ASBL", width: 460, height: 160, display: 36 },
+      { src: "/clients/batisseurs-espoir.png", alt: "Bâtisseurs d’Espoir ASBL", width: 460, height: 160, display: 36 },
     ] as readonly { src: string; alt: string; width: number; height: number; display: number }[],
     rating: "",
     quote: { text: "", author: "" },
@@ -124,7 +124,7 @@ export const home = {
       {
         key: "ai",
         title: "Intelligence artificielle & automatisation",
-        text: "Automatisations, assistants IA",
+        text: "Automatisations, agents IA",
         image: "/images/services/service-ia.webp",
         focus: "55% 38%",
       },
@@ -175,8 +175,8 @@ export const home = {
     },
     etapes: [
       { debut: "Un appel de", cle: "30 min.", description: "Vous nous présentez votre activité et ce que vous aimeriez améliorer." },
-      { debut: "Un cadrage", cle: "écrit.", description: "Ce qu’on construit, en combien de temps, pour quel prix." },
-      { debut: "Livraison et", cle: "suivi.", description: "On installe, on forme votre équipe, on reste disponibles." },
+      { debut: "Un cadrage", cle: "écrit.", description: "Payant puis déduit du projet : ce qu’on construit, en combien de temps, pour quel prix." },
+      { debut: "Livraison et", cle: "suivi.", description: "On installe, on forme votre équipe, puis la maintenance continue par abonnement." },
     ],
   },
 
@@ -228,11 +228,11 @@ export const home = {
       },
       {
         texte:
-          "Pour une ASBL comme la nôtre, chaque heure compte. Synode nous a aidés à automatiser ce qui nous prenait du temps, sans jamais nous compliquer la vie.",
+          "Pour une ASBL comme la nôtre, chaque heure compte. Synode a créé notre site en quatre langues, simple à faire vivre, sans jamais nous compliquer la vie.",
         cle: "chaque heure compte",
         nom: "Paolo L.",
         poste: "Fondateur",
-        entreprise: "Bâtisseurs d’espoir",
+        entreprise: "Bâtisseurs d’Espoir",
         logo: { src: "/clients/batisseurs-espoir.png", width: 460, height: 160, hauteur: 28 },
         valide: true,
       },
@@ -284,7 +284,7 @@ export const home = {
       },
       {
         q: "Combien ça coûte ?",
-        a: "Le premier appel est gratuit. Le cadrage est payant, puis déduit du prix du projet. Le devis sépare le développement, les frais de fonctionnement et les évolutions.",
+        a: "Le premier appel est gratuit. Le cadrage est payant, puis déduit du prix du projet. Le devis fixe le prix du projet et celui de sa maintenance, par abonnement. Les abonnements des fournisseurs (hébergement, IA) sont annoncés à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
       },
       {
         /* La réponse du site actuel, sans délai inventé. [À COMPLÉTER] une

@@ -3,14 +3,14 @@ import type { SiteContent } from "../types";
 /** THE CONTACT PAGE IN ENGLISH (29/11/2026): the same substance as the French page. */
 export const contact = {
   metaTitle: "Contact · Book a free 30-minute call · Synode Agency",
-  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, no commitment.",
+  metaDescription: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
 
   hero: {
     lignes: ["Let’s talk about", "*your project.*"],
-    text: "A 30-minute video call to understand your needs and see whether we can help. Free, no commitment.",
+    text: "A 30-minute video call to understand your needs and see whether we can help. Free, with no commitment.",
     faits: [
       { titre: "30-minute video call", detail: "By appointment." },
-      { titre: "Free, no commitment", detail: "You owe us nothing." },
+      { titre: "Free, with no commitment", detail: "You owe us nothing." },
       { titre: "In French or English", detail: "With both founders." },
     ],
   },
@@ -34,7 +34,7 @@ export const contact = {
     votreCreneau: "Your appointment",
     chargementFormulaire: "Loading the form…",
     closedTitle: "Choose your appointment",
-    closedText: "A free first conversation, by appointment. A project only starts once a written scope has been agreed.",
+    closedText: "A free first call, by appointment. A project only starts once a written scope has been agreed.",
     closedNote: "The calendar and bookings are handled by Cal.com. Its form only loads when you ask for it, and may then use its own cookies.",
     closedNoteLink: "Learn more",
     direct: "Open on Cal.com",
@@ -62,7 +62,7 @@ export const contact = {
       },
       {
         titre: "We propose a scope.",
-        texte: "What we build, the timeline and the price, set out in writing. Then you decide, at your own pace.",
+        texte: "Paid, then deducted from the project, it sets out in writing what we build, the timeline and the price. Then you decide, at your own pace.",
       },
     ],
   },

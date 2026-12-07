@@ -43,7 +43,7 @@ export const site = {
      d'Antonino le 05/12) : « sur rendez-vous », sous la ville, et la phrase
      de la structure qui porte l'activité, sous le copyright. */
   rendezVous: "Sur rendez-vous",
-  entite: "Un projet administré par Productions Associées asbl, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896 755 397. TVA BE 0896 755 397.",
+  entite: "Un projet administré par Productions Associées ASBL, Rue Coenraets 72, 1060 Saint-Gilles, Belgique. Numéro d’entreprise 0896.755.397. TVA BE 0896.755.397.",
   cta: ctaLabel.fr,
   /* Le bouton de la barre (maquette du 24/11/2026) : « Contact », vers la
      page Contact. Le bouton principal reste dans les pages. */
@@ -54,7 +54,7 @@ export const site = {
      des cartes de l'accueil) et son cadrage (`focus`). */
   menuServices: [
     { key: "software", title: "Développement logiciel", text: "Logiciels de bureau, web et SaaS", image: "/images/services/service-logiciel.webp", focus: "50% 55%", phrase: phraseDe("software") },
-    { key: "ai", title: "Intelligence artificielle & automatisation", text: "Automatisations, assistants IA", image: "/images/services/service-ia.webp", focus: "55% 38%", phrase: phraseDe("ai") },
+    { key: "ai", title: "Intelligence artificielle & automatisation", text: "Automatisations, agents IA", image: "/images/services/service-ia.webp", focus: "55% 38%", phrase: phraseDe("ai") },
     { key: "connect", title: "Intégration & systèmes connectés", text: "CRM, ERP, facturation, API", image: "/images/services/service-integration.webp", focus: "62% 52%", phrase: phraseDe("connect") },
     { key: "web", title: "Sites web & applications mobiles", text: "Sites, iPhone et Android", image: "/images/services/service-web.webp", focus: "45% 42%", phrase: phraseDe("web") },
   ] as const,
@@ -81,19 +81,6 @@ export const site = {
      c'est ce que les gens tapent dans Google, et le seul endroit visible
      où les deux mots apparaissent ensemble. */
   copyright: "Synode Agency",
-  /* LES TROIS ÉTAPES, les mêmes partout (brief, 6.1 et 6.4) : courtes sur
-     l'accueil, détaillées sur À propos. « Gratuit » n'est pas répété ici :
-     il est sous le bouton du hero (décision du 24/11/2026). */
-  steps: {
-    items: [
-      { title: "Un appel de 30 min.", text: "Vous nous décrivez une tâche qui vous fait perdre du temps." },
-      { title: "Un cadrage écrit.", text: "Ce qu’on construit, en combien de temps, pour quel prix." },
-      { title: "Livraison et suivi.", text: "On installe, on forme votre équipe, on reste disponibles." },
-    ],
-  },
-  /* Les pastilles d'état des réalisations, et le lien de leurs cartes. */
-  caseStatus: { live: "En production", beta: "Bêta", demo: "Démo" },
-  caseLink: "Découvrir le projet",
   /* L'appel de fin de page, le même partout (brief, 6.1 et 6.2). */
   finalCta: {
     title: "Une tâche vous fait perdre du temps ?",

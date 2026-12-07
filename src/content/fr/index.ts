@@ -2,7 +2,6 @@ import type { Locale } from "@/lib/routes";
 import { site } from "./common";
 import { home } from "./home";
 import { services } from "./services";
-import { work } from "./work";
 import { about } from "./about";
 import { contact } from "./contact";
 import { thanks } from "./thanks";
@@ -15,7 +14,6 @@ export const fr = {
   site,
   home,
   services,
-  work,
   about,
   contact,
   thanks,

@@ -138,8 +138,8 @@ export const integration = {
       phrase: "Avant de connecter quoi que ce soit, on comprend ce qui circule chez vous, et pourquoi.",
       etapes: [
         {
-          titre: "Audit de vos outils",
-          texte: "On liste vos logiciels, ce que chacun contient et ce que votre équipe recopie à la main.",
+          titre: "Cadrage",
+          texte: "Payant puis déduit du projet : on liste vos logiciels, ce que chacun contient et ce que votre équipe recopie à la main.",
         },
         { titre: "Plan des flux", texte: "Pour chaque donnée, on définit l’outil de référence et le chemin qu’elle doit suivre." },
         {
@@ -173,7 +173,7 @@ export const integration = {
       },
       {
         q: "Combien de temps prend une intégration ?",
-        a: "Cela dépend du nombre d’outils et de la qualité des données. Le calendrier est fixé par écrit après l’audit.",
+        a: "Cela dépend du nombre d’outils et de la qualité des données. Le calendrier est fixé par écrit à la fin du cadrage.",
       },
       {
         q: "Qui s’occupe des connexions dans la durée ?",

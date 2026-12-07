@@ -42,6 +42,11 @@ export const web = {
           pour: ["Pour", "les indépendants et les entreprises de services"],
         },
         {
+          titre: "Boutiques en ligne",
+          texte: "Vos produits en ligne, avec le paiement, les stocks et les livraisons.",
+          pour: ["Pour", "les commerces et les marques qui vendent en ligne"],
+        },
+        {
           titre: "Réservation et paiement en ligne",
           texte: "Rendez-vous, réservations ou ventes, sans échange d’e-mails.",
           pour: ["Pour", "les commerces, cabinets et prestataires"],
@@ -62,7 +67,7 @@ export const web = {
           pour: ["Pour", "les équipes qui travaillent hors du bureau"],
         },
       ],
-      note: "Toujours inclus : plusieurs langues (FR, NL, EN), vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les stores.",
+      note: "Toujours inclus : le français et l’anglais, vitesse de chargement, accessibilité, RGPD, statistiques de visite, et pour les applications iPhone et Android, la publication sur les stores.",
       exemples: {
         titre: "Exemples",
         tout: "Toutes nos réalisations",
@@ -138,7 +143,7 @@ export const web = {
       titre: "De l’idée à *la mise en ligne.*",
       phrase: "Vous validez chaque étape avant de passer à la suivante.",
       etapes: [
-        { titre: "Cadrage", texte: "Vos objectifs, vos utilisateurs, les pages ou les écrans, fixés par écrit avec le prix." },
+        { titre: "Cadrage", texte: "Payant puis déduit du projet : vos objectifs, vos utilisateurs, les pages ou les écrans, fixés par écrit avec le prix." },
         { titre: "Maquettes", texte: "Vous voyez chaque écran avant le développement et vous le validez." },
         {
           titre: "Développement",
@@ -148,7 +153,7 @@ export const web = {
           titre: "Lancement",
           texte: "Mise en ligne du site ou publication sur les stores, redirections et prise en main.",
         },
-        { titre: "Suivi", texte: "Mises à jour, nouvelles pages ou fonctionnalités, améliorations selon l’usage réel." },
+        { titre: "Suivi", texte: "Mises à jour par abonnement de maintenance ; chaque nouvelle page ou fonctionnalité fait l’objet d’un devis." },
       ],
     },
   ],
@@ -182,7 +187,7 @@ export const web = {
       },
       {
         q: "Qui s’occupe de l’hébergement et des mises à jour ?",
-        a: "On peut s’en charger dans un abonnement mensuel, chiffré dès le devis, ou travailler avec votre hébergeur actuel.",
+        a: "Les mises à jour passent par un abonnement mensuel de maintenance, chiffré dès le devis. L’hébergement est un abonnement à part : on le gère pour vous, ou on travaille avec votre hébergeur actuel.",
       },
     ],
   },

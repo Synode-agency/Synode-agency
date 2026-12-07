@@ -60,8 +60,8 @@ export const services = {
      logiciel de bureau, application web, outil interne, portail, SaaS
      ouvert à tout un marché ; sur un ton d'agence professionnelle (pas de
      « loisirs »). L'IA parle d'abord d'AUTOMATISATION, en mots simples
-     (« assistants IA » plutôt qu'« agents IA », que peu de gens
-     comprennent). Et rien de ce qu'on ne
+     (« agents IA » partout, choix d'Antonino du 07/12/2026).
+     Et rien de ce qu'on ne
      garantit pas (pas de « bien référencé » : le référencement est un
      travail à part). Un `\n` dans une phrase : un retour à la ligne. */
   items: [
@@ -82,15 +82,15 @@ export const services = {
     {
       key: "ai",
       name: ["Intelligence artificielle", "& automatisation"],
-      line: "Automatisations, assistants IA",
+      line: "Automatisations, agents IA",
       image: "/images/services/service-ia.webp",
       heading: ["L’IA au travail sur ", "vos vrais dossiers."],
       sentence:
         "On automatise les tâches répétitives et on met l’IA au travail sur vos outils et vos documents : du temps gagné, sans exposer vos données ni vos clients.",
       deliverables: [
         "Tâches répétitives automatisées : relances, devis, saisies",
-        "Assistants IA qui trient, rédigent, répondent et agissent dans vos outils",
-        "Accès limités, validation humaine, tests sur vos cas réels",
+        "Agents IA qui trient, rédigent, répondent et agissent dans vos outils",
+        "Accès limités, validation humaine au niveau que vous choisissez, tests sur vos cas réels",
       ],
     },
     {
@@ -144,19 +144,19 @@ export const services = {
     items: [
       {
         title: "Installation",
-        text: "Site mis en ligne, application publiée, logiciel ou assistant IA mis en service, avec vos données.",
+        text: "Site mis en ligne, application publiée, logiciel ou agent IA mis en service, avec vos données.",
         image: "/images/services/inclus-installation.webp",
         /* L'explication qui remplace la photo au survol (28/11/2026,
            demande d'Antonino) : deux phrases, pour les quatre services. */
         detail:
-          "On s’occupe du lancement : hébergement et nom de domaine, publication sur l’App Store et Google Play, mise en service sur vos serveurs ou dans le cloud. Tout est testé avant d’ouvrir.",
+          "On s’occupe de la mise en place : hébergement et nom de domaine, publication sur l’App Store et Google Play, mise en service sur vos serveurs ou dans le cloud. Les abonnements des fournisseurs restent à part, annoncés dans le devis.",
       },
       {
         title: "Formation",
-        text: "Selon le projet, votre équipe apprend à s’en servir : application, logiciel ou assistant IA.",
+        text: "Selon le projet, votre équipe apprend à s’en servir : application, logiciel ou agent IA.",
         image: "/images/services/inclus-formation.webp",
         detail:
-          "On montre à votre équipe comment s’en servir au quotidien : modifier les contenus du site, utiliser l’application, le logiciel ou l’assistant IA. Sur vos propres cas, pour que chacun soit autonome.",
+          "On montre à votre équipe comment s’en servir au quotidien : modifier les contenus du site, utiliser l’application, le logiciel ou l’agent IA. Sur vos propres cas, pour que chacun soit autonome.",
       },
       {
         title: "Documentation",
@@ -167,17 +167,17 @@ export const services = {
       },
       {
         title: "Accompagnement",
-        text: "Après le lancement, on reste disponibles jusqu’à ce que tout soit pris en main.",
+        text: "Après le lancement, on reste disponibles pendant la prise en main prévue au devis.",
         image: "/images/services/inclus-accompagnement.webp",
         detail:
-          "Après le lancement, on répond à vos questions, on corrige ce qui doit l’être et on ajuste les réglages. Vous n’êtes pas seuls tant que tout n’est pas pris en main.",
+          "Après le lancement, on répond à vos questions, on corrige ce qui doit l’être et on ajuste les réglages, pendant toute la prise en main prévue au devis.",
       },
     ],
     recurring: {
       before:
-        "Certains projets vivent au-delà de la livraison : mises à jour de sécurité, hébergement, évolution des modèles d’IA, nouvelles fonctionnalités. Pour ceux-là, on vous propose un ",
+        "Après la livraison, la maintenance (mises à jour de sécurité, corrections, suivi) passe par un ",
       accent: "abonnement mensuel",
-      after: " de maintenance et de suivi, chiffré dès le devis.",
+      after: ", chiffré dès le devis. Les services des fournisseurs (hébergement, IA) sont des abonnements à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
     },
   },
 
@@ -204,9 +204,9 @@ export const services = {
         description: "Payant puis déduit du projet : ce qu’on construit, en combien de temps, pour quel prix.",
       },
       {
-        debut: "Un devis en",
-        cle: "trois lignes.",
-        description: "Développement, frais de fonctionnement et évolutions, clairement séparés.",
+        debut: "Un devis",
+        cle: "détaillé.",
+        description: "Le prix du projet et celui de sa maintenance. Les abonnements des fournisseurs sont annoncés à part, dès le départ.",
       },
     ],
   },
@@ -236,7 +236,7 @@ export const services = {
       },
       {
         q: "Qui paie les frais d’IA et d’hébergement ?",
-        a: "Vous choisissez : on les gère pour vous, ou vous souscrivez directement auprès des fournisseurs.",
+        a: "Vous. Ce sont des abonnements à part, au mois ou à l’année selon le fournisseur, annoncés dans le devis. On les gère pour vous, ou vous souscrivez directement auprès des fournisseurs.",
       },
       {
         q: "Que deviennent nos données ?",
@@ -248,7 +248,7 @@ export const services = {
       },
       {
         q: "La solution peut-elle évoluer ?",
-        a: "Oui. Chaque évolution est cadrée et validée par écrit avant d’être développée.",
+        a: "Oui. Chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis, validé par écrit avant d’être développée.",
       },
       {
         q: "Avec qui signons-nous ?",

@@ -21,11 +21,11 @@ export const thanks = {
     },
     {
       title: "Notre réponse",
-      text: "Nous lisons votre demande et nous revenons vers vous par e-mail.",
+      text: "Nous lisons votre demande et nous vous recontactons dans les plus brefs délais.",
     },
     {
-      title: "Un appel, si c’est urgent",
-      text: "Ce message n’est pas un rendez-vous. Pour en fixer un, réservez directement un appel.",
+      title: "Si c’est urgent",
+      text: "Écrivez-nous à contact@synode-agency.com. Vous pouvez aussi réserver directement un appel.",
     },
   ],
   bookCta: ctaLabel.fr,

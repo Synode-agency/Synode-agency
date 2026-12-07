@@ -31,27 +31,22 @@ export const ia = {
       id: "mis-en-place",
       titre: {
         prefix: "On met en place des",
-        rotating: ["agents IA.", "automatisations.", "assistants internes."],
-        full: "On met en place des agents IA, des automatisations et des assistants internes.",
-        fullEnd: "agents IA, des automatisations et des assistants internes.",
+        rotating: ["agents IA.", "automatisations.", "analyses et rapports."],
+        full: "On met en place des agents IA, des automatisations, des analyses et des rapports.",
+        fullEnd: "agents IA, des automatisations, des analyses et des rapports.",
       },
       etiquette: "Ce qu’on met en place",
       lignes: [
         {
           titre: "Agents IA",
           texte:
-            "Ils exécutent une tâche du début à la fin dans vos outils, et vous rendent la main quand une décision vous revient.",
-          pour: ["Pour", "les équipes débordées par des tâches répétitives"],
+            "Ils exécutent une tâche du début à la fin dans vos outils, et vous rendent la main quand une décision vous revient. Un agent IA peut aussi travailler en interne : il répond aux questions de votre équipe à partir de vos propres informations.",
+          pour: ["Pour", "les équipes débordées par des tâches répétitives ou des recherches"],
         },
         {
           titre: "Automatisations intelligentes",
           texte: "Des enchaînements de tâches où l’IA prend les décisions simples et vous laisse les autres.",
           pour: ["Pour", "les entreprises et les indépendants"],
-        },
-        {
-          titre: "Assistants internes",
-          texte: "Ils répondent aux questions de votre équipe à partir de vos propres informations.",
-          pour: ["Pour", "les équipes qui perdent du temps à chercher"],
         },
         {
           titre: "Analyses et rapports",
@@ -113,12 +108,12 @@ export const ia = {
             "Où en est ma commande ? Quand passe le technicien ? Pourquoi ce montant sur ma facture ? L’agent répond en français, néerlandais ou anglais à partir des vraies données de vos outils, vérifie l’identité du client avant de parler de son dossier et transmet les cas délicats à la bonne personne, avec un résumé.",
           savoirFaire:
             "Une réponse fausse devant un client coûte cher. Il faut limiter ce que l’agent a le droit de dire, mesurer la qualité de ses réponses et corriger son comportement dans le temps.",
-          exemple: "Les questions répétitives traitées à toute heure, votre équipe garde les échanges qui comptent.",
+          exemple: "Les questions répétitives traitées à toute heure, dans les limites que vous fixez ; votre équipe garde les échanges qui comptent.",
         },
         {
-          onglet: "Un assistant sur toute votre documentation",
+          onglet: "Un agent IA sur toute votre documentation",
           description:
-            "Procédures, contrats, fiches techniques, échanges passés : des milliers de documents répartis dans plusieurs outils. L’assistant y répond en citant ses sources, se met à jour quand un document change et dit clairement quand il ne sait pas.",
+            "Procédures, contrats, fiches techniques, échanges passés : des milliers de documents répartis dans plusieurs outils. L’agent y répond en citant ses sources, se met à jour quand un document change et dit clairement quand il ne sait pas.",
           savoirFaire:
             "Chacun ne doit voir que ce qu’il a le droit de voir : un collaborateur RH, un commercial et un sous-traitant n’ont pas les mêmes accès. C’est ce qui sépare un prototype d’un outil qu’on peut déployer.",
           exemple: "Une réponse sourcée en quelques secondes, sans fuite d’information entre services.",
@@ -126,7 +121,7 @@ export const ia = {
         {
           onglet: "Factures et documents entrants",
           description:
-            "Factures fournisseurs, bons de commande, contrats, formulaires scannés : l’agent lit chaque document, extrait les informations, les compare à la commande et à la livraison, puis les enregistre dans votre comptabilité.",
+            "Factures fournisseurs, bons de commande, contrats, formulaires scannés : l’agent lit chaque document, extrait les informations, les compare à la commande et à la livraison, puis les enregistre dans votre comptabilité, dans les limites que vous fixez.",
           savoirFaire:
             "Formats différents, scans de mauvaise qualité, doublons, montants qui ne correspondent pas : l’agent doit repérer les anomalies et mettre de côté les cas douteux pour une vérification humaine.",
           exemple: "Plus de ressaisie, et chaque écart repéré avant le paiement.",
@@ -165,8 +160,8 @@ export const ia = {
       phrase: "On commence petit, sur un cas précis, et on mesure le résultat avant d’aller plus loin.",
       etapes: [
         {
-          titre: "Diagnostic",
-          texte: "On analyse vos processus et vos données pour repérer les tâches où l’IA apportera vraiment quelque chose.",
+          titre: "Cadrage",
+          texte: "Payant puis déduit du projet : on analyse vos processus et vos données pour repérer les tâches où l’IA apportera vraiment quelque chose.",
         },
         { titre: "Prototype", texte: "Un premier agent sur un cas précis, pour mesurer sa fiabilité avant d’aller plus loin." },
         { titre: "Intégration", texte: "On le connecte à vos outils, avec les accès, les règles de validation et les alertes." },
@@ -200,7 +195,7 @@ export const ia = {
     items: [
       {
         q: "Faut-il des données parfaitement rangées pour commencer ?",
-        a: "Non. Le diagnostic montre ce qui est utilisable tel quel et ce qu’il faut d’abord organiser. Souvent, c’est par là qu’on commence.",
+        a: "Non. Le cadrage montre ce qui est utilisable tel quel et ce qu’il faut d’abord organiser. Souvent, c’est par là qu’on commence.",
       },
       {
         q: "Nos données servent-elles à entraîner l’IA ?",

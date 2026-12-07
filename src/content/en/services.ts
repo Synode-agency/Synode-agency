@@ -49,15 +49,15 @@ export const services = {
     {
       key: "ai",
       name: ["Artificial intelligence", "& automation"],
-      line: "Automations, AI assistants",
+      line: "Automations, AI agents",
       image: "/images/services/service-ia.webp",
       heading: ["AI at work on ", "your real files."],
       sentence:
         "We automate repetitive tasks and put AI to work on your tools and documents, saving you time without exposing your data or your clients.",
       deliverables: [
         "Repetitive tasks automated: follow-ups, quotes, data entry",
-        "AI assistants that sort, draft, reply and act in your tools",
-        "Limited access, human approval, tested on your real cases",
+        "AI agents that sort, draft, reply and act in your tools",
+        "Limited access, human approval at the level you choose, tested on your real cases",
       ],
     },
     {
@@ -99,17 +99,17 @@ export const services = {
     items: [
       {
         title: "Installation",
-        text: "Website launched, app published, software or AI assistant up and running, with your data.",
+        text: "Website launched, app published, software or AI agent up and running, with your data.",
         image: "/images/services/inclus-installation.webp",
         detail:
-          "We handle the launch: hosting and domain name, publishing on the App Store and Google Play, setup on your servers or in the cloud. Everything is tested before going live.",
+          "We handle the setup: hosting and domain name, publishing on the App Store and Google Play, setup on your servers or in the cloud. Supplier subscriptions are separate and shown in the quote.",
       },
       {
         title: "Training",
-        text: "Depending on the project, your team learns to use it: app, software or AI assistant.",
+        text: "Depending on the project, your team learns to use it: app, software or AI agent.",
         image: "/images/services/inclus-formation.webp",
         detail:
-          "We show your team how to use it day to day: editing the website’s content, using the app, the software or the AI assistant. We use your own cases, so everyone can work independently.",
+          "We show your team how to use it day to day: editing the website’s content, using the app, the software or the AI agent. We use your own cases, so everyone can work independently.",
       },
       {
         title: "Documentation",
@@ -120,17 +120,17 @@ export const services = {
       },
       {
         title: "Support",
-        text: "After launch, we stay available until you’re fully up to speed.",
+        text: "After launch, we stay available for the handover period set out in the quote.",
         image: "/images/services/inclus-accompagnement.webp",
         detail:
-          "After launch, we answer your questions, fix what needs fixing and fine-tune the settings. You’re not left on your own until you’re fully up to speed.",
+          "After launch, we answer your questions, fix what needs fixing and fine-tune the settings, throughout the handover period set out in the quote.",
       },
     ],
     recurring: {
       before:
-        "Some projects live on after delivery: security updates, hosting, evolving AI models, new features. For those, we offer a ",
+        "After delivery, maintenance (security updates, fixes, ongoing support) is covered by a ",
       accent: "monthly subscription",
-      after: " for maintenance and support, priced in the quote from the start.",
+      after: ", priced in the quote from the start. Supplier services (hosting, AI) are separate subscriptions, and each new feature gets its own quote.",
     },
   },
 
@@ -145,7 +145,7 @@ export const services = {
     etapes: [
       { debut: "A first call,", cle: "free of charge.", description: "30 minutes to understand your business and what you’d like to improve." },
       { debut: "A written", cle: "scope.", description: "Paid, then deducted from the project: what we build, how long it takes, what it costs." },
-      { debut: "A quote in", cle: "three lines.", description: "Development, running costs and future changes, clearly separated." },
+      { debut: "A detailed", cle: "quote.", description: "The price of the project and of its maintenance. Supplier subscriptions are shown separately, from the start." },
     ],
   },
 
@@ -168,7 +168,7 @@ export const services = {
       },
       {
         q: "Who pays for AI and hosting costs?",
-        a: "It’s up to you: we manage them for you, or you sign up directly with the providers.",
+        a: "You do. They are separate subscriptions, monthly or yearly depending on the supplier, and shown in the quote. We manage them for you, or you sign up directly with the providers.",
       },
       {
         q: "What happens to our data?",
@@ -180,7 +180,7 @@ export const services = {
       },
       {
         q: "Can the solution evolve?",
-        a: "Yes. Every change is scoped and approved in writing before it’s built.",
+        a: "Yes. Each new feature gets its own quote, approved in writing before it’s built.",
       },
       {
         q: "Who do we sign with?",

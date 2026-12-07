@@ -22,7 +22,7 @@
  */
 
 import type { Locale } from "@/lib/routes";
-import type { CaseStudy, SiteContent } from "./types";
+import type { CaseCard, SiteContent } from "./types";
 import type { LegalTexts } from "./legal-shared";
 import { fr } from "./fr";
 import { en } from "./en";
@@ -51,7 +51,7 @@ import { aPropos as aProposEn } from "./en/a-propos";
 
 export { ANCHORS, ROUTES, bookingAnchor, bookingHref, homePath, includedAnchor, localePrefix, locales, path, serviceAnchor, serviceHref, servicePageHref, servicePageRoute, serviceSlug, switchLocalePath, translateHash } from "@/lib/routes";
 export type { Locale, ServiceKey } from "@/lib/routes";
-export type { CaseCard, CaseStatus, CaseStudy, SiteContent } from "./types";
+export type { CaseCard, SiteContent } from "./types";
 export type { LegalBlock, LegalSection, LegalTexts } from "./legal-shared";
 export type { ServicePageContent, SectionService } from "./service-page-types";
 export type { EtudeDeCas, ImageRealisation, PageRealisations, ProjetPhare, SiteClient } from "./realisations-types";
@@ -70,15 +70,10 @@ export const LEGAL: Record<Locale, LegalTexts> = { fr: legalFr, en: legalEn };
  * Les réalisations, dans l'ordre de leurs cartes. Le premier cas client
  * avec un résultat chiffré viendra ici, quand il existera (brief, 6.1).
  */
-export const CASES: Record<Locale, readonly CaseStudy[]> = {
+export const CASES: Record<Locale, readonly CaseCard[]> = {
   fr: [nexusFr, cooryFr],
   en: [nexusEn, cooryEn],
 };
-
-/** Une réalisation par son adresse, ou rien. */
-export function findCase(locale: Locale, slug: string) {
-  return CASES[locale].find((c) => c.slug === slug);
-}
 
 /**
  * LES PAGES RÉALISATIONS (28/11/2026, fiche d'Antonino) : la page

@@ -32,35 +32,12 @@ export type Widen<T> = T extends string
 
 export type SiteContent = Omit<Widen<typeof fr>, "locale"> & { locale: Locale };
 
-/** L'état d'une réalisation, affiché en pastille sur sa carte (brief, 5). */
-export type CaseStatus = "live" | "beta" | "demo";
-
-/** Une réalisation, telle que sa carte la montre (accueil, Réalisations). */
+/** Une réalisation, telle que l'accueil la montre (nom, phrase, lien vers
+ *  sa fiche) et le plan du site la liste. Les fiches détaillées vivent dans
+ *  `realisations.ts`. */
 export type CaseCard = {
   slug: string;
   name: string;
-  status: CaseStatus;
   /** Une phrase. */
   summary: string;
-  /** La mention sous la phrase ; vide = rien. */
-  note: string;
-};
-
-/**
- * Une réalisation avec sa fiche détaillée, dans l'ordre du modèle du brief
- * (6.3) : en-tête, problème, ce qu'on a construit, résultat, citation,
- * technologies.
- */
-export type CaseStudy = CaseCard & {
-  metaTitle: string;
-  metaDescription: string;
-  sector: string;
-  year: string;
-  problem: string;
-  built: string;
-  /** 1 à 3 chiffres ou constats. Jamais un chiffre inventé. */
-  results: readonly string[];
-  /** Vide = pas de citation. */
-  quote: { text: string; author: string };
-  tech: string;
 };

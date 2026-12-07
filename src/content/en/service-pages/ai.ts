@@ -26,27 +26,22 @@ export const ai = {
       id: "what-we-set-up",
       titre: {
         prefix: "We set up",
-        rotating: ["AI agents.", "automations.", "internal assistants."],
-        full: "We set up AI agents, automations and internal assistants.",
-        fullEnd: "AI agents, automations and internal assistants.",
+        rotating: ["AI agents.", "automations.", "analysis and reporting."],
+        full: "We set up AI agents, automations, analysis and reporting.",
+        fullEnd: "AI agents, automations, analysis and reporting.",
       },
       etiquette: "What we set up",
       lignes: [
         {
           titre: "AI agents",
           texte:
-            "They carry out a task from start to finish in your tools, and hand control back to you when a decision is yours to make.",
-          pour: ["For", "teams swamped by repetitive tasks"],
+            "They carry out a task from start to finish in your tools, and hand control back to you when a decision is yours to make. An AI agent can also work internally: it answers your team’s questions using your own information.",
+          pour: ["For", "teams swamped by repetitive tasks or searching for information"],
         },
         {
           titre: "Smart automations",
           texte: "Workflows where AI makes the simple decisions and leaves the rest to you.",
           pour: ["For", "companies and freelancers"],
-        },
-        {
-          titre: "Internal assistants",
-          texte: "They answer your team’s questions using your own information.",
-          pour: ["For", "teams that waste time searching"],
         },
         {
           titre: "Analysis and reporting",
@@ -108,12 +103,12 @@ export const ai = {
             "Where’s my order? When is the technician coming? What’s this amount on my invoice? The agent answers in French, Dutch or English using the real data in your tools, checks the customer’s identity before discussing their account and passes tricky cases to the right person, with a summary.",
           savoirFaire:
             "A wrong answer to a customer is costly. You have to limit what the agent is allowed to say, measure the quality of its answers and correct its behaviour over time.",
-          exemple: "Repetitive questions handled around the clock, while your team handles the conversations that matter.",
+          exemple: "Repetitive questions handled around the clock, within the limits you set, while your team focuses on the exchanges that matter.",
         },
         {
-          onglet: "An assistant across all your documentation",
+          onglet: "An AI agent across all your documentation",
           description:
-            "Procedures, contracts, technical data sheets, past correspondence: thousands of documents spread across several tools. The assistant answers questions about them, cites its sources, updates itself when a document changes and says clearly when it doesn’t know.",
+            "Procedures, contracts, technical data sheets, past correspondence: thousands of documents spread across several tools. The agent answers questions about them, cites its sources, updates itself when a document changes and says clearly when it doesn’t know.",
           savoirFaire:
             "Each person should see only what they’re allowed to see: someone in HR, a salesperson and a subcontractor don’t have the same access. That’s what separates a prototype from a tool you can roll out.",
           exemple: "A sourced answer in seconds, with no information leaking between departments.",
@@ -121,7 +116,7 @@ export const ai = {
         {
           onglet: "Incoming invoices & documents",
           description:
-            "Supplier invoices, purchase orders, contracts, scanned forms: the agent reads each document, extracts the information, checks it against the order and the delivery, then enters it into your accounting system.",
+            "Supplier invoices, purchase orders, contracts, scanned forms: the agent reads each document, extracts the information, checks it against the order and the delivery, then enters it into your accounting system, within the limits you set.",
           savoirFaire:
             "Different formats, poor-quality scans, duplicates, amounts that don’t match: the agent must spot anomalies and set questionable cases aside for human review.",
           exemple: "No more re-keying, and every discrepancy caught before payment.",
@@ -160,8 +155,8 @@ export const ai = {
       phrase: "We start small, on a specific case, and measure the result before going further.",
       etapes: [
         {
-          titre: "Assessment",
-          texte: "We analyse your processes and your data to spot the tasks where AI will really make a difference.",
+          titre: "Scoping",
+          texte: "Paid, then deducted from the project: we analyse your processes and your data to spot the tasks where AI will really make a difference.",
         },
         { titre: "Prototype", texte: "A first agent on a specific case, to measure its reliability before going further." },
         { titre: "Integration", texte: "We connect it to your tools, with access rights, approval rules and alerts." },
@@ -186,16 +181,16 @@ export const ai = {
     accent: "automate",
     titreApres: "?",
     texte:
-      "Quotes, reminders, replies, documents to sort: describe the task in one sentence, and on a 30-minute call we’ll tell you whether AI can really help.",
+      "Quotes, follow-ups, replies, documents to sort: describe the task in one sentence, and on a 30-minute call we’ll tell you whether AI can really help.",
   },
   faq: {
     title: "Common questions",
     accent: "Common",
-    more: "Another question?",
+    more: "Any other questions?",
     items: [
       {
         q: "Does our data need to be perfectly organised to start?",
-        a: "No. The assessment shows what can be used as it is and what needs organising first. That’s often where we start.",
+        a: "No. Scoping shows what can be used as it is and what needs organising first. That’s often where we start.",
       },
       {
         q: "Is our data used to train the AI?",
