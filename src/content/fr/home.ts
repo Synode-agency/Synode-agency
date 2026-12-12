@@ -54,6 +54,7 @@ export const home = {
       { src: "/clients/group-cleaning.png", alt: "Group Cleaning & Services", width: 133, height: 160, display: 48 },
       { src: "/clients/glb-coaching.png", alt: "GLB Coaching", width: 437, height: 160, display: 32 },
       { src: "/clients/batisseurs-espoir.png", alt: "Bâtisseurs d’Espoir ASBL", width: 460, height: 160, display: 36 },
+      { src: "/clients/meta-unic.png", alt: "Meta Unic Steel Works", width: 511, height: 395, display: 44 },
     ] as readonly { src: string; alt: string; width: number; height: number; display: number }[],
     rating: "",
     quote: { text: "", author: "" },
