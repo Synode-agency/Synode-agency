@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { cartes } from "./src/lib/cartes";
 
 const nextConfig: NextConfig = {
   /* Ne pas annoncer la technologie du site dans chaque réponse HTTP. */
@@ -147,6 +148,23 @@ const nextConfig: NextConfig = {
       ["/en/legal/:slug", "/en/legal-notice"],
     ];
     return [...FR, ...EN].map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
+
+  /* ---- LES CARTES DE VISITE ÉCRITES EN MAJUSCULES (12/12/2026) :
+     `/Antonino`, `/KILLIAN`… mènent à l'adresse en minuscules (308).
+
+     ⚠ PAS UNE REDIRECTION. Next compare les adresses des redirections sans
+     tenir compte de la casse : une règle sur `/antonino` attraperait aussi
+     la bonne adresse et la renverrait vers elle-même. Une réécriture de
+     REPLI ne joue qu'une fois toutes les pages essayées, donc jamais sur
+     `/antonino`, qui existe. Elle confie l'adresse à
+     `app/(carte)/redirection-carte/[slug]/route.ts`, qui répond la 308. ---- */
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [{ source: `/:carte(${Object.keys(cartes).join("|")})`, destination: "/redirection-carte/:carte" }],
+    };
   },
 };
 
