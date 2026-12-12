@@ -1,0 +1,963 @@
+/* ==========================================================================
+   LES CARTES DE VISITE VIRTUELLES (12/12/2026) : `/antonino`, `/killian`.
+
+   Feuille autonome : ces pages ne chargent ni Tailwind ni les styles du
+   site. Mobile d'abord (référence 390 × 844), colonne de 420 px au plus
+   jusqu'à 900 px, puis deux colonnes (carte à gauche, actions à droite).
+   Toutes les classes commencent par `cv-`.
+   ========================================================================== */
+
+:root {
+  --cv-nuit: #0c1224;
+  --cv-accent: #3b5ba5;
+  --cv-clair: #9db4ee;
+  --cv-texte-contact: #1e2433;
+  --cv-gris: #8a909c;
+  --cv-gris-fonce: #555c6b;
+  --cv-filet: #c9cfda;
+  --cv-sans: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cv-serif: var(--font-accent), Georgia, serif;
+  /* Les courbes : sortie franche pour ce qui entre, tiroir façon iOS pour
+     la feuille de partage. */
+  --cv-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cv-ease-tiroir: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--cv-nuit);
+}
+
+body {
+  margin: 0;
+  font-family: var(--cv-sans);
+  color: #fff;
+  background: var(--cv-nuit);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cv-clair);
+  outline-offset: 3px;
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'œil. */
+.cv-invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pas de surlignage ni de menu au long appui sur les boutons. */
+.cv-bouton,
+.cv-tuile,
+.cv-carte-bouton {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+/* ---- La page ---------------------------------------------------------- */
+
+.cv-page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* Le fond reste fixe et couvre la plus grande hauteur d'écran (`lvh`) :
+   il ne saute pas quand la barre d'adresse du téléphone se replie. */
+.cv-fond {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
+  background: var(--cv-nuit);
+}
+
+.cv-fond img {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+.cv-contenu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+}
+
+.cv-logo {
+  margin-top: 30px;
+  width: 92px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.cv-principal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cv-gauche,
+.cv-droite {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cv-gauche {
+  margin-top: 30px;
+}
+
+/* L'indice : « Touchez » au doigt, « Cliquez » à la souris. */
+.cv-indice {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cv-indice svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.cv-indice-souris {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-indice-doigt {
+    display: none;
+  }
+  .cv-indice-souris {
+    display: inline;
+  }
+}
+
+/* ---- Le nom et la fonction --------------------------------------------- */
+
+.cv-nom {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 7px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cv-nom-prenom {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cv-nom-famille {
+  font-family: var(--cv-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--cv-clair);
+}
+
+.cv-fonction {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--cv-clair);
+  text-align: center;
+}
+
+/* ---- Les deux boutons ---------------------------------------------------- */
+
+.cv-boutons {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cv-bouton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  transition:
+    transform 140ms var(--cv-ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.cv-bouton svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.cv-bouton:active {
+  transform: scale(0.98);
+}
+
+.cv-bouton-principal {
+  height: 52px;
+  background: #fff;
+  color: var(--cv-nuit);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cv-bouton-secondaire {
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-bouton-principal:hover {
+    background: #eef2fb;
+  }
+  .cv-bouton-secondaire:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ---- La grille d'actions ----------------------------------------------- */
+
+.cv-actions {
+  width: 100%;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cv-tuile {
+  min-height: 56px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    transform 140ms var(--cv-ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.cv-tuile:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-tuile:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.cv-tuile svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--cv-clair);
+}
+
+.cv-tuile-texte {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cv-tuile-titre {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.cv-tuile-sous-titre {
+  font-size: 11px;
+  line-height: 15px;
+  color: rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- Le pied de page ---------------------------------------------------- */
+
+.cv-pied {
+  margin-top: auto;
+  padding-top: 40px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  font-size: 11px;
+  line-height: 15px;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ==========================================================================
+   LA CARTE 3D
+
+   Toutes les mesures sont en « unités de design » d'une carte de 321 px :
+   `--u` vaut 1/321 de la largeur de la carte (`container-type`), si bien
+   qu'elle reste identique et nette à toutes les tailles.
+   ========================================================================== */
+
+.cv-carte {
+  position: relative;
+  width: min(100%, 321px);
+  aspect-ratio: 85 / 55;
+  container-type: inline-size;
+}
+
+/* Le vrai bouton est SOUS la carte : un clic sur la carte le traverse
+   (`pointer-events: none`), sauf sur les liens du verso, qui restent
+   cliquables. Un lien dans un bouton serait du HTML invalide. */
+.cv-carte-bouton {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 3.74cqw;
+  /* Le glissement horizontal retourne la carte ; le vertical fait défiler. */
+  touch-action: pan-y;
+}
+
+.cv-carte-bouton:focus-visible {
+  outline-offset: 5px;
+}
+
+.cv-carte-entree,
+.cv-carte-inclinaison,
+.cv-carte-flip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cv-carte-entree {
+  z-index: 1;
+}
+
+/* L'inclinaison qui suit la souris (bureau seulement, posée par script). */
+.cv-carte-inclinaison {
+  transition: transform 0.45s var(--cv-ease-out);
+  will-change: transform;
+}
+
+.cv-carte-flip {
+  --u: calc(100cqw / 321);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(0deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cv-carte-flip[data-retournee="true"] {
+  transform: perspective(1000px) rotateY(180deg);
+}
+
+.cv-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Recto : le fond bleu nuit et le logo centré. */
+.cv-recto {
+  transform: rotateY(0deg);
+  background: var(--cv-nuit);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cv-recto-fond {
+  object-fit: cover;
+  object-position: 62% 45%;
+}
+
+.cv-recto-logo {
+  position: relative;
+  width: calc(150 * var(--u));
+  height: auto;
+}
+
+/* Verso : blanc, deux colonnes. */
+.cv-verso {
+  transform: rotateY(180deg);
+  background: #fff;
+  color: var(--cv-nuit);
+  padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(24 * var(--u)) calc(28 * var(--u));
+  display: flex;
+  justify-content: space-between;
+}
+
+.cv-verso-gauche {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cv-verso-haut {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+}
+
+.cv-verso-n {
+  width: calc(26 * var(--u));
+  height: auto;
+}
+
+.cv-verso-baseline {
+  font-size: calc(5.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--cv-gris);
+}
+
+.cv-verso-bas {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+}
+
+.cv-verso-prenom {
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--cv-nuit);
+  /* Calé sur la carte imprimée : le prénom y est posé juste au-dessus du
+     nom, plus près que l'écart de 6 qui sépare le nom de la fonction. */
+  margin-bottom: calc(-5 * var(--u));
+}
+
+.cv-verso-nom {
+  font-family: var(--cv-serif);
+  font-style: italic;
+  font-size: calc(17 * var(--u));
+  line-height: 1;
+  color: var(--cv-accent);
+}
+
+.cv-verso-fonction {
+  font-size: calc(6 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+}
+
+.cv-verso-droite {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(12 * var(--u));
+}
+
+.cv-verso-filet {
+  width: calc(24 * var(--u));
+  height: max(1px, var(--u));
+  background: var(--cv-filet);
+}
+
+.cv-verso-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--u));
+}
+
+.cv-verso-contact {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  font-size: calc(7.5 * var(--u));
+  line-height: 1.25;
+  color: var(--cv-texte-contact);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.cv-verso-contact svg {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  flex: none;
+  color: var(--cv-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-verso-contact:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+/* ==========================================================================
+   LA FEUILLE « PARTAGER LA CARTE »
+   ========================================================================== */
+
+.cv-dialogue {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: var(--cv-nuit);
+}
+
+.cv-dialogue::backdrop {
+  background: transparent;
+}
+
+.cv-voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 7, 16, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  /* Sur iPhone, glisser sur le voile ne doit pas faire défiler la page. */
+  touch-action: none;
+}
+
+.cv-feuille {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 22px max(24px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 0.42s var(--cv-ease-tiroir);
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.cv-dialogue[data-visible="true"] .cv-voile {
+  opacity: 1;
+}
+
+.cv-dialogue[data-visible="true"] .cv-feuille {
+  transform: translateY(0);
+}
+
+/* Pendant le glissement du doigt, la feuille suit sans délai. */
+.cv-feuille[data-glisse="true"] {
+  transition: none;
+}
+
+.cv-poignee {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d5d9e1;
+  margin-bottom: 16px;
+}
+
+.cv-feuille-titre {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cv-feuille-sous-titre {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--cv-gris-fonce);
+}
+
+.cv-qr {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #e3e6ec;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cv-qr img {
+  width: 180px;
+  height: 180px;
+}
+
+.cv-feuille-url {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cv-accent);
+  word-break: break-all;
+}
+
+.cv-feuille-boutons {
+  width: 100%;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cv-feuille-bouton {
+  height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cv-feuille-copier {
+  border: 1px solid #d5d9e1;
+  color: var(--cv-nuit);
+}
+
+.cv-feuille-envoyer {
+  background: var(--cv-nuit);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-feuille-copier:hover {
+    background: #f3f5f9;
+  }
+  .cv-feuille-envoyer:hover {
+    background: #1b2540;
+  }
+}
+
+.cv-feuille-fermer {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cv-gris-fonce);
+}
+
+.cv-dialogue :focus-visible {
+  outline-color: var(--cv-accent);
+}
+
+/* ---- Le petit message (toast) ------------------------------------------ */
+
+.cv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--cv-nuit);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(4, 7, 16, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--cv-ease-out);
+}
+
+.cv-toast[data-visible="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Dans la feuille (blanche), le message passe en bleu nuit, au-dessus. */
+.cv-dialogue .cv-toast {
+  background: var(--cv-nuit);
+  color: #fff;
+  bottom: auto;
+  top: calc(16px + env(safe-area-inset-top));
+}
+
+/* ==========================================================================
+   L'ARRIVÉE : un léger fondu montant, échelonné ; la carte se pose en
+   redressant une légère inclinaison.
+   ========================================================================== */
+
+.cv-apparait {
+  animation: cv-monte 0.55s var(--cv-ease-out) both;
+  animation-delay: calc(var(--cv-rang, 0) * 60ms);
+}
+
+.cv-carte-entree {
+  animation: cv-pose 0.9s var(--cv-ease-out) 80ms both;
+}
+
+@keyframes cv-monte {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes cv-pose {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(14deg) rotateY(-12deg) translateY(10px);
+  }
+}
+
+/* ---- Bureau (900 px et plus) : deux colonnes ------------------------------ */
+
+@media (min-width: 900px) {
+  .cv-contenu {
+    max-width: 1120px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .cv-logo {
+    margin-top: 40px;
+  }
+
+  .cv-principal {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(340px, 1fr);
+    column-gap: 64px;
+    align-items: center;
+    padding: 40px 0;
+  }
+
+  .cv-gauche {
+    margin-top: 0;
+  }
+
+  .cv-carte {
+    width: 100%;
+  }
+
+  .cv-indice {
+    margin-top: 18px;
+  }
+
+  .cv-droite {
+    align-items: flex-start;
+  }
+
+  .cv-nom {
+    margin-top: 0;
+    justify-content: flex-start;
+    text-align: left;
+    column-gap: 10px;
+  }
+
+  .cv-nom-prenom {
+    font-size: 26px;
+  }
+
+  .cv-nom-famille {
+    font-size: 38px;
+  }
+
+  .cv-fonction {
+    margin-top: 10px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .cv-boutons {
+    margin-top: 30px;
+  }
+
+  .cv-feuille {
+    bottom: auto;
+    top: 50%;
+    border-radius: 24px;
+    padding-top: 32px;
+    padding-bottom: 20px;
+    transform: translateY(calc(-50% + 24px)) scale(0.97);
+    opacity: 0;
+    transition:
+      transform 0.3s var(--cv-ease-out),
+      opacity 0.2s ease;
+  }
+
+  .cv-dialogue[data-visible="true"] .cv-feuille {
+    transform: translateY(-50%);
+    opacity: 1;
+  }
+  /* Sur ordinateur, la feuille est une fenêtre au centre : pas de poignée. */
+  .cv-poignee {
+    display: none;
+  }
+}
+
+/* ---- Moins de mouvement ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-apparait,
+  .cv-carte-entree {
+    animation: none;
+  }
+
+  .cv-carte-inclinaison {
+    transition: none;
+  }
+
+  /* La carte ne tourne plus : un fondu enchaîné passe d'une face à l'autre. */
+  .cv-carte-flip,
+  .cv-carte-flip[data-retournee="true"] {
+    transform: none;
+    transition: none;
+  }
+
+  .cv-face {
+    transition: opacity 0.3s ease;
+  }
+
+  .cv-verso {
+    transform: none;
+    opacity: 0;
+  }
+
+  .cv-carte-flip[data-retournee="true"] .cv-recto {
+    opacity: 0;
+  }
+
+  .cv-carte-flip[data-retournee="true"] .cv-verso {
+    opacity: 1;
+  }
+
+  .cv-bouton,
+  .cv-tuile {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .cv-bouton:active,
+  .cv-tuile:active {
+    transform: none;
+  }
+
+  .cv-feuille,
+  .cv-dialogue[data-visible="true"] .cv-feuille {
+    transition: opacity 0.2s ease;
+  }
+
+  .cv-feuille {
+    transform: none;
+    opacity: 0;
+  }
+
+  .cv-dialogue[data-visible="true"] .cv-feuille {
+    transform: none;
+    opacity: 1;
+  }
+
+  .cv-toast,
+  .cv-toast[data-visible="true"] {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+  .cv-feuille,
+  .cv-dialogue[data-visible="true"] .cv-feuille {
+    transform: translateY(-50%);
+  }
+}

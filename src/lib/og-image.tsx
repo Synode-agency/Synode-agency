@@ -29,10 +29,15 @@ import { join } from "node:path";
  * le titre change) et servie telle quelle.
  */
 
-const images: Partial<Record<"fr" | "en", Buffer>> = {};
+const images: Record<string, Buffer> = {};
+
+/** Une image JPEG de `public/og/`, servie telle quelle. */
+export function ogImageFichier(fichier: string) {
+  /* Lue une seule fois par processus, au premier rendu. */
+  const image = (images[fichier] ??= readFileSync(join(process.cwd(), "public/og", fichier)));
+  return new Response(new Uint8Array(image), { headers: { "Content-Type": "image/jpeg" } });
+}
 
 export function ogImage(locale: "fr" | "en") {
-  /* Lue une seule fois par processus, au premier rendu. */
-  const image = (images[locale] ??= readFileSync(join(process.cwd(), `public/og/synode-${locale}.jpg`)));
-  return new Response(new Uint8Array(image), { headers: { "Content-Type": "image/jpeg" } });
+  return ogImageFichier(`synode-${locale}.jpg`);
 }
