@@ -38,7 +38,7 @@ export const legalTexts: LegalTexts = {
       blocks: [
         "Synode provides services to businesses (B2B): software development, artificial intelligence and automation, integration and connected systems, websites and mobile apps.",
         "These activities are not a regulated profession: they are not subject to any licence, professional body, code of conduct or specific regulator.",
-        "Meetings with Synode are by appointment. No assignment, scoping included, starts until the client has signed a quote.",
+        "Meetings with Synode are by appointment. The first call and scoping are free of charge. No assignment starts until the client has signed a quote.",
       ],
     },
     {

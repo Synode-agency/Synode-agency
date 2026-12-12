@@ -144,7 +144,7 @@ export const services = {
     },
     etapes: [
       { debut: "A first call,", cle: "free of charge.", description: "30 minutes to understand your business and what you’d like to improve." },
-      { debut: "A written", cle: "scope.", description: "Paid, then deducted from the project: what we build, how long it takes, what it costs." },
+      { debut: "A written", cle: "scope.", description: "Also free of charge: what we propose, how, why, and the price worked out in detail." },
       { debut: "A detailed", cle: "quote.", description: "The price of the project and of its maintenance. Supplier subscriptions are shown separately, from the start." },
     ],
   },

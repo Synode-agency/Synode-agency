@@ -176,7 +176,7 @@ export const home = {
     },
     etapes: [
       { debut: "Un appel de", cle: "30 min.", description: "Vous nous présentez votre activité et ce que vous aimeriez améliorer." },
-      { debut: "Un cadrage", cle: "écrit.", description: "Payant puis déduit du projet : ce qu’on construit, en combien de temps, pour quel prix." },
+      { debut: "Un cadrage", cle: "écrit.", description: "Gratuit : ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail." },
       { debut: "Livraison et", cle: "suivi.", description: "On installe, on forme votre équipe, puis la maintenance continue par abonnement." },
     ],
   },
@@ -285,7 +285,7 @@ export const home = {
       },
       {
         q: "Combien ça coûte ?",
-        a: "Le premier appel est gratuit. Le cadrage est payant, puis déduit du prix du projet. Le devis fixe le prix du projet et celui de sa maintenance, par abonnement. Les abonnements des fournisseurs (hébergement, IA) sont annoncés à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
+        a: "Le premier appel et le cadrage sont gratuits. Le cadrage vous dit ce qu’on propose, comment, pourquoi et pour quel prix, avec le détail du calcul. Le devis fixe ensuite le prix du projet et celui de sa maintenance, par abonnement. Les abonnements des fournisseurs (hébergement, IA) sont annoncés à part, et chaque nouvelle fonctionnalité fait l’objet d’un nouveau devis.",
       },
       {
         /* La réponse du site actuel, sans délai inventé. [À COMPLÉTER] une

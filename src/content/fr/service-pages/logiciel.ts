@@ -149,7 +149,7 @@ export const logiciel = {
       etapes: [
         {
           titre: "Cadrage",
-          texte: "Payant puis déduit du projet : on comprend votre activité et on écrit ensemble ce que le logiciel doit faire, en combien de temps et pour quel prix.",
+          texte: "Gratuit : on comprend votre activité et on écrit ensemble ce que le logiciel doit faire, en combien de temps et pour quel prix.",
         },
         { titre: "Maquettes", texte: "Vous voyez les écrans avant le développement et vous les validez avec votre équipe." },
         {
@@ -182,7 +182,7 @@ export const logiciel = {
       },
       {
         q: "Combien coûte un logiciel sur mesure ?",
-        a: "Cela dépend du périmètre. Le cadrage écrit, payant puis déduit du projet, fixe ce qu’on construit, en combien de temps et pour quel prix, avant le moindre développement.",
+        a: "Cela dépend du périmètre. Le cadrage écrit, gratuit, fixe ce qu’on construit, en combien de temps et pour quel prix, avant le moindre développement.",
       },
       {
         q: "Peut-on commencer petit ?",

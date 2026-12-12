@@ -156,7 +156,7 @@ export const ai = {
       etapes: [
         {
           titre: "Scoping",
-          texte: "Paid, then deducted from the project: we analyse your processes and your data to spot the tasks where AI will really make a difference.",
+          texte: "Free of charge: we analyse your processes and your data to spot the tasks where AI will really make a difference.",
         },
         { titre: "Prototype", texte: "A first agent on a specific case, to measure its reliability before going further." },
         { titre: "Integration", texte: "We connect it to your tools, with access rights, approval rules and alerts." },

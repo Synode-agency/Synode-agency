@@ -201,7 +201,7 @@ export const services = {
       {
         debut: "Un cadrage",
         cle: "écrit.",
-        description: "Payant puis déduit du projet : ce qu’on construit, en combien de temps, pour quel prix.",
+        description: "Gratuit lui aussi : ce qu’on vous propose, comment, pourquoi, et le prix calculé en détail.",
       },
       {
         debut: "Un devis",

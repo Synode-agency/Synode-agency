@@ -101,7 +101,7 @@ export const home = {
     },
     etapes: [
       { debut: "A", cle: "30-min call.", description: "You tell us about your business and what you’d like to improve." },
-      { debut: "A", cle: "written scope.", description: "Paid, then deducted from the project: what we build, how long it takes, what it costs." },
+      { debut: "A", cle: "written scope.", description: "Free of charge: what we propose, how, why, and the price worked out in detail." },
       { debut: "Delivery and", cle: "ongoing support.", description: "We set it up, train your team, then maintenance continues by subscription." },
     ],
   },
@@ -177,7 +177,7 @@ export const home = {
       },
       {
         q: "How much does it cost?",
-        a: "The first call is free. Scoping is billed, then deducted from the project price. The quote sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately, and each new feature gets its own quote.",
+        a: "The first call and scoping are free of charge. The scope tells you what we propose, how, why and at what price, with the full calculation. The quote then sets the price of the project and of its maintenance, by subscription. Supplier subscriptions (hosting, AI) are shown separately, and each new feature gets its own quote.",
       },
       {
         q: "How long does it take?",

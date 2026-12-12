@@ -62,7 +62,7 @@ export const contact = {
       },
       {
         titre: "We propose a scope.",
-        texte: "Paid, then deducted from the project, it sets out in writing what we build, the timeline and the price. Then you decide, at your own pace.",
+        texte: "Free of charge, it sets out in writing what we propose, how, why, the timeline and the price, with the calculation. Then you decide, at your own pace.",
       },
     ],
   },

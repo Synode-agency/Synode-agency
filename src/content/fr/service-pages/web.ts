@@ -143,7 +143,7 @@ export const web = {
       titre: "De l’idée à *la mise en ligne.*",
       phrase: "Vous validez chaque étape avant de passer à la suivante.",
       etapes: [
-        { titre: "Cadrage", texte: "Payant puis déduit du projet : vos objectifs, vos utilisateurs, les pages ou les écrans, fixés par écrit avec le prix." },
+        { titre: "Cadrage", texte: "Gratuit : vos objectifs, vos utilisateurs, les pages ou les écrans, fixés par écrit avec le prix." },
         { titre: "Maquettes", texte: "Vous voyez chaque écran avant le développement et vous le validez." },
         {
           titre: "Développement",

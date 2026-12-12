@@ -139,7 +139,7 @@ export const integration = {
       etapes: [
         {
           titre: "Cadrage",
-          texte: "Payant puis déduit du projet : on liste vos logiciels, ce que chacun contient et ce que votre équipe recopie à la main.",
+          texte: "Gratuit : on liste vos logiciels, ce que chacun contient et ce que votre équipe recopie à la main.",
         },
         { titre: "Plan des flux", texte: "Pour chaque donnée, on définit l’outil de référence et le chemin qu’elle doit suivre." },
         {

@@ -39,7 +39,7 @@ export const legalTexts: LegalTexts = {
       blocks: [
         "Synode propose des services aux entreprises (B2B) : développement logiciel, intelligence artificielle et automatisation, intégration et systèmes connectés, sites web et applications mobiles.",
         "Ces activités ne relèvent d’aucune profession réglementée : elles ne sont soumises à aucun agrément, ordre professionnel, code de déontologie ni organisme de régulation particulier.",
-        "Les échanges avec Synode se font sur rendez-vous. Toute mission, cadrage compris, ne commence qu’après la signature d’un devis par le client.",
+        "Les échanges avec Synode se font sur rendez-vous. Le premier appel et le cadrage sont gratuits. Toute mission ne commence qu’après la signature d’un devis par le client.",
       ],
     },
     {

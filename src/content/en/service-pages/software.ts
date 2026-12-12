@@ -134,7 +134,7 @@ export const software = {
       etapes: [
         {
           titre: "Scoping",
-          texte: "Paid, then deducted from the project: we get to know your business and, together, set out in writing what the software must do, how long it will take and what it will cost.",
+          texte: "Free of charge: we get to know your business and, together, set out in writing what the software must do, how long it will take and what it will cost.",
         },
         { titre: "Mockups", texte: "You see the screens before development and approve them with your team." },
         { titre: "Development", texte: "We move forward in stages and you test each part as we go, on your real cases." },
@@ -161,7 +161,7 @@ export const software = {
       },
       {
         q: "How much does custom software cost?",
-        a: "It depends on the size of the project. Before any development starts, the written scope, paid and then deducted from the project, sets out what we build, how long it takes and what it costs.",
+        a: "It depends on the size of the project. Before any development starts, the written scope, free of charge, sets out what we build, how long it takes and what it costs.",
       },
       {
         q: "Can we start small?",

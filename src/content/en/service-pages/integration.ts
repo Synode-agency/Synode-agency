@@ -134,7 +134,7 @@ export const integration = {
       titre: "How we run *an integration.*",
       phrase: "Before we connect anything, we work out what flows through your business, and why.",
       etapes: [
-        { titre: "Scoping", texte: "Paid, then deducted from the project: we list your software, what each one holds and what your team copies over by hand." },
+        { titre: "Scoping", texte: "Free of charge: we list your software, what each one holds and what your team copies over by hand." },
         { titre: "Flow mapping", texte: "For each piece of data, we decide which tool is the source of truth and the path the data must follow." },
         {
           titre: "Connection and testing",

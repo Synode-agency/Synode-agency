@@ -161,7 +161,7 @@ export const ia = {
       etapes: [
         {
           titre: "Cadrage",
-          texte: "Payant puis déduit du projet : on analyse vos processus et vos données pour repérer les tâches où l’IA apportera vraiment quelque chose.",
+          texte: "Gratuit : on analyse vos processus et vos données pour repérer les tâches où l’IA apportera vraiment quelque chose.",
         },
         { titre: "Prototype", texte: "Un premier agent sur un cas précis, pour mesurer sa fiabilité avant d’aller plus loin." },
         { titre: "Intégration", texte: "On le connecte à vos outils, avec les accès, les règles de validation et les alertes." },

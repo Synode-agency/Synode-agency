@@ -137,7 +137,7 @@ export const web = {
       titre: "From idea *to launch.*",
       phrase: "You approve each step before we move on to the next.",
       etapes: [
-        { titre: "Scoping", texte: "Paid, then deducted from the project: your goals, your users and the pages or screens, set out in writing along with the price." },
+        { titre: "Scoping", texte: "Free of charge: your goals, your users and the pages or screens, set out in writing along with the price." },
         { titre: "Mockups", texte: "You see each screen before development and approve it." },
         { titre: "Development", texte: "The website or app takes shape, and you test it as we go." },
         { titre: "Launch", texte: "Website go-live or publishing on the app stores, redirects and handover." },

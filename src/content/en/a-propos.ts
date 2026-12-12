@@ -63,7 +63,7 @@ export const aPropos: PageAPropos = {
       {
         titre: "Everything is in writing before we start.",
         sousTitre: "What we build, the timeline, the price.",
-        texte: "Scoping, paid and then deducted from the project, sets everything out in writing. You approve it before the first line of code is written, and every change is quoted separately.",
+        texte: "Scoping, free of charge, sets everything out in writing. You approve it before the first line of code is written, and every change is quoted separately.",
       },
       {
         titre: "We stick around.",
