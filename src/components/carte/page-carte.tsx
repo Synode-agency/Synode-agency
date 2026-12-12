@@ -12,9 +12,13 @@ import { IconeLinkedIn, rang } from "@/components/carte/outils";
  * LA PAGE D'UNE CARTE DE VISITE VIRTUELLE (12/12/2026) : `/antonino`,
  * `/killian`. Plein écran, sans le menu ni le pied de page du site.
  *
- * Téléphone (référence 390 × 844) : le logo, la carte qui se retourne,
+ * Téléphone (référence 390 × 844) : la carte qui se retourne,
  * l'indice, le nom, les deux boutons, les six actions, la baseline.
  * Ordinateur (900 px et plus) : la carte à gauche, le reste à droite.
+ *
+ * 12/12/2026, demande d'Antonino : plus de logo SYNODE en haut de la page
+ * (la carte le porte déjà), et sur téléphone la carte prend toute la
+ * largeur de la colonne, comme les boutons.
  */
 
 const DESCRIPTION =
@@ -99,19 +103,6 @@ export function PageCarte({ slug }: { slug: SlugCarte }) {
       </div>
 
       <div className="cv-contenu">
-        <header>
-          <Image
-            className="cv-logo cv-apparait"
-            style={rang(0)}
-            src="/cartes/logo-synode-blanc.png"
-            alt="Synode Agency"
-            width={1200}
-            height={260}
-            sizes="92px"
-            preload
-          />
-        </header>
-
         <main className="cv-principal">
           <div className="cv-gauche">
             <CarteSynode3D carte={carte} />

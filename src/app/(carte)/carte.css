@@ -143,13 +143,6 @@ svg {
   padding: env(safe-area-inset-top) max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
 }
 
-.cv-logo {
-  margin-top: 30px;
-  width: 92px;
-  height: auto;
-  opacity: 0.9;
-}
-
 .cv-principal {
   width: 100%;
   display: flex;
@@ -166,7 +159,7 @@ svg {
 }
 
 .cv-gauche {
-  margin-top: 30px;
+  margin-top: 40px;
 }
 
 /* L'indice : « Touchez » au doigt, « Cliquez » à la souris. */
@@ -384,7 +377,9 @@ svg {
 
 .cv-carte {
   position: relative;
-  width: min(100%, 321px);
+  /* Toute la largeur de la colonne, comme les boutons (342 px sur un
+     écran de 390). */
+  width: 100%;
   aspect-ratio: 85 / 55;
   container-type: inline-size;
 }
@@ -406,6 +401,7 @@ svg {
 }
 
 .cv-carte-entree,
+.cv-carte-pose,
 .cv-carte-inclinaison,
 .cv-carte-flip {
   position: absolute;
@@ -413,8 +409,19 @@ svg {
   pointer-events: none;
 }
 
+/* UNE SEULE perspective, posée ici, pour toute la carte : la pose,
+   l'inclinaison et le retournement restent dans le même espace 3D, sans
+   être aplatis entre deux. Sinon l'épaisseur de la carte disparaîtrait.
+   Ce parent ne fait que le fondu d'arrivée : une opacité posée sur un
+   élément en `preserve-3d` l'aplatirait. */
 .cv-carte-entree {
   z-index: 1;
+  perspective: 1000px;
+}
+
+.cv-carte-pose,
+.cv-carte-inclinaison {
+  transform-style: preserve-3d;
 }
 
 /* L'inclinaison qui suit la souris (bureau seulement, posée par script). */
@@ -425,13 +432,40 @@ svg {
 
 .cv-carte-flip {
   --u: calc(100cqw / 321);
+  /* L'épaisseur de la carte, en unités de carte (321 = sa largeur) :
+     6 ≈ 1,6 mm sur une carte de 85 mm, une carte épaisse haut de gamme.
+     Tout en découle : la place des faces et des couches de la tranche. */
+  --cv-epaisseur: 6;
   transform-style: preserve-3d;
-  transform: perspective(1000px) rotateY(0deg);
+  transform: rotateY(0deg);
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .cv-carte-flip[data-retournee="true"] {
-  transform: perspective(1000px) rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+/* LA TRANCHE (12/12/2026, « grossis l'épaisseur de la carte ») : de fines
+   couches empilées entre le recto et le verso, tous les 0,5 unité. Vues de
+   face, le recto les cache ; elles apparaissent quand la carte tourne ou
+   s'incline. Bleu nuit côté recto, blanc côté verso, et une âme bleu clair
+   au milieu, comme les cartes épaisses à cœur coloré. */
+.cv-tranche {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(12 * var(--u));
+  /* Un bleu nuit plus clair que le recto : la tranche prend la lumière,
+     sinon elle se confondrait avec la face. */
+  background: #2c3b68;
+  transform: translateZ(calc(var(--cv-f) * var(--cv-epaisseur) * var(--u)));
+}
+
+.cv-tranche[data-couche="coeur"] {
+  background: var(--cv-clair);
+}
+
+.cv-tranche[data-couche="verso"] {
+  background: #e4e8f0;
 }
 
 .cv-face {
@@ -441,14 +475,16 @@ svg {
   border-radius: calc(12 * var(--u));
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.55),
+    0 10px 20px -10px rgba(0, 0, 0, 0.4);
 }
 
 /* Recto : le fond bleu nuit et le logo centré. */
 .cv-recto {
-  transform: rotateY(0deg);
+  /* Posé devant les couches de la tranche, à la moitié de l'épaisseur. */
+  transform: translateZ(calc(var(--cv-epaisseur) / 2 * var(--u)));
   background: var(--cv-nuit);
-  border: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -461,13 +497,220 @@ svg {
 
 .cv-recto-logo {
   position: relative;
+  display: block;
   width: calc(150 * var(--u));
-  height: auto;
+  aspect-ratio: 1200 / 260;
+  /* Une lueur qui épouse la forme du logo (posée sur le parent : le
+     découpage du logo couperait sa propre ombre). */
+  filter: drop-shadow(0 0 calc(5 * var(--u)) rgba(157, 180, 238, 0.45));
+}
+
+/* ==========================================================================
+   LA BRILLANCE DE LA CARTE (12/12/2026, « que ça fasse waouh »).
+
+   La lumière vient d'en haut à gauche. Sur ordinateur, le script de la
+   carte pose `--cv-rx`, `--cv-ry` (où est la souris, en %) et `--cv-mx`
+   (de -0,5 à 0,5) : le reflet et l'argent du logo suivent la souris.
+   ========================================================================== */
+
+/* Le halo bleu sous la carte, comme une lumière qui s'en échappe. */
+.cv-carte::before {
+  content: "";
+  position: absolute;
+  inset: 14% 6% -10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(91, 124, 214, 0.55), rgba(91, 124, 214, 0) 100%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+/* La lueur derrière le logo, qui éclaire le bleu nuit. */
+.cv-recto-lueur {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 75% at 52% 46%, rgba(132, 160, 236, 0.3), rgba(132, 160, 236, 0) 70%),
+    radial-gradient(40% 60% at 18% 100%, rgba(91, 124, 214, 0.18), rgba(91, 124, 214, 0) 70%);
+  mix-blend-mode: screen;
+}
+
+/* L'arête de lumière : un filet clair en haut à gauche, qui s'éteint vers
+   le bas et reprend une pointe de bleu en bas à droite. */
+.cv-recto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.62),
+    rgba(255, 255, 255, 0.16) 32%,
+    rgba(255, 255, 255, 0.07) 62%,
+    rgba(157, 180, 238, 0.4)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Le logo en argent brossé : un dégradé découpé à sa forme. */
+.cv-argent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("/cartes/logo-synode-masque.png") center / 100% 100% no-repeat;
+  mask: url("/cartes/logo-synode-masque.png") center / 100% 100% no-repeat;
+  /* Des stries claires et sombres, comme un métal brossé : c'est leur
+     contraste qui fait lire l'argent, et qui laisse voir l'éclat passer. */
+  background: linear-gradient(
+      100deg,
+      #c9d1e1 0%,
+      #ffffff 12%,
+      #9aa6bf 27%,
+      #eef2fa 40%,
+      #ffffff 47%,
+      #a3aec5 60%,
+      #f4f7fc 74%,
+      #b4bed2 88%,
+      #ffffff 100%
+    )
+    calc(50% + var(--cv-mx, 0) * 140%) 50% / 220% 100%;
+  transition: background-position 0.45s var(--cv-ease-out);
+}
+
+/* L'éclat qui traverse le logo toutes les 6 secondes. */
+.cv-argent::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.85) 38%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.85) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  animation: cv-eclat 6s cubic-bezier(0.77, 0, 0.175, 1) 1.6s infinite;
+}
+
+@keyframes cv-eclat {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  24%,
+  100% {
+    transform: translateX(300%) skewX(-20deg);
+  }
+}
+
+/* Le reflet glacé : une tache de lumière douce, en haut à gauche, qui
+   suit la souris sur ordinateur. */
+.cv-reflet {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--cv-rx, 22%) var(--cv-ry, 8%),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.06) 32%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.cv-carte-inclinaison[data-survol="true"] .cv-recto .cv-reflet {
+  background: radial-gradient(
+    circle at var(--cv-rx, 22%) var(--cv-ry, 8%),
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+/* Sur le verso blanc, la lumière se lit par l'ombre : le papier fonce à
+   peine du côté opposé au reflet. */
+.cv-verso .cv-reflet {
+  background:
+    radial-gradient(
+      circle at var(--cv-rx, 22%) var(--cv-ry, 8%),
+      rgba(255, 255, 255, 0) 30%,
+      rgba(12, 18, 36, 0.05) 100%
+    );
+}
+
+/* La bande de lumière qui balaie la carte : à son arrivée, puis à chaque
+   retournement (l'élément est recréé, ce qui relance son passage). */
+.cv-balayage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cv-balayage::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 45%;
+  /* Dégradé horizontal, incliné par `skewX` : ses deux bords restent
+     transparents, sans arête visible. */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0.12) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  animation: cv-balaye 1.15s cubic-bezier(0.77, 0, 0.175, 1) 0.32s both;
+}
+
+.cv-balayage[data-arrivee="true"]::before {
+  animation-delay: 1s;
+}
+
+/* Sur le blanc, la bande est un voile bleuté, comme un pelliculage. */
+.cv-verso .cv-balayage::before {
+  background: linear-gradient(
+    90deg,
+    rgba(59, 91, 165, 0) 0%,
+    rgba(59, 91, 165, 0.05) 42%,
+    rgba(59, 91, 165, 0.1) 50%,
+    rgba(59, 91, 165, 0.05) 58%,
+    rgba(59, 91, 165, 0) 100%
+  );
+}
+
+@keyframes cv-balaye {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
 }
 
 /* Verso : blanc, deux colonnes. */
 .cv-verso {
-  transform: rotateY(180deg);
+  /* Retourné, puis posé derrière les couches de la tranche. */
+  transform: rotateY(180deg) translateZ(calc(var(--cv-epaisseur) / 2 * var(--u)));
   background: #fff;
   color: var(--cv-nuit);
   padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(24 * var(--u)) calc(28 * var(--u));
@@ -782,7 +1025,13 @@ svg {
   animation-delay: calc(var(--cv-rang, 0) * 60ms);
 }
 
+/* Le fondu et la pose sont sur deux éléments : l'opacité aplatirait la 3D
+   (et donc la tranche) si elle était sur l'élément qui s'incline. */
 .cv-carte-entree {
+  animation: cv-fondu 0.6s var(--cv-ease-out) 80ms both;
+}
+
+.cv-carte-pose {
   animation: cv-pose 0.9s var(--cv-ease-out) 80ms both;
 }
 
@@ -793,10 +1042,15 @@ svg {
   }
 }
 
-@keyframes cv-pose {
+@keyframes cv-fondu {
   from {
     opacity: 0;
-    transform: perspective(1000px) rotateX(14deg) rotateY(-12deg) translateY(10px);
+  }
+}
+
+@keyframes cv-pose {
+  from {
+    transform: rotateX(14deg) rotateY(-20deg) translateY(10px);
   }
 }
 
@@ -807,10 +1061,6 @@ svg {
     max-width: 1120px;
     padding-left: 40px;
     padding-right: 40px;
-  }
-
-  .cv-logo {
-    margin-top: 40px;
   }
 
   .cv-principal {
@@ -890,12 +1140,24 @@ svg {
 
 @media (prefers-reduced-motion: reduce) {
   .cv-apparait,
-  .cv-carte-entree {
+  .cv-carte-entree,
+  .cv-carte-pose {
     animation: none;
   }
 
   .cv-carte-inclinaison {
     transition: none;
+  }
+
+  /* La carte ne tourne pas : la tranche ne se verrait jamais. */
+  .cv-argent::after,
+  .cv-balayage,
+  .cv-tranche {
+    display: none;
+  }
+
+  .cv-recto {
+    transform: none;
   }
 
   /* La carte ne tourne plus : un fondu enchaîné passe d'une face à l'autre. */

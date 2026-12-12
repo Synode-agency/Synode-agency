@@ -1,13 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent as PointerEventReact } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as PointerEventReact } from "react";
 import { Globe, Mail, Phone, RotateCw } from "lucide-react";
 import { agence, type Carte } from "@/lib/cartes";
 import { rang } from "@/components/carte/outils";
 
 /** L'inclinaison maximale de la carte qui suit la souris, en degrés. */
 const INCLINAISON_MAX = 8;
+
+/** Les couches de la tranche, empilées entre le recto et le verso. */
+const COUCHES = 12;
+
+/**
+ * Chaque couche : sa place dans l'épaisseur (de -0,46 côté verso à +0,46
+ * côté recto, en fraction de `--cv-epaisseur`) et sa couleur. Les deux du
+ * milieu forment l'âme bleu clair.
+ */
+const TRANCHE = Array.from({ length: COUCHES }, (_, i) => {
+  const f = (i + 0.5) / COUCHES - 0.5;
+  return { f, couche: Math.abs(f) < 0.1 ? "coeur" : f > 0 ? "recto" : "verso" };
+});
 
 /**
  * LA CARTE DE VISITE EN 3D, recto bleu nuit et verso blanc, identique à la
@@ -24,15 +37,32 @@ const INCLINAISON_MAX = 8;
  * Sur un ordinateur, la carte s'incline en plus vers la souris (±8°) et
  * revient doucement au centre. Moins de mouvement demandé : un fondu
  * remplace la rotation, et rien ne s'incline (voir `carte.css`).
+ *
+ * LA BRILLANCE (12/12/2026, demande d'Antonino : « que ça fasse waouh ») :
+ * le logo du recto en argent brossé, traversé d'un éclat toutes les
+ * quelques secondes ; une lueur derrière lui, une arête de lumière, un
+ * reflet glacé qui suit la souris, et une bande de lumière qui balaie la
+ * carte à son arrivée et à chaque retournement.
+ *
+ * L'ÉPAISSEUR (12/12/2026) : douze fines couches entre les deux faces
+ * forment une vraie tranche, bleu nuit côté recto, blanche côté verso, à
+ * âme bleu clair. Elle se voit pendant le retournement, à l'arrivée et
+ * quand la carte s'incline.
  */
 export function CarteSynode3D({ carte }: { carte: Carte }) {
   const [retournee, setRetournee] = useState(false);
+  /* Le nombre de retournements : la bande de lumière est recréée à chacun,
+     ce qui relance son passage. */
+  const [tours, setTours] = useState(0);
   const zone = useRef<HTMLDivElement>(null);
   const inclinaison = useRef<HTMLDivElement>(null);
   const depart = useRef<{ x: number; y: number; id: number } | null>(null);
   const ignorerClic = useRef(false);
 
-  const basculer = () => setRetournee((r) => !r);
+  const basculer = () => {
+    setRetournee((r) => !r);
+    setTours((t) => t + 1);
+  };
 
   /* L'inclinaison qui suit la souris : écrite directement sur l'élément,
      une fois par image, sans repasser par React. */
@@ -51,12 +81,19 @@ export function CarteSynode3D({ carte }: { carte: Carte }) {
       const y = Math.min(Math.max((e.clientY - r.top) / r.height - 0.5, -0.5), 0.5);
       cancelAnimationFrame(image);
       image = requestAnimationFrame(() => {
-        cible.style.transform = `perspective(1000px) rotateX(${(-y * 2 * INCLINAISON_MAX).toFixed(2)}deg) rotateY(${(x * 2 * INCLINAISON_MAX).toFixed(2)}deg)`;
+        cible.style.transform = `rotateX(${(-y * 2 * INCLINAISON_MAX).toFixed(2)}deg) rotateY(${(x * 2 * INCLINAISON_MAX).toFixed(2)}deg)`;
+        /* Le reflet glacé suit la souris, l'argent du logo aussi. */
+        cible.style.setProperty("--cv-rx", `${((x + 0.5) * 100).toFixed(1)}%`);
+        cible.style.setProperty("--cv-ry", `${((y + 0.5) * 100).toFixed(1)}%`);
+        cible.style.setProperty("--cv-mx", x.toFixed(3));
+        cible.dataset.survol = "true";
       });
     };
     const quitter = () => {
       cancelAnimationFrame(image);
       cible.style.transform = "";
+      for (const nom of ["--cv-rx", "--cv-ry", "--cv-mx"]) cible.style.removeProperty(nom);
+      delete cible.dataset.survol;
     };
 
     element.addEventListener("pointermove", bouger);
@@ -106,86 +143,98 @@ export function CarteSynode3D({ carte }: { carte: Carte }) {
           onPointerCancel={() => (depart.current = null)}
         />
         <div className="cv-carte-entree">
-          <div className="cv-carte-inclinaison" ref={inclinaison}>
-            <div className="cv-carte-flip" data-retournee={retournee}>
-              <div className="cv-face cv-recto" aria-hidden="true" inert={retournee}>
-                <Image
-                  src="/cartes/fond-carte.jpg"
-                  alt=""
-                  fill
-                  sizes="(min-width: 900px) 480px, 321px"
-                  className="cv-recto-fond"
-                  preload
-                />
-                <Image
-                  src="/cartes/logo-synode-blanc.png"
-                  alt=""
-                  width={1200}
-                  height={260}
-                  sizes="(min-width: 900px) 225px, 150px"
-                  className="cv-recto-logo"
-                />
-              </div>
-
-              <div className="cv-face cv-verso" inert={!retournee}>
-                <div className="cv-verso-gauche">
-                  <div className="cv-verso-haut">
-                    <Image
-                      src="/cartes/n-synode-marine.png"
-                      alt="Synode"
-                      width={320}
-                      height={253}
-                      sizes="(min-width: 900px) 40px, 26px"
-                      className="cv-verso-n"
-                    />
-                    <p className="cv-verso-baseline">
-                      Agence de développement
-                      <br />
-                      logiciel & IA · {agence.ville}
-                    </p>
-                  </div>
-                  <div className="cv-verso-bas">
-                    <p className="cv-verso-prenom">{carte.prenom}</p>
-                    <p className="cv-verso-nom">{carte.nom}</p>
-                    <p className="cv-verso-fonction">
-                      {carte.fonction.split(" · ").map((mot, i) => (
-                        <span key={mot}>
-                          {i > 0 && <br />}
-                          {mot}
-                        </span>
-                      ))}
-                    </p>
-                  </div>
+          <div className="cv-carte-pose">
+            <div className="cv-carte-inclinaison" ref={inclinaison}>
+              <div className="cv-carte-flip" data-retournee={retournee}>
+                {TRANCHE.map(({ f, couche }) => (
+                  <span
+                    key={f}
+                    className="cv-tranche"
+                    data-couche={couche}
+                    style={{ "--cv-f": f.toFixed(4) } as CSSProperties}
+                  />
+                ))}
+                <div className="cv-face cv-recto" aria-hidden="true" inert={retournee}>
+                  <Image
+                    src="/cartes/fond-carte.jpg"
+                    alt=""
+                    fill
+                    sizes="(min-width: 900px) 480px, (min-width: 420px) 372px, calc(100vw - 48px)"
+                    className="cv-recto-fond"
+                    preload
+                  />
+                  <span className="cv-recto-lueur" />
+                  {/* Le logo en argent : un dégradé découpé à la forme du
+                      logo (`logo-synode-masque.png`, 9 Ko). */}
+                  <span className="cv-recto-logo">
+                    <span className="cv-argent" />
+                  </span>
+                  <span className="cv-reflet" />
+                  <span key={tours} className="cv-balayage" data-arrivee={tours === 0} />
                 </div>
 
-                <div className="cv-verso-droite">
-                  <div className="cv-verso-filet" />
-                  <ul className="cv-verso-contacts">
-                    <li>
-                      <a className="cv-verso-contact" href={`tel:${carte.telephoneE164}`}>
-                        <Phone aria-hidden="true" strokeWidth={1.75} />
-                        <span>{carte.telephone}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a className="cv-verso-contact" href={`mailto:${carte.email}`}>
-                        <Mail aria-hidden="true" strokeWidth={1.75} />
-                        <span>{carte.email}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a className="cv-verso-contact" href={`mailto:${agence.emailContact}`}>
-                        <Mail aria-hidden="true" strokeWidth={1.75} />
-                        <span>{agence.emailContact}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a className="cv-verso-contact" href={agence.site}>
-                        <Globe aria-hidden="true" strokeWidth={1.75} />
-                        <span>{agence.siteAffiche}</span>
-                      </a>
-                    </li>
-                  </ul>
+                <div className="cv-face cv-verso" inert={!retournee}>
+                  <div className="cv-verso-gauche">
+                    <div className="cv-verso-haut">
+                      <Image
+                        src="/cartes/n-synode-marine.png"
+                        alt="Synode"
+                        width={320}
+                        height={253}
+                        sizes="(min-width: 900px) 40px, 30px"
+                        className="cv-verso-n"
+                      />
+                      <p className="cv-verso-baseline">
+                        Agence de développement
+                        <br />
+                        logiciel & IA · {agence.ville}
+                      </p>
+                    </div>
+                    <div className="cv-verso-bas">
+                      <p className="cv-verso-prenom">{carte.prenom}</p>
+                      <p className="cv-verso-nom">{carte.nom}</p>
+                      <p className="cv-verso-fonction">
+                        {carte.fonction.split(" · ").map((mot, i) => (
+                          <span key={mot}>
+                            {i > 0 && <br />}
+                            {mot}
+                          </span>
+                        ))}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="cv-verso-droite">
+                    <div className="cv-verso-filet" />
+                    <ul className="cv-verso-contacts">
+                      <li>
+                        <a className="cv-verso-contact" href={`tel:${carte.telephoneE164}`}>
+                          <Phone aria-hidden="true" strokeWidth={1.75} />
+                          <span>{carte.telephone}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a className="cv-verso-contact" href={`mailto:${carte.email}`}>
+                          <Mail aria-hidden="true" strokeWidth={1.75} />
+                          <span>{carte.email}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a className="cv-verso-contact" href={`mailto:${agence.emailContact}`}>
+                          <Mail aria-hidden="true" strokeWidth={1.75} />
+                          <span>{agence.emailContact}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a className="cv-verso-contact" href={agence.site}>
+                          <Globe aria-hidden="true" strokeWidth={1.75} />
+                          <span>{agence.siteAffiche}</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <span className="cv-reflet" />
+                  <span key={tours} className="cv-balayage" data-arrivee={tours === 0} />
                 </div>
               </div>
             </div>
