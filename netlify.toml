@@ -122,3 +122,11 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Les images des cartes de visite virtuelles (`/antonino`, `/killian`,
+# 12/12/2026) : fond, logos, QR codes et photo de la fiche contact.
+[[headers]]
+  for = "/cartes/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
